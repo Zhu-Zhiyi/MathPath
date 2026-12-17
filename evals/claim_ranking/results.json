@@ -1,0 +1,175 @@
+{
+  "train": {
+    "records": 120,
+    "rawReviews": 1805,
+    "empty": 0,
+    "ambiguous": 8,
+    "tooSmall": 0,
+    "duplicates": 0,
+    "overlap": 0,
+    "usedRecords": 120,
+    "queries": 1797,
+    "pairs": 30580
+  },
+  "transfer": {
+    "records": 29,
+    "rawReviews": 442,
+    "empty": 0,
+    "ambiguous": 0,
+    "tooSmall": 0,
+    "duplicates": 0,
+    "overlap": 0,
+    "usedRecords": 29,
+    "queries": 442,
+    "pairs": 6858,
+    "meanCandidates": 16.5158371,
+    "min": 6,
+    "max": 28,
+    "randomTop1": 0.06561086,
+    "tfidf": {
+      "hits": 299,
+      "count": 442,
+      "top1": 0.67647059,
+      "mrr": 0.78533931,
+      "byRecord": 0.68741395,
+      "top2": 359,
+      "ties": 8,
+      "highlighted": 352,
+      "highlightHits": 271,
+      "precisionWhenHighlighted": 0.76988636
+    },
+    "bm25": {
+      "hits": 285,
+      "count": 442,
+      "top1": 0.64479638,
+      "mrr": 0.75021423,
+      "byRecord": 0.65180708,
+      "top2": 336,
+      "ties": 1,
+      "highlighted": 336,
+      "highlightHits": 247,
+      "precisionWhenHighlighted": 0.73511905
+    },
+    "ablation": {
+      "hits": 311,
+      "count": 442,
+      "top1": 0.70361991,
+      "mrr": 0.80181764,
+      "byRecord": 0.70959186,
+      "top2": 363,
+      "ties": 0,
+      "highlighted": 347,
+      "highlightHits": 274,
+      "precisionWhenHighlighted": 0.78962536
+    },
+    "pairwise": {
+      "hits": 318,
+      "count": 442,
+      "top1": 0.71945701,
+      "mrr": 0.8131392,
+      "byRecord": 0.72480986,
+      "top2": 368,
+      "ties": 0,
+      "highlighted": 342,
+      "highlightHits": 277,
+      "precisionWhenHighlighted": 0.80994152
+    },
+    "vsTfidf": {
+      "wins": 33,
+      "losses": 14,
+      "descriptiveRecordBootstrap95": [
+        0.01960784,
+        0.06535948
+      ]
+    },
+    "vsBm25": {
+      "wins": 43,
+      "losses": 10,
+      "descriptiveRecordBootstrap95": [
+        0.04418605,
+        0.10429448
+      ]
+    }
+  },
+  "teaching": {
+    "records": 24,
+    "rawReviews": 66,
+    "empty": 0,
+    "ambiguous": 0,
+    "tooSmall": 0,
+    "duplicates": 0,
+    "overlap": 0,
+    "usedRecords": 24,
+    "queries": 66,
+    "pairs": 126,
+    "meanCandidates": 2.90909091,
+    "min": 2,
+    "max": 4,
+    "randomTop1": 0.36363636,
+    "tfidf": {
+      "hits": 49,
+      "count": 66,
+      "top1": 0.74242424,
+      "mrr": 0.86616162,
+      "byRecord": 0.73611111,
+      "top2": 64,
+      "ties": 0,
+      "highlighted": 57,
+      "highlightHits": 45,
+      "precisionWhenHighlighted": 0.78947368
+    },
+    "bm25": {
+      "hits": 44,
+      "count": 66,
+      "top1": 0.66666667,
+      "mrr": 0.81944444,
+      "byRecord": 0.67708333,
+      "top2": 61,
+      "ties": 0,
+      "highlighted": 56,
+      "highlightHits": 39,
+      "precisionWhenHighlighted": 0.69642857
+    },
+    "ablation": {
+      "hits": 49,
+      "count": 66,
+      "top1": 0.74242424,
+      "mrr": 0.86363636,
+      "byRecord": 0.73611111,
+      "top2": 63,
+      "ties": 0,
+      "highlighted": 63,
+      "highlightHits": 47,
+      "precisionWhenHighlighted": 0.74603175
+    },
+    "pairwise": {
+      "hits": 49,
+      "count": 66,
+      "top1": 0.74242424,
+      "mrr": 0.86363636,
+      "byRecord": 0.73611111,
+      "top2": 63,
+      "ties": 0,
+      "highlighted": 59,
+      "highlightHits": 45,
+      "precisionWhenHighlighted": 0.76271186
+    },
+    "vsTfidf": {
+      "wins": 2,
+      "losses": 2,
+      "descriptiveRecordBootstrap95": [
+        -0.06060606,
+        0.05970149
+      ]
+    },
+    "vsBm25": {
+      "wins": 7,
+      "losses": 2,
+      "descriptiveRecordBootstrap95": [
+        0,
+        0.14492754
+      ]
+    }
+  },
+  "selected": "pairwise"
+}

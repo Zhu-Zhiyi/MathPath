@@ -12,7 +12,7 @@
   async function action(button,fn){button.disabled=true;status.textContent='正在处理…';try{await fn();}catch(e){status.textContent=e.message;}finally{button.disabled=false;}}
   function details(parent,label,text){const d=node('details',undefined,parent);node('summary',label,d);if(text)node('p',text,d);return d;}
   const roundForm=$('round-form'),roundStatus=$('round-status');
-  const verdicts={gap:'发现缺口',counterexample_candidate:'找到候选反例',survived_check:'本轮检查通过，仍待验证'};
+  const verdicts={gap:'发现缺口',counterexample_candidate:'找到候选反例',survived_check:'本轮有限检查未发现反例'};
   async function startRound(button,problem,parent=''){
     if(!problem){roundStatus.textContent='请先写下一个具体问题。';$('round-problem').focus();return;}
     button.disabled=true;
@@ -80,8 +80,17 @@
       const box=node('details',undefined,out);box.className='record';box.open=index===0;
       node('summary',r.problem,box);
       node('h3',r.audit?verdicts[r.audit.verdict]:'推导已保存，等待复核',box);
-      if(r.audit){node('p',r.audit.finding,box);details(box,'查看核查过程',r.audit.check);node('p','下一步：'+r.audit.next_step,box);}
-      const proof=details(box,'查看推导与关键前提',r.draft.route);node('p',r.draft.argument,proof);node('p','关键前提：'+r.draft.dependency,proof);
+      if(r.audit){
+        node('p','复核范围仅限本轮草稿，未做形式验证。原题是否成立需另行确认。',box).className='review-scope';
+        node('strong','本轮复核意见',box);node('p',r.audit.finding,box);
+      }
+      node('strong','关键前提与限制',box);node('p',r.draft.dependency,box);
+      if(r.audit)window.MathPathReviewTools.addLocator(box,r);
+      const proof=details(box,'查看完整推导',r.draft.route);node('p',r.draft.argument,proof);
+      if(r.audit){
+        details(box,'查看核查过程',r.audit.check);
+        node('strong','下一步建议',box);node('p',r.audit.next_step,box);
+      }
       if(r.sources.length){const refs=details(box,'参考过的 math-lab 记录');for(const s of r.sources){const a=node('a',s.summary,node('p',undefined,refs));a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';}}
       const next=node('button',r.audit?'沿这一步继续':'继续复核',box);next.className='secondary-button';next.onclick=()=>startRound(next,r.problem,r.audit?r.id:r.parent);
       const a=node('a','导出给 do-math',box);a.className='secondary-button';a.download='MathPath-do-math.zip';a.href='/research/lab/'+workspace()+'/rounds/'+r.id+'/do-math.zip';
@@ -101,21 +110,10 @@
       row.open = index === steps.length - 1;
       format(node('p', undefined, row), step.question);
       const quote = node('blockquote', step.quote, row);
-      const locate = node('button', '查看原文上下文', row);
-      locate.type = 'button'; locate.className = 'quiet';
-      locate.onclick = async () => {
-        locate.disabled = true;
-        try {
-          const record = await api(id + '/papers/' + paper.id);
-          if (!box.isConnected || workspace() !== id) return;
-          const chars = Array.from(record.source_text);
-          quote.replaceChildren(document.createTextNode(chars.slice(Math.max(0, step.char_start - 240), step.char_start).join('')));
-          node('mark', step.quote, quote);
-          quote.append(document.createTextNode(chars.slice(step.char_end, step.char_end + 240).join('')));
-          locate.hidden = true;
-        } catch (error) { message.textContent = error.message; }
-        finally { locate.disabled = false; }
-      };
+      window.MathPathReviewTools.contexts(row,quote,step,async()=>{
+        const record=await api(id+'/papers/'+paper.id);
+        return workspace()===id ? record : null;
+      });
       node('strong', '原文所述', row);
       format(node('p', undefined, row), step.author);
       node('strong', '导读与补充', row);
@@ -203,7 +201,12 @@
       const box=node('article',undefined,$('lab-evidence'));box.className='record';box.id='evidence-'+e.id;
       const label=node('label',undefined,box);label.className='check';const cb=node('input',undefined,label);cb.type='checkbox';cb.value=e.id;cb.name='lab-evidence-choice';node('span',e.title,label);
       const paper=v.papers.find(p=>p.id===e.paper_id);node('p',`${paper?.title||'来源记录'} · ${labels[paper?.reading_scope]||'范围待核对'} · 模型提取，待核对`,box).className='muted';
-      node('blockquote',e.quote,box);node('p',`所供原文字符 ${e.char_start}—${e.char_end}`,box).className='muted';
+      const shortQuote=node('blockquote',e.quote,box);
+      if(e.quote_matches===1)node('p','所供原文字符区间 ['+e.char_start+', '+e.char_end+')',box).className='muted';
+      window.MathPathReviewTools.contexts(box,shortQuote,e,async()=>{
+        const record=await api(id+'/papers/'+e.paper_id);
+        return workspace()===id ? record : null;
+      });
       const dl=node('dl',undefined,box);for(const [k,text]of [['对象与约定',e.objects],['假设',e.assumptions.join('；')||'未给出'],['结论',e.conclusion],['证明方法',e.proof_method],['局限与缺口',e.limitations.join('；')||'仍须对照原文检查']]){node('dt',k,dl);node('dd',text,dl);}
     }
     for(const q of v.questions){

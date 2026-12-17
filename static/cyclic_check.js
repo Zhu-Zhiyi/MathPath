@@ -1,0 +1,45 @@
+/* Exact counts for a 43-vertex circulant, independent of text retrieval. */
+(function (root, make) {
+  'use strict';
+  if (typeof module==='object' && module.exports) module.exports=make();
+  else root.MathPathCyclic=make();
+})(globalThis, function () {
+  'use strict';
+  const original=[1,2,4,6,7,9,11,12,14,15,19,20];
+  const alternative=[1,4,5,6,7,8,9,12,14,17];
+  const distance=(a,b)=>Math.min(Math.abs(a-b),43-Math.abs(a-b));
+  function parse(text) {
+    const s=String(text).normalize('NFKC').trim();
+    if(!s) return [];
+    if (!/^\d+(?:(?:\s*[,、]\s*|\s+)\d+)*$/u.test(s))
+      throw new Error('距离用逗号或空格分隔，例如 1, 2, 4。');
+    const xs=s.split(/[、,\s]+/u).map(Number);
+    if(xs.some(v=>!Number.isInteger(v)||v<1||v>21))throw new Error('只能填写 1 到 21 之间的整数。');
+    if(new Set(xs).size!==xs.length)throw new Error('一个距离只需填写一次，请去掉重复值。');
+    return xs.sort((a,b)=>a-b);
+  }
+  function count(S) {
+    if(!Array.isArray(S) || new Set(S).size!==S.length ||
+        S.some(v=>!Number.isInteger(v)||v<1||v>21))throw new Error('无效的距离集合');
+    const red=new Set(S), e=Array.from({length:43},(_,a)=>
+      Uint8Array.from({length:43},(_,b)=>red.has(distance(a,b))?1:0));
+    let n=0,r=0,b=0,redWitness=null,blueWitness=null;
+    for(let i=0;i<39;i++)for(let j=i+1;j<40;j++)for(let k=j+1;k<41;k++)
+      for(let l=k+1;l<42;l++)for(let m=l+1;m<43;m++){
+        n++;
+        const c=e[i][j];
+        if(e[i][k]!==c||e[i][l]!==c||e[i][m]!==c||e[j][k]!==c||e[j][l]!==c||
+           e[j][m]!==c||e[k][l]!==c||e[k][m]!==c||e[l][m]!==c) continue;
+        if(c){r++; if(!redWitness)redWitness=[i,j,k,l,m];}
+        else {b++; if(!blueWitness)blueWitness=[i,j,k,l,m];}
+      }
+    return {n,red:r,blue:b,redWitness,blueWitness};
+  }
+  function edges(group) {
+    const result=[];
+    for(let i=0;i<group.length;i++)for(let j=0;j<i;j++)
+      result.push({a:group[j],b:group[i],distance:distance(group[j],group[i])});
+    return result;
+  }
+  return {original,alternative,distance,parse,count,edges};
+});

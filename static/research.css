@@ -59,3 +59,8 @@
 .paper-reader blockquote { margin: .7rem 0; padding: .4rem .9rem; border-inline-start: 3px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; }
 .paper-reader input { width: 100%; box-sizing: border-box; }
 .paper-reader .status-text:empty { display: none; }
+.review-scope { border-inline-start: 3px solid var(--brand-line); padding: .5rem .85rem; color: var(--text-2); }
+.review-locator textarea { width: 100%; margin: .4rem 0; box-sizing: border-box; }
+.review-locator li { overflow-wrap: anywhere; margin: .5rem 0; }
+#lab-evidence blockquote, .paper-reader blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+#lab-evidence button.quiet,.paper-reader button.quiet { margin-inline-end: .5rem; }

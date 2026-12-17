@@ -1,0 +1,74 @@
+'use strict';
+// Run in an isolated browser profile. Test feedback is kept in memory and never submitted.
+const {chromium}=require('playwright');
+const path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
+const file=process.argv[2]||pathToFileURL(path.join(__dirname,'../static/review.html')).href;
+const fixture=(name,claims)=>({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify({claims}))});
+async function run(browser,width,height){
+  const page=await browser.newPage({viewport:{width,height},locale:'zh-CN'});
+  page.setDefaultTimeout(6500);
+  const request=[],errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(!r.isNavigationRequest()&&r.url().startsWith('http'))request.push(r.url());});
+  const snapshot=()=>page.evaluate(()=>({right:document.documentElement.scrollWidth,width:innerWidth}));
+  const q=s=>page.locator(s), click=s=>q(s).click(), text=s=>q(s).innerText();
+  const checkSize=async()=>{const v=await snapshot();assert(v.right<=v.width,JSON.stringify(v));};
+  await page.goto(file+(file.includes('?')?'&':'?')+'trial=1');
+  assert(await q('#task').isVisible());await checkSize();
+  await click('#locate');assert.equal(await text('#items .top .tag'),'B');
+  await click('#blue');assert.equal(await text('#items .top .tag'),'C');
+  await click('#scope');assert.equal(await text('#items .top .tag'),'D');
+  await q('#query').fill('在外面买苹果');assert.equal(await q('.top').count(),0);
+  await click('#locate');assert.equal(await q('.top').count(),0);assert.match(await text('#rankStatus'),/缺少/);
+  await click('#red');await click('#compute');
+  assert.equal(await text('#n'),'962,598');assert.equal(await text('#redCount'),'0');
+  assert.equal(await text('#blueCount'),'1,161');assert.equal(await q('#graph circle').count(),5);
+  assert.equal(await q('#graph line.edge').count(),10);
+  await q('#graph .hit').first().focus();assert.match(await text('#edgeLabel'),/蓝边/);
+  await click('#edgeBox summary');assert.equal(await q('#edgeList tr').count(),10);
+  assert((await q('#edgeList tr td:last-child').allInnerTexts()).every(s=>s==='蓝'));
+  await checkSize();await click('#change');assert.equal(await text('#blueCount'),'43');
+  await click('#invert');assert.equal(await text('#redCount'),'43');assert.equal(await text('#blueCount'),'0');
+  await q('#distances').fill('1,2,2');assert(await q('#checkResult').isHidden());
+  await click('#compute');assert.match(await text('#checkError'),/重复/);
+  await q('#distances').fill('');await click('#compute');assert.equal(await text('#blueCount'),'962,598');
+  await click('#restore');assert.equal(await text('#blueCount'),'1,161');
+  await click('#personal');
+  const privateText='PRIVATE_FIXTURE <b>example</b>';
+  await q('#statements').fill('全红的五点组。\n全蓝的五点组。\n'+privateText);
+  await q('#query').fill('全蓝的五点组。');await q('#query').press('Control+Enter');
+  assert.equal(await text('#items .top .tag'),'2');assert.equal(await q('#items b').count(),0);
+  await click('#items .top .use');assert.match(await text('#rankStatus'),/选定/);
+  await q('#choose').setInputFiles(fixture('record.json',[{id:'abc',statement:'红组'},{id:'def',statement:'蓝组'}]));
+  await q('#importStatus').getByText(/已读取 2 条陈述/).waitFor();
+  await q('#chooseReview').setInputFiles(fixture('assessment.json',[{claim:'abc',reason:'请对照蓝组'},{claim:'xyz',reason:'蓝组'}]));
+  await q('#reviewSelect').waitFor();await click('#locate');
+  assert.equal(await text('#stateTag'),'编号直连');assert.equal(await text('#items .top .tag'),'1');
+  await q('#reviews').selectOption('1');await click('#locate');assert.match(await text('#rankStatus'),/编号无匹配/);
+  await q('#reviews').selectOption('0');await q('#query').fill('蓝组');await click('#locate');
+  assert.equal(await text('#items .top .tag'),'2');
+  await q('#choose').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{')});
+  await q('#importStatus').getByText(/无法解析/).waitFor();assert.equal(await q('#statements').inputValue(),'红组\n蓝组');
+  await q('#statements').fill(privateText+'\n第二行');await checkSize();
+  await click('#feedbackLink');await click('#response button[type=submit]');
+  assert(await q('#receipt').isHidden());await q('input[value=part]').check();
+  await q('#understand').selectOption('unknown');await q('#ease').selectOption('3');
+  await q('#comment').fill('AUTOMATED TEST ONLY');await click('#response button[type=submit]');
+  assert(await q('#receipt').isHidden());await q('.consent input').check();
+  await click('#response button[type=submit]');assert(await q('#receipt').isVisible());
+  const reply=await q('#copyText').inputValue();assert(!reply.includes('PRIVATE_FIXTURE'));
+  const data=JSON.parse(reply);
+  assert.deepEqual(Object.keys(data).sort(),['actions','comment','consent','ease','id','outcome','schema','understand']);
+  assert.deepEqual(data.actions,{located:true,counted:true,changed:true});
+  await q('#comment').fill('AUTOMATED TEST ONLY 2');assert(await q('#receipt').isHidden());
+  await click('#response button[type=submit]');assert.equal(JSON.parse(await q('#copyText').inputValue()).id,data.id);
+  await click('#another');assert.equal(await q('#comment').inputValue(),'');
+  assert.equal(await q('#statements').inputValue(),'');assert(await q('#checkResult').isHidden());
+  assert(await q('#lesson').isVisible());await checkSize();
+  assert.deepEqual(errors,[]);assert.deepEqual(request,[]);await page.close();console.log(width+' x '+height+' browser checks OK');
+}
+(async()=>{
+  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
+  try{for(const [w,h] of [[1366,768],[1280,720],[390,844],[320,620]])await run(browser,w,h);}
+  finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,262 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const C=globalThis.MathPathCyclic, R=globalThis.MathPathRank, model=globalThis.MathPathClaimModel;
+  const claims=['两点的圆周距离决定了这条边的颜色。','这个候选中不存在全红的五点组。',
+    '这个候选中存在全蓝的五点组。','考察循环染色，无法排除其他类型的染色。'];
+  const prompts={red:'把所有可能的五个点逐一核对，没有找到全红的五点组。',
+    blue:'只要有一个全蓝的五点组，就说明这个候选没有达到目标。',
+    scope:'这里用到循环对称性，不能推广到任意染色。'};
+  const actions={located:false,counted:false,changed:false};
+  let custom=false, manual='', demo=prompts.red, ids=[], reviews=[], chosenReview=null,
+    last=null, visible=4, selected=-1, reply=null, sessionID=null, ticket=0;
+  const item=(tag,text,parent)=>{
+    const el=document.createElement(tag);
+    if(text!==undefined)el.textContent=text;
+    if(parent)parent.append(el);
+    return el;
+  };
+  const format=n=>n.toLocaleString('en-US');
+  const notify=(s,error=false)=>{
+    $('rankStatus').textContent=s;$('rankStatus').classList.toggle('issue',error);
+  };
+  const scroll=el=>{
+    const r=el.getBoundingClientRect();
+    if(r.bottom>window.innerHeight-12 || r.top<0)el.scrollIntoView({block:'nearest'});
+  };
+  const lines=()=>custom?$('statements').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):claims;
+  const name=i=>custom?'第 '+(i+1)+' 条':String.fromCharCode(65+i);
+  function mark(el,text,words) {
+    // Keep all material as text nodes, including imported mathematical markup.
+    const ranges=[];
+    for(const word of words.slice(0,6)){
+      const start=text.indexOf(word);
+      if(start>=0)ranges.push([start,start+word.length]);
+    }
+    const parts=[];
+    for(const [a,b] of ranges.sort((x,y)=>x[0]-y[0])){
+      if(parts.length&&a<=parts.at(-1)[1])parts.at(-1)[1]=Math.max(b,parts.at(-1)[1]);
+      else parts.push([a,b]);
+    }
+    let offset=0;
+    for(const [a,b] of parts){el.append(text.slice(offset,a));item('mark',text.slice(a,b),el);offset=b;}
+    el.append(text.slice(offset));
+  }
+  function draw(){
+    const source=lines(), list=$('items');
+    list.replaceChildren();
+    const matches=last ? last.items : source.map((s,index)=>({index,words:[]}));
+    $('resultHeading').textContent=last ?
+      (last.direct?'文件中的对应关系':!last.signal?'没有明显的文字关联':
+        (last.highlight?'优先核对这一句':'几条论断需要一起看')) :
+      custom?'待查论断（'+source.length+'）':'推导中的四条论断';
+    $('stateTag').textContent=last?(last.direct?'编号直连':last.signal?'按关联排序':'原文顺序'):'原文顺序';
+    const display=last&&!last.signal&&!last.direct ? source.map((_,index)=>({index,words:[]})) : matches;
+    if(!source.length)item('li','在上方粘贴或读取论断后，内容会显示在这里。',list);
+    for(const [pos,{index,words}] of display.slice(0,visible).entries()){
+      const li=item('li',undefined,list);
+      const first=pos===0&&last?.highlight;
+      if(first)li.classList.add('top');
+      if(selected===index)li.classList.add('chosen');
+      item('span',custom?String(index+1):name(index),li).className='tag';
+      const text=item('div',undefined,li);text.className='line';
+      mark(text,source[index],words);
+      if(first)item('small',last.direct?'原文件用编号指向这一条。':'优先核对 · 仍需人工判断',text);
+      if(last && custom){
+        const choose=item('button',selected===index?'已选':'选这句',li);choose.className='use';
+        choose.setAttribute('aria-label','选定第 '+(index+1)+' 条论断');
+        choose.onclick=()=>{selected=index;notify('你选定了'+name(index)+'，请回到上下文核对条件和结论。');draw();};
+      }
+    }
+    $('showAll').hidden=visible>=source.length;
+    $('showAll').textContent='再显示 '+Math.min(8,Math.max(0,source.length-visible))+' 条';
+  }
+  function resetRank(){
+    last=null;visible=4;selected=-1;
+    notify('按文字关联查找。原句是否成立，还需要核对。');draw();
+  }
+  function chooseMode(useCustom){
+    ticket++;
+    if(custom)manual=$('query').value;else demo=$('query').value;
+    custom=useCustom;
+    $('example').setAttribute('aria-pressed',String(!custom));
+    $('personal').setAttribute('aria-pressed',String(custom));
+    $('lesson').hidden=$('presets').hidden=$('countArea').hidden=custom;
+    $('own').hidden=!custom;
+    $('query').value=custom?manual:demo;
+    resetRank();
+  }
+  function locate(){
+    const q=$('query').value.trim(), source=lines();
+    selected=-1;visible=4;
+    if(!q||source.length<2||source.length>60||source.some(t=>t.length>6000)){
+      resetRank();
+      notify(!q?'请先填写一条复核意见。':'请提供 2 到 60 条论断，每条最多 6,000 字。',true);
+      (!q?$('query'):$('statements')).focus();return;
+    }
+    const ref=custom && chosenReview && chosenReview.reason===q ? chosenReview.claim : null;
+    const linked=ref && ids.filter(id=>id===ref).length===1 ? ids.indexOf(ref):-1;
+    if(linked>=0){
+      last={direct:true,highlight:true,signal:true,items:source.map((s,index)=>({index,words:[]}))
+        .sort((a,b)=>Number(b.index===linked)-Number(a.index===linked))};
+      notify('引用编号与第 '+(linked+1)+' 条相符。未调用排序器，请确认文件来自同一轮。');
+    }else{
+      last=R.rank(q,source,model);
+      const prefix=ref?'编号无匹配或不唯一，已改用文字。':'';
+      if(!last.signal)notify(prefix+'缺少共同词组或变量。请补充一个具体对象，例如“全蓝”。',true);
+      else if(!last.highlight)notify(prefix+'线索不足或前两名接近。请对照原文，不自动选定。',true);
+      else notify(prefix+'先看 '+name(last.items[0].index)+'。共同文字已标出，排序不能判断对错。');
+    }
+    actions.located=true;draw();
+    scroll($('items').firstElementChild);
+  }
+  $('query').value=demo;
+  $('example').onclick=()=>chooseMode(false);$('personal').onclick=()=>chooseMode(true);
+  for(const [id,value] of Object.entries(prompts)) $(id).onclick=()=>{
+    demo=value;$('query').value=value;resetRank();locate();
+  };
+  $('query').oninput=()=>{if(custom)chosenReview=null;resetRank();};
+  $('query').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();locate();}};
+  $('locate').onclick=locate;
+  $('showAll').onclick=()=>{visible+=8;draw();};
+  $('statements').oninput=()=>{ids=[];$('importStatus').textContent='内容已编辑，后续按文字查找。';resetRank();};
+  $('clear').onclick=()=>{
+    ticket++;manual='';$('query').value='';$('statements').value='';ids=[];reviews=[];chosenReview=null;
+    $('reviews').replaceChildren();$('reviewSelect').hidden=true;$('importStatus').textContent='已清空材料。';resetRank();
+  };
+  function selectReview(){
+    chosenReview=reviews[Number($('reviews').value)];
+    $('query').value=chosenReview.reason;manual=chosenReview.reason;resetRank();
+  }
+  $('reviews').onchange=selectReview;
+  async function readFile(input,kind){
+    const file=input.files[0];input.value='';if(!file)return;
+    const current=++ticket;
+    try{
+      if(file.size>2*1024*1024)throw new Error('文件超过 2 MB，请改为粘贴关键句。');
+      const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+      if(current!==ticket||!custom)return;
+      const rows=data.claims;
+      if(!Array.isArray(rows)||!rows.length||rows.length>60)throw new Error('文件需包含 1 到 60 项 claims。');
+      if(kind==='record'){
+        if(rows.length<2||rows.some(t=>!t||typeof t.statement!=='string'||!t.statement.trim()||t.statement.length>6000))
+          throw new Error('record.json 需至少两条有效陈述，每条最多 6,000 字。');
+        const raw=rows.map(r=>r.statement.trim().replace(/[\r\n]+/g,' ')).join('\n');
+        if(raw.length>64000)throw new Error('材料过长，请改为粘贴关键句。');
+        ids=rows.map(r=>typeof r.id==='string'?r.id.trim():'');
+        $('statements').value=raw;resetRank();
+        $('importStatus').textContent='已读取 '+rows.length+' 条陈述。配对时请用同一轮的复核文件。';
+      }else{
+        if(rows.some(t=>!t||typeof t.reason!=='string'||!t.reason.trim()||t.reason.length>4000))
+          throw new Error('每条意见需要有效的 reason，长度不超过 4,000 字。');
+        reviews=rows.map(t=>({claim:typeof t.claim==='string'?t.claim.trim():'',reason:t.reason.trim()}));
+        $('reviews').replaceChildren(...reviews.map((t,i)=>new Option((i+1)+' · '+t.reason.slice(0,65),String(i))));
+        $('reviewSelect').hidden=false;selectReview();
+        $('importStatus').textContent='已读取 '+rows.length+' 条意见。若编号唯一，则优先按编号定位。';
+      }
+    }catch(e){
+      if(current===ticket)$('importStatus').textContent=(e instanceof SyntaxError?'无法解析 JSON。':e.message)+' 保留原有材料。';
+    }
+  }
+  $('choose').onchange=()=>readFile($('choose'),'record');
+  $('chooseReview').onchange=()=>readFile($('chooseReview'),'assessment');
+  function invalidate(){
+    $('checkResult').hidden=true;$('checkError').textContent='';$('edgeBox').open=false;
+  }
+  function setDistances(list){$('distances').value=list.join(', ');invalidate();}
+  function showGraph(example,colour) {
+    const svg=$('graph');svg.replaceChildren();$('edgeLabel').textContent='';
+    svg.hidden=$('graphNote').hidden=!example;
+    if(!example)return;
+    svg.style.color=colour==='红'?'#ab3533':'#184eaa';
+    const points=new Map(example.map((v,i)=>{
+      const a=i*2*Math.PI/5-Math.PI/2;return [v,[96*Math.cos(a),96*Math.sin(a)]];
+    }));
+    function shape(type,attrs){
+      const el=document.createElementNS('http://www.w3.org/2000/svg',type);
+      for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+      svg.append(el);return el;
+    }
+    for(const edge of C.edges(example)){
+      const [x1,y1]=points.get(edge.a),[x2,y2]=points.get(edge.b);
+      const label='点 '+edge.a+' 与 '+edge.b+' 的圆周距离为 '+edge.distance+'，连'+colour+'边。';
+      const hit=shape('line',{x1,y1,x2,y2,class:'hit',tabindex:'0',role:'button','aria-label':label});
+      const line=shape('line',{x1,y1,x2,y2,class:'edge'});
+      const show=()=>{
+        svg.querySelector('.active')?.classList.remove('active');line.classList.add('active');
+        $('edgeLabel').textContent=label;
+      };
+      hit.onclick=hit.onfocus=hit.onpointerenter=show;
+      hit.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}};
+    }
+    for(const [v,[cx,cy]] of points){
+      shape('circle',{cx,cy,r:21});shape('text',{x:cx,y:cy}).textContent=String(v);
+    }
+  }
+  function compute(){
+    invalidate();
+    try{
+      const distances=C.parse($('distances').value), result=C.count(distances);
+      const changed=distances.join(',')!==C.original.join(',');
+      actions.counted=true;actions.changed=actions.changed||changed;
+      $('n').textContent=format(result.n);$('redCount').textContent=format(result.red);
+      $('blueCount').textContent=format(result.blue);
+      const example=result.blueWitness||result.redWitness, colour=result.blueWitness?'蓝':'红';
+      $('verdict').textContent=example ?
+        (changed?'当前染色未达到目标。':'原候选未达到目标。')+
+        (result.red===0?'虽然没有全红组，仍有全蓝组。':result.blue===0?'虽然没有全蓝组，仍有全红组。':'两种颜色都出现了单色组。')
+        :'这份染色符合计数条件，请再用独立方法核实。';
+      $('witness').textContent=example?'例如，点 '+example.join('、')+' 两两之间的十条边全是'+colour+'色。':'';
+      showGraph(example,colour);
+      $('edgeBox').hidden=!example;$('edgeList').replaceChildren();
+      if(example)for(const edge of C.edges(example)){
+        const tr=item('tr',undefined,$('edgeList'));item('td',edge.a+' 与 '+edge.b,tr);item('td',edge.distance,tr);
+        item('td',distances.includes(edge.distance)?'红':'蓝',tr);
+      }
+      $('checkResult').hidden=false;scroll($('checkResult'));
+    }catch(e){$('checkError').textContent=e.message;}
+  }
+  $('distances').oninput=invalidate;
+  $('distances').onkeydown=e=>{if(e.key==='Enter')compute();};
+  $('restore').onclick=()=>{setDistances(C.original);compute();};
+  $('change').onclick=()=>{setDistances(C.alternative);compute();};
+  $('invert').onclick=()=>{
+    try{const s=C.parse($('distances').value);setDistances(Array.from({length:21},(_,i)=>i+1).filter(i=>!s.includes(i)));compute();}
+    catch(e){$('checkError').textContent=e.message;}
+  };
+  $('compute').onclick=compute;setDistances(C.original);resetRank();
+  const trial=new URLSearchParams(location.search).get('trial')==='1';
+  $('task').hidden=$('toFeedback').hidden=!trial;
+  $('feedbackLink').onclick=$('toFeedback').onclick=()=>{$('feedback').open=true;$('feedback').scrollIntoView({block:'start'});};
+  function invalidateReply(){reply=null;$('receipt').hidden=true;$('copyText').value='';$('formStatus').textContent='';}
+  $('response').oninput=invalidateReply;
+  $('response').onsubmit=e=>{
+    e.preventDefault();
+    const data=Object.fromEntries(new FormData(e.currentTarget));
+    if(!data.comment.trim()){$('formStatus').textContent='请写下你的实际体验。';$('comment').focus();return;}
+    if(!sessionID)sessionID=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join('');
+    // Allowlist only. No queries, proof text, profile, address or timing information.
+    reply=JSON.stringify({schema:'mathpath-review-1',id:sessionID,consent:true,outcome:data.outcome,
+      understand:data.understand,ease:Number(data.ease),comment:data.comment.trim(),actions:{...actions}});
+    $('copyText').value=reply;$('receipt').hidden=false;$('formStatus').textContent='已生成，还没有发送。';
+    scroll($('receipt'));
+  };
+  $('copy').onclick=async()=>{
+    if(!reply)return;
+    try{await navigator.clipboard.writeText(reply);$('formStatus').textContent='已复制。请自行交给邀请你的人。';}
+    catch{$('copyText').focus();$('copyText').select();$('formStatus').textContent='浏览器未自动复制，请复制选中的文字。';}
+  };
+  $('download').onclick=()=>{
+    if(!reply)return;
+    const url=URL.createObjectURL(new Blob([reply+'\n'],{type:'application/json'}));
+    const a=item('a');a.href=url;a.download='MathPath-feedback-'+sessionID+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  $('another').onclick=()=>{
+    $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
+    $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
+    setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
+  };
+  // Do not restore personal text into a new trial.
+  $('response').reset();
+})();

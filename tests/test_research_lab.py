@@ -91,6 +91,39 @@ class LabTests(unittest.TestCase):
         e=self.evidence();self.assertEqual(TEXT[e['char_start']:e['char_end']],e['quote']);self.assertTrue(e['review_required'])
         self.assertNotIn('synthetic-key',lab.path(self.w).read_text(encoding='utf-8'))
 
+    def test_duplicate_quote_reports_ambiguity_in_evidence_reading_and_markdown(self):
+        quote='这列函数一致收敛于零函数。'
+        text='📘 对 x^n，这句是错的。'+quote+'\n对 x/n，估计成立。'+quote
+        papers=self.client.post(self.base+'/papers',json={'title':'同句异义','reading_scope':'excerpt',
+                                                          'source_text':text}).json()['papers']
+        pid=papers[0]['id']
+        entry={'title':'一致收敛','quote':quote,'objects':'x/n','assumptions':['0≤x≤1'],
+               'conclusion':quote,'proof_method':'一致估计','limitations':[]}
+        step={'title':'一致收敛','quote':quote,'author':quote,'explanation':'检查上下文','next_question':'对象相同吗？'}
+        with patch.object(lab,'model_value',side_effect=[{'evidence':[entry]},step]):
+            response=self.client.post(self.base+'/papers/'+pid+'/extract')
+            evidence=response.json()['evidence'][0]
+            result=self.client.post(self.base+'/papers/'+pid+'/read',json={'after':0}).json()
+        for row in [evidence,result['papers'][0]['reading'][0]]:
+            self.assertEqual(row['quote_matches'],2)
+            self.assertEqual(text[row['char_start']:row['char_end']],quote)
+        self.assertEqual(self.client.get(self.base+'/markdown').text.count('2 处相同短引'),2)
+
+    def test_quote_offsets_include_overlap_and_preserve_old_records(self):
+        self.assertEqual(lab.quote_location('🙂aaaa','aaa'),{'char_start':1,'char_end':4,'quote_matches':2})
+        self.assertIn('旧记录',lab.quote_scope({'char_start':1,'char_end':4}))
+        self.assertIn('含首不含尾',lab.quote_scope(lab.quote_location('🙂这是第一句','第一句')))
+        for q in ('', '   ', '不存在'):
+            with self.assertRaises(lab.store.LectureError):
+                lab.quote_location('前文   结论',q)
+
+    def test_review_is_available_without_credentials(self):
+        page=self.client.get('/static/review.html')
+        self.assertEqual(page.status_code,200)
+        self.assertIn('复核工作台',page.text)
+        self.assertIn("connect-src 'none'",page.text)
+        self.assertIn('/static/review.html',self.client.get('/static/research.html').text)
+
     def test_invented_quote_rejected_and_no_partial_save(self):
         pid=self.paper()
         row={'title':'Fake','quote':'This quotation does not exist in the material.','objects':'X','assumptions':[],'conclusion':'X','proof_method':'X','limitations':[]}

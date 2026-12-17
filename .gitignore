@@ -30,3 +30,6 @@ evals/results/*
 !/integrations/math-lab.zip
 mathpath-workspace.json
 MathPath-full-backup-*.json
+features.local.json
+MathPath-feedback-*.json
+feedback-private/
