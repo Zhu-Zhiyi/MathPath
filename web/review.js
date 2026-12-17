@@ -8,12 +8,6 @@
     blue:'只要找到一个全蓝的五点组，就能排除这份染色方案。',
     scope:'这里用到循环对称性，不能推广到任意染色。'};
   const actions={located:false,counted:false,changed:false};
-  const forumActions={quote:false,review:false,merge:false};
-  const params=new URLSearchParams(location.search);
-  const trial=params.get('trial')==='1';
-  const threads=globalThis.MathPathForumExamples;
-  const forumMode=params.get('forum')==='1'||(!trial&&params.get('example')!=='1');
-  let inForum=false;
   let custom=false, manual='', demo=prompts.red, ids=[], reviews=[], chosenReview=null,
     last=null, visible=4, selected=-1, reply=null, sessionID=null, ticket=0;
   const item=(tag,text,parent)=>{
@@ -82,11 +76,6 @@
     notify('按文字关联查找。原句是否成立，还需要核对。');draw();
   }
   function chooseMode(useCustom){
-    if(inForum){
-      inForum=false;$('forumPage').hidden=true;$('forumNav').setAttribute('aria-pressed','false');
-      $('lookup').hidden=document.querySelector('.about').hidden=false;
-      updateForm();
-    }
     ticket++;
     if(custom)manual=$('query').value;else demo=$('query').value;
     custom=useCustom;
@@ -309,51 +298,9 @@
     }catch(e){$('familyError').textContent=e.message;}
   };
   $('compute').onclick=compute;setDistances(C.original);resetRank();
+  const trial=new URLSearchParams(location.search).get('trial')==='1';
   $('task').hidden=$('toFeedback').hidden=!trial;
-  $('forumTask').hidden=!trial;
-  $('feedbackLink').onclick=$('forumFeedback').onclick=$('toFeedback').onclick=()=>{$('feedback').open=true;$('feedback').scrollIntoView({block:'start'});};
-  const drafts=new Map();
-  function updateForm(){
-    const form=$('response');
-    drafts.set(!inForum,Object.fromEntries(new FormData(form)));
-    form.reset();invalidateReply();$('feedback').open=false;
-    $('trialIntro').textContent=(inForum?'请点击交叉回复中的引文，并查看独立复核的输入。':'请先试一次定位和枚举。')+'没能完成也可以反馈。结果只在本机生成，由你决定是否交给项目作者。';
-    $('bothLabel').textContent=inForum?'找到了原句，也看过复核收到的材料':'找到了原句，也看懂了枚举结果';
-    $('easeLabel').textContent=inForum?'从回复找到对应原句有多容易？':'找到对应论断有多容易？';
-    $('understandLabel').textContent=inForum?'复核这个岗位会收到什么？':'这次枚举能说明什么？';
-    const answers=inForum?[['all','完整论坛讨论和所有模型的名称'],['draft','原题和合并后的推导']]:
-      [['one','检验当前填写的一组距离'],['all','检验 43 个点的所有染法']];
-    $('understand').replaceChildren();
-    for(const [key,text] of [['','请选择'],...answers,['unknown','还不确定']])item('option',text,$('understand')).value=key;
-    const draft=drafts.get(inForum);
-    if(draft)for(const [key,value] of Object.entries(draft))form.elements.namedItem(key).value=value;
-  }
-  for(const topic of threads)item('option',topic.title,$('topic')).value=topic.id;
-  const preferred=threads.find(t=>t.id===params.get('topic'))||threads[0];
-  $('topic').value=preferred.id;
-  const states=new Map();
-  const searches={
-    reading:'每人读过的书可以不一样吗？',metric:'把所有文本都判负，能有多高的准确率？',
-    handshake:'为什么不可能有人和所有人都握过手，还有人一次都没握过？',
-    matrix:'两个矩阵必须能交换吗？',limit:'逐点收敛允许 N 依赖于 x 吗？',path:'绕行零权环是否改变最短路的长度？'
-  };
-  function openForum(){
-    if(!inForum){
-      inForum=true;ticket++;updateForm();
-      for(const id of ['lesson','own','lookup','countArea','family'])$(id).hidden=true;
-      document.querySelector('.about').hidden=true;
-      for(const id of ['personal','example'])$(id).setAttribute('aria-pressed','false');
-      $('forumNav').setAttribute('aria-pressed','true');$('forumPage').hidden=false;
-    }
-    const t=threads.find(x=>x.id===$('topic').value)||preferred;
-    $('forumProblem').textContent=t.problem;
-    const state=states.get(t.id)||{};
-    states.set(t.id,globalThis.MathPathForum.mount($('discussion'),t,{
-      state,stage:params.get('stage')||'seats',query:searches[t.id],
-      onEvent:event=>{if(Object.hasOwn(forumActions,event))forumActions[event]=true;}
-    }));
-  }
-  $('topic').onchange=$('forumNav').onclick=openForum;
+  $('feedbackLink').onclick=$('toFeedback').onclick=()=>{$('feedback').open=true;$('feedback').scrollIntoView({block:'start'});};
   function invalidateReply(){reply=null;$('receipt').hidden=true;$('copyText').value='';$('formStatus').textContent='';}
   $('response').oninput=invalidateReply;
   $('response').onsubmit=e=>{
@@ -362,8 +309,8 @@
     if(!data.comment.trim()){$('formStatus').textContent='请写下你的实际体验。';$('comment').focus();return;}
     if(!sessionID)sessionID=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join('');
     // Allowlist only. No queries, proof text, profile, address or timing information.
-    reply=JSON.stringify({schema:inForum?'mathpath-forum-1':'mathpath-review-1',id:sessionID,consent:true,outcome:data.outcome,
-      understand:data.understand,ease:Number(data.ease),comment:data.comment.trim(),actions:inForum?{...forumActions}:{...actions}});
+    reply=JSON.stringify({schema:'mathpath-review-1',id:sessionID,consent:true,outcome:data.outcome,
+      understand:data.understand,ease:Number(data.ease),comment:data.comment.trim(),actions:{...actions}});
     $('copyText').value=reply;$('receipt').hidden=false;$('formStatus').textContent='已生成，还没有发送。';
     scroll($('receipt'));
   };
@@ -380,13 +327,11 @@
   };
   $('another').onclick=()=>{
     $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
-    states.clear();drafts.clear();Object.keys(forumActions).forEach(k=>forumActions[k]=false);$('topic').value=preferred.id;
     $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
     $('twoRoutes').open=false;$('quoteInput').value=$('quoteInput').defaultValue;
     $('familyResult').hidden=true;$('familyError').textContent='';$('ring').replaceChildren();$('totals').open=false;
-    setDistances(C.original);$('feedback').open=false;if(forumMode)openForum();window.scrollTo(0,0);
+    setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
   };
   // Do not restore personal text into a new trial.
   $('response').reset();
-  if(forumMode)openForum();
 })();

@@ -133,23 +133,4 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
   #graph{width:188px}
 }
 @media(max-width:700px){#distances{height:74px}#graph{width:192px;margin:4px auto}.evidence{display:block}#graph{display:block}#graph[hidden]{display:none}.evidence #verdict{font-size:18px}}
-.forum-top{align-items:center;gap:12px;margin-bottom:4px}
-.forum-top h1{font-size:clamp(23px,2.7vw,32px);margin:0}
-.topic-choice{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:15px}
-#topic{font-size:16px;color:var(--navy);padding:7px 14px;font-weight:600}
-#forumProblem{font-size:19px;line-height:1.6;padding:8px 0;max-width:none}
-#forumTask{font-size:15px;color:var(--blue)}
-#discussion{margin-top:13px}
-.forum-footer{gap:6px 20px;margin-top:8px;flex-wrap:wrap}
-.forum-footer a{text-underline-offset:3px}
-@media (max-width:760px){
-  header nav{width:100%;gap:5px;justify-content:space-between}
-  header nav button{font-size:clamp(13px,3.7vw,15px);white-space:nowrap}
-  .bar{align-items:flex-start;flex-direction:column;gap:0;padding-top:9px}
-  .forum-top{align-items:center;gap:8px;flex-wrap:wrap}
-  .topic-choice{gap:6px;font-size:14px}
-  #topic{padding:6px;font-size:15px}
-  #forumProblem{font-size:17px}
-}
-@media(max-width:414px){.topic-choice label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

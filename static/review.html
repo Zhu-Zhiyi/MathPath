@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>MathPath · 智能体论坛与复核工作台</title>
+<title>MathPath · 复核工作台</title>
 <style>:root{font:16px/1.62 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif; color:#142b48;background:#f6f8fc;--navy:#102c50;--blue:#184eaa;--sub:#455e7c;--hair:#d2dceb;--muted:#59708c}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ol,fieldset,legend{margin:0}
@@ -141,124 +141,19 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
   #graph{width:188px}
 }
 @media(max-width:700px){#distances{height:74px}#graph{width:192px;margin:4px auto}.evidence{display:block}#graph{display:block}#graph[hidden]{display:none}.evidence #verdict{font-size:18px}}
-.forum-top{align-items:center;gap:12px;margin-bottom:4px}
-.forum-top h1{font-size:clamp(23px,2.7vw,32px);margin:0}
-.topic-choice{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:15px}
-#topic{font-size:16px;color:var(--navy);padding:7px 14px;font-weight:600}
-#forumProblem{font-size:19px;line-height:1.6;padding:8px 0;max-width:none}
-#forumTask{font-size:15px;color:var(--blue)}
-#discussion{margin-top:13px}
-.forum-footer{gap:6px 20px;margin-top:8px;flex-wrap:wrap}
-.forum-footer a{text-underline-offset:3px}
-@media (max-width:760px){
-  header nav{width:100%;gap:5px;justify-content:space-between}
-  header nav button{font-size:clamp(13px,3.7vw,15px);white-space:nowrap}
-  .bar{align-items:flex-start;flex-direction:column;gap:0;padding-top:9px}
-  .forum-top{align-items:center;gap:8px;flex-wrap:wrap}
-  .topic-choice{gap:6px;font-size:14px}
-  #topic{padding:6px;font-size:15px}
-  #forumProblem{font-size:17px}
-}
-@media(max-width:414px){.topic-choice label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-
-/* Same keyboard-accessible discussion on the research page and in a single HTML file. */
-.mp-forum{--mf:#163256;--mf-accent:#1654a1;--mf-line:#d2deef;--mf-fade:#506884;--mf-bg:#f5f8fe;--mf-paper:#fff;--mf-ink:#213958;--mf-teal:#116964;--mf-tint:#ecf7f5;font:16px/1.64 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--mf-ink);border:1px solid var(--mf-line);border-radius:9px;overflow-wrap:anywhere;background:var(--mf-paper);container-type:inline-size;min-width:0}
-.mp-forum *{box-sizing:border-box}
-.mp-forum p{font:inherit;color:inherit;white-space:pre-wrap;margin:10px 0 0}
-.mp-forum button{font:inherit;font-weight:600;border:none;margin:0;box-shadow:none;background:transparent;color:var(--mf-accent);cursor:pointer;line-height:1.45;transition:none;min-height:0;width:auto;padding:0;border-radius:0;display:inline-block}
-.mp-forum button:disabled{opacity:.55;cursor:default}
-.mp-forum button:hover:not(:disabled){text-decoration:underline;text-underline-offset:.22em;transform:none}
-.mp-forum :focus-visible{outline:3px solid #c98215;outline-offset:2px}
-.mp-forum .mf-stages{margin:0;padding:0 22px;display:flex;flex-flow:row wrap;justify-content:flex-start;gap:0 32px;border-bottom:1px solid var(--mf-line);background:none;align-items:center}
-.mp-forum .mf-tab{font-size:17px;color:var(--mf-fade);padding:15px 0 12px;border-bottom:3px solid transparent;white-space:nowrap}
-.mp-forum .mf-tab[aria-pressed=true]{color:var(--mf-accent);border-bottom-color:var(--mf-accent)}
-.mp-forum .mf-pair,.mp-forum .mf-seats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.mp-forum .mf-pair article,.mp-forum .mf-seat{margin:0;border:none;padding:22px 26px;min-width:0;background:none;border-radius:0;box-shadow:none}
-.mp-forum .mf-pair article+article,.mp-forum .mf-seat:nth-child(even){border-left:1px solid var(--mf-line)}
-.mp-forum .mf-seat:nth-child(n+3){border-top:1px solid var(--mf-line)}
-.mp-forum .mf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}
-.mp-forum .mf-name{font-size:21px;color:var(--mf);font-weight:700;line-height:1.4}
-.mp-forum .mf-model{font-weight:600;font-size:17px;color:var(--mf-accent)}
-.mp-forum .mf-kind{margin-left:auto;font-size:15px;color:var(--mf-teal);font-weight:600}
-.mp-forum .mf-version{font-size:14px;color:var(--mf-fade);margin-top:4px}
-.mp-forum .mf-scope{color:var(--mf-fade)}
-.mp-forum .mf-content>.mf-scope{margin:0;border-top:1px solid var(--mf-line);padding:13px 24px;font-size:15px}
-.mp-forum .mf-lead{font-weight:600;color:var(--mf)}
-.mp-forum .mf-dirs{display:flex;flex-wrap:wrap;gap:4px 24px;background:var(--mf-bg);padding:9px 24px;border-bottom:1px solid var(--mf-line)}
-.mp-forum .mf-choice{color:var(--mf-fade);font-size:15px;padding:5px 0}
-.mp-forum .mf-choice[aria-pressed=true]{color:var(--mf-accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.mp-forum mark{border-radius:2px;background:#fff0af;color:#382300;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.mp-forum .mf-target{background:#ffdf78;outline:2px solid #ba7510;outline-offset:1px}
-.mp-forum .mf-quote{margin-top:13px;font-weight:600;padding:9px 13px;border-left:3px solid var(--mf-accent);background:var(--mf-bg);text-align:left;width:100%;color:var(--mf-accent);white-space:pre-wrap;overflow-wrap:anywhere}
-.mp-forum .mf-quote::after{display:block;margin-top:3px;content:"定位原句 ↗";font-size:14px;font-weight:500}
-.mp-forum .mf-action{padding-top:10px;border-top:1px solid var(--mf-line);color:var(--mf-teal)}
-.mp-forum .mf-note{border:0;border-top:1px solid var(--mf-line);border-radius:0;padding:9px 0 0;margin:14px 0 0;background:transparent}
-.mp-forum .mf-note summary{padding:0;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--mf-accent)}
-.mp-forum .mf-search{border:0;margin:0;padding:14px 22px;border-top:1px solid var(--mf-line);background:var(--mf-bg);border-radius:0 0 9px 9px;display:block;max-width:none;width:100%}
-.mp-forum .mf-searchrow,.mp-forum .mf-label{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;color:var(--mf);padding:0;margin:0;font-size:15px;font-weight:600}
-.mp-forum .mf-label{flex:1 1 190px;min-width:0}
-.mp-forum .mf-query{color:var(--mf-ink);background:var(--mf-paper);border:1px solid #9db4cd;padding:8px 13px;flex:1 1 200px;min-width:0;max-width:100%;border-radius:5px;font:inherit;font-weight:400}
-.mp-forum .mf-go{padding:9px 16px;border-radius:5px;background:var(--mf-accent);color:white;font-size:15px}
-.mp-forum .mf-who{width:auto;min-width:0;max-width:100%;font-size:15px;padding:8px;height:42px;line-height:1.4;background:var(--mf-paper);color:var(--mf);border:1px solid #9db4cd;border-radius:5px}
-.mp-forum .mf-results{font-size:15px;color:var(--mf-fade)}
-.mp-forum .mf-result{display:block;text-align:left;max-width:100%;font-weight:500;overflow-wrap:anywhere;margin:6px 0}
-@container (max-width:605px){
-  .mp-forum .mf-search{padding:14px}
-  .mp-forum .mf-searchrow{align-items:flex-end;gap:7px}
-  .mp-forum .mf-label{flex:1 1 100%}
-  .mp-forum .mf-query{flex:1 1 100%;width:100%}
-  .mp-forum .mf-go,.mp-forum .mf-who{padding:10px;flex:auto}
-}
-@container (max-width:760px){
-  .mp-forum .mf-stages{gap:0 18px;padding:0 14px}
-  .mp-forum .mf-tab{padding:11px 0 9px;font-size:15px}
-  .mp-forum .mf-pair article,.mp-forum .mf-seat{padding:16px}
-  .mp-forum .mf-dirs,.mp-forum .mf-content>.mf-scope{padding:10px 14px}
-}
-@container (max-width:605px){
-  .mp-forum .mf-pair,.mp-forum .mf-seats{grid-template-columns:minmax(0,1fr)}
-  .mp-forum .mf-pair article+article,.mp-forum .mf-seat:nth-child(even){border:0;border-top:1px solid var(--mf-line)}
-  .mp-forum .mf-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}
-  .mp-forum .mf-tab{font-size:14px}
-  .mp-forum .mf-name{font-size:19px}
-  .mp-forum .mf-dirs{gap:5px 16px}
-}
-#forum-controls[hidden]{display:none!important}
-#forum-controls{margin:10px 0}
-#forum-controls .mf-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:8px 16px}
-#forum-controls label{display:flex;flex-direction:column;gap:4px;min-width:0}
-#forum-controls select,#forum-controls textarea{max-width:100%;min-width:0;box-sizing:border-box;width:100%}
-#forum-controls span{font-weight:650}
-#forum-controls small{font:inherit;font-size:13px;line-height:1.5}
-.mf-live{margin:12px 0}
-.mf-running{padding:10px 0}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand">MathPath <span>研究工作台</span></div>
+  <div class="brand">MathPath <span>复核工作台</span></div>
   <nav aria-label="切换任务">
-    <button id="forumNav" aria-pressed="false">智能体论坛</button>
     <button id="example" aria-pressed="true">43 点案例</button>
     <button id="personal" aria-pressed="false">自己的材料</button>
     <button id="feedbackLink">试用反馈</button>
   </nav>
 </div></header>
 <main class="wrap">
-  <section id="forumPage" hidden>
-    <div class="sectionbar forum-top">
-      <h1 id="forumTitle">智能体论坛</h1>
-      <div class="topic-choice"><label for="topic">换个课题</label><select id="topic"></select></div>
-    </div>
-    <p class="lead" id="forumProblem"></p>
-    <p class="caption" id="forumTask" hidden>试用任务　打开「交叉回复」，点击引文找到原句，再查看「独立复核」收到了哪些材料。</p>
-    <div id="discussion"></div>
-    <div class="sectionbar forum-footer">
-      <p class="caption">正在查看一次已完成的讨论。<a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026#forum" target="_blank" rel="noreferrer noopener">本机版可自行发起讨论</a>。</p>
-      <button id="forumFeedback" class="linkbutton">记录试用体验</button>
-    </div>
-  </section>
   <section id="lesson">
     <p class="overline">数学研究 · 图论</p>
     <p id="task" hidden>试用任务　请定位一条复核意见，枚举五点组，再到「试用反馈」记录你的判断。</p>
@@ -375,15 +270,15 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
   </details>
   <details id="feedback"><summary>试用反馈<span>自愿填写，约 30 秒</span></summary>
     <form id="response" autocomplete="off">
-      <p id="trialIntro">请先试一次定位和枚举。没能完成也可以反馈。结果只在本机生成，由你决定是否交给项目作者。</p>
+      <p>请先试一次定位和枚举。没能完成也可以反馈。结果只在本机生成，由你决定是否交给项目作者。</p>
       <fieldset><legend>这次试用完成了什么？</legend>
-        <label><input type="radio" name="outcome" value="both" required><span id="bothLabel">找到了原句，也看懂了枚举结果</span></label>
+        <label><input type="radio" name="outcome" value="both" required>找到了原句，也看懂了枚举结果</label>
         <label><input type="radio" name="outcome" value="part">只完成了一部分</label>
         <label><input type="radio" name="outcome" value="stuck">没能完成</label>
       </fieldset>
-      <label id="understandLabel" for="understand">这次枚举能说明什么？</label>
+      <label for="understand">这次枚举能说明什么？</label>
       <select id="understand" name="understand" required><option value="">请选择</option><option value="one">检验当前填写的一组距离</option><option value="all">检验 43 个点的所有染法</option><option value="unknown">还不确定</option></select>
-      <label id="easeLabel" for="ease">找到对应论断有多容易？</label>
+      <label for="ease">找到对应论断有多容易？</label>
       <select id="ease" name="ease" required><option value="">请选择</option><option value="1">1 · 很难</option><option value="2">2 · 比较难</option><option value="3">3 · 一般</option><option value="4">4 · 比较容易</option><option value="5">5 · 很容易</option></select>
       <label for="comment">哪一步最有帮助或最让你困惑？</label>
       <textarea rows="2" id="comment" name="comment" maxlength="350" placeholder="请写下你的实际体验，不要填写姓名、账号或私人材料。" required></textarea>
@@ -399,8 +294,7 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
   </details>
 </main>
 <footer class="wrap">MathPath · 本机运算 · 无需登录 <a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026" rel="noreferrer noopener" target="_blank">项目源代码</a></footer>
-<script>globalThis.MathPathForumExamples=[{"id":"reading","title":"一句话，两种读法","problem":"只知道“每位同学都读过一本书”，能否断定存在一本全班同学都读过的书？假设班级非空，“一本”表示至少一本。区分两种量词顺序，指出各自含义，并给出能区分它们的例子。","roles":{"attempt":{"name":"主攻","task":"写出两种可能的自然语言读法及逻辑式，说明蕴含方向。","provider":"codex-cli","model":"gpt-6.3-astra"},"explore":{"name":"探索","task":"用两个同学和两本书区分两种读法，再提供无歧义的中文改写。","provider":"gemini-cli","model":"gemini-4-neon-medium"},"merge":{"name":"合稿","task":"比较原帖及回复，说明取舍","provider":"codex-cli","model":"gpt-6.3-astra"},"review":{"name":"复核","task":"仅凭原题和合稿独立复核","provider":"gemini-cli","model":"gemini-4-neon-medium"}},"posts":{"attempt":{"id":"attempt","role":"attempt","parents":[],"data":{"route":"区分全称量词与存在量词的顺序，用反例证明逆向蕴含不成立。","argument":"设班级非空，x 表示班中同学，y 表示书，R(x,y) 表示 x 读过 y。\n① ∀x∃y R(x,y)：每位同学都读过至少一本书，所读的书可以不同。\n② ∃y∀x R(x,y)：存在至少一本全班同学都读过的书。\n②蕴含①，因为对任意同学，都可以选取这本共同读过的书。\n①不蕴含②。设全班仅有甲、乙两人，甲只读过书 A，乙只读过书 B，且 A≠B。两人各自都读过书，却没有共同读过的书。因此仅由①不能断定②。","dependency":"无。"},"seconds":18.68},"explore":{"id":"explore","role":"explore","parents":[],"data":{"route":"构造2名同学与2本书的最小二元关系反例，通过0-1表行列手算区分两种量词顺序，并给出无歧义中文改写及失效边界。","argument":"结论：不能断定。原句通常指“对任意同学x，存在书y使x读过y”（先全称后存在，各人所读书可不同）；全班共读则指“存在书y，对任意同学x使x读过y”（先存在后全称，须为同一本书）。最小反例与手算复查：设同学为甲、乙，书为A、B，令甲仅读A、乙仅读B。列0-1阅读表：甲行(1,0)、乙行(0,1)，每行均有1，故前者为真；A列(1,0)、B列(0,1)，均非全1，故后者为假。无歧义改写：前者写为“每位同学都至少读过一本书（所读之书不必相同）”；后者写为“存在至少同一本书，全班每位同学都读过它”。","dependency":"适用条件：班级至少2人、备选书至少2本，且“一本”指至少一本。失效边界：若仅1名同学，或非空班仅1本书，两种量词顺序等价，反例构造失效；若空班，则前提空真且依赖书域非空。"},"seconds":26.79},"attempt_reply":{"id":"attempt_reply","role":"attempt","parents":["explore"],"data":{"quote":"每行均有1，故前者为真","stance":"use","reason":"每行对应一位同学，行中有1表示该同学至少读过一本书。各行的1可以位于不同列，恰好体现存在量词依赖于同学。","action":"合稿时保留二人二书的阅读表，用每行有1、没有全1列说明①真而②假，再补充②蕴含①的理由。"},"seconds":18.53,"location":{"char_start":148,"char_end":159,"quote_matches":1}},"explore_reply":{"id":"explore_reply","role":"explore","parents":["attempt"],"data":{"quote":"②蕴含①，因为对任意同学，都可以选取这本共同读过的书。","stance":"use","reason":"该步在区分两种量词顺序的基础上，补充证明了强命题对弱命题的单向蕴含关系，逻辑准确，与己方的最小反例互补，使二者只能单向推导的逻辑结构更完整。","action":"合稿时保留对方的谓词记法、单向蕴含论证及A≠B的显式限定，结合己方的0-1表检验与无歧义中文改写，并附注单人班或仅有一本书时两式等价的边界条件。"},"seconds":21,"location":{"char_start":107,"char_end":134,"quote_matches":1}},"merge":{"id":"merge","role":"merge","parents":["attempt","explore","attempt_reply","explore_reply"],"data":{"route":"区分两种量词顺序，用二人二书的反例证明两者只能单向蕴含。","argument":"不能断定。设x为班中同学，y为书，R(x,y)表示x读过y。\n① ∀x∃y R(x,y) 表示每位同学都至少读过一本书，所读的书可以不同。\n② ∃y∀x R(x,y) 表示存在一本书，全班同学都读过它。\n②蕴含①，因为每位同学都可选取同一本书。\n反之，设全班仅有甲、乙两人，甲仅读过A，乙仅读过B，且A≠B。以A、B为列，1表示读过，0表示未读过，甲、乙两行分别为(1,0)、(0,1)。每行都有1，却没有全为1的列，故①真而②假。","dependency":"班级非空，“一本”指至少一本。若只有一名同学或书域仅含一本书，则两式等价。","decision":"采纳attempt的谓词记法和单向蕴含证明，采纳explore的阅读表及单人、单书边界，两条交叉回复相互补充。未纳入空班讨论，因题设已排除。二人二书是反例的最小规模，并非一般前提。"},"seconds":23.7},"review":{"id":"review","role":"review","parents":["merge"],"data":{"verdict":"survived_check","finding":"推导有效，复核通过。候选论证准确区分了两种量词顺序及含义，单向蕴含与二人二书反例均成立，未发现逻辑缺口。","check":"核对①∀x∃y R(x,y)与②∃y∀x R(x,y)定义无误；②蕴含①成立；甲仅读A、乙仅读B（A≠B）满足班级非空且①真②假；边界检查中单人或单书时两式确等价。","next_step":"可将结果定稿，或补充说明若允许班级为空且书域为空，①虚真而②为假。"},"seconds":25.35}}},{"id":"metric","title":"分类评估","problem":"二分类器在语料上有 90% 的准确率。仅凭这句话，能否断定它找回了大部分正例？在恰有 10 个正例和 90 个负例的同一批文本上，给出两种准确率都为 90% 而正类召回率相差最大的预测结果。","roles":{"attempt":{"name":"主攻","task":"用准确率、召回率的定义求两个极端，证明差距最大。","provider":"gemini-cli","model":"gemini-4-neon-medium"},"explore":{"name":"探索","task":"从全部预测为负类的基线出发，逐项核实两个混淆矩阵。","provider":"codex-cli","model":"gpt-6.3-astra"},"merge":{"name":"合稿","task":"比较原帖及回复，说明取舍","provider":"gemini-cli","model":"gemini-4-neon-medium"},"review":{"name":"复核","task":"仅凭原题和合稿独立复核","provider":"codex-cli","model":"gpt-6.3-astra"}},"posts":{"attempt":{"id":"attempt","role":"attempt","parents":[],"data":{"route":"不能断定；由准确率与召回率定义及混淆矩阵计数约束，构造正类召回率分别为 0% 与 100% 的两种预测并证其差达理论上限。","argument":"不能断定。设 100 个样本中实际正例 10 个、负例 90 个，对任意预测结果，真正例 TP、假负例 FN、真负例 TN、假正例 FP 为非负整数，满足 TP+FN=10 与 TN+FP=90，故 0\u003c=TP\u003c=10、0\u003c=TN\u003c=90。由定义，准确率=(TP+TN)/100=90% 等价于 TP+TN=90，正类召回率=TP/10，因此对任意预测必有 0%\u003c=召回率\u003c=100%。极端一（全判负）：TP=0、FN=10、TN=90、FP=0，满足约束，准确率 90%，召回率 0%（即反例）。极端二（全找回正例且误报 10 个负例）：TP=10、FN=0、TN=80、FP=10，满足约束，准确率 90%，召回率 100%。两者召回率差 100%，已达上下界之差，故差距最大。","dependency":"无未证部分；仅依赖二分类准确率与正类召回率的标准定义（每个样本恰有一个真实标签与一个预测标签，且实际正例数非零）。"},"seconds":25.29},"explore":{"id":"explore","role":"explore","parents":[],"data":{"route":"从全部预测为负类出发，用等量纠正漏报和增加误报保持准确率不变。","argument":"不能断定。按（真正例、假负例、假正例、真负例）排列，方案一全部判负，得到（0，10，0，90），准确率为(0+90)/100=90%，召回率为0/10=0%。方案二将全部10个正例和任意10个负例判正，得到（10，0，10，80），准确率为(10+80)/100=90%，召回率为10/10=100%。两者相差100个百分点，达到召回率取值范围允许的最大差距。","dependency":"该构造依赖正例数恰等于允许的错误数，且负例足够多。若正例超过错误数，零召回率便无法实现。"},"seconds":19.07},"attempt_reply":{"id":"attempt_reply","role":"attempt","parents":["explore"],"data":{"quote":"两者相差100个百分点，达到召回率取值范围允许的最大差距","stance":"use","reason":"对方构造的两种预测方案直观且满足计数约束，准确率和召回率计算无误；用100个百分点表述差值更严谨，准确指出已达召回率上下界之差，论证可靠可采纳。","action":"合稿时采用对方的两个具体预测方案及相差100个百分点的表述，并补入我方对准确率、召回率定义与0%到100%取值范围的简明说明，使最大差距的依据更完整。"},"seconds":21.59,"location":{"char_start":151,"char_end":179,"quote_matches":1}},"explore_reply":{"id":"explore_reply","role":"explore","parents":["attempt"],"data":{"quote":"两者召回率差 100%","stance":"repair","reason":"两种构造及最大性证明均正确，但百分率的绝对差应使用百分点，避免与相对变化率混淆。","action":"合稿改为“两者召回率相差 100 个百分点，达到理论最大差距”。"},"seconds":17.34,"location":{"char_start":315,"char_end":326,"quote_matches":1}},"merge":{"id":"merge","role":"merge","parents":["attempt","explore","attempt_reply","explore_reply"],"data":{"route":"不能断定；由准确率与正类召回率定义及计数约束，构造召回率分别为 0% 与 100% 的两种预测并证其差达理论上限。","argument":"不能断定。设 10 正例、90 负例对应的非负整数真正例 TP、假负例 FN、真负例 TN、假正例 FP 满足 TP+FN=10、TN+FP=90，则 0\u003c=TP\u003c=10。准确率=(TP+TN)/100，正类召回率=TP/10，范围 0% 至 100%。方案一（全判负）：TP=0、FN=10、TN=90、FP=0，准确率 90%，召回率 0%，即为反例。方案二（10 正例与任 10 负例判正，余 80 负例判负）：TP=10、FN=0、TN=80、FP=10，准确率 90%，召回率 100%。两者召回率相差 100 个百分点，已达理论上限，故差距最大。","dependency":"无未证部分；仅依赖二分类准确率与正类召回率的标准定义（每个样本恰有一个真实标签与一个预测标签，且实际正例数非零）。","decision":"采纳 attempt 定义与证明，及 explore_reply、attempt_reply 改用“相差 100 个百分点”与直观方案的建议（严谨无歧义）；未纳入 explore 依赖中正例数须等于错误数的过强说法。"},"seconds":41.42},"review":{"id":"review","role":"review","parents":["merge"],"data":{"verdict":"survived_check","finding":"推导成立。准确率为90%不能保证找回大部分正例，两种预测的召回率差达到理论上限。","check":"两方案均正确分类90个样本，真正例数分别为0和10，召回率分别为0%和100%。正例数固定为10，召回率差不可能超过100个百分点。","next_step":"可进一步推导固定类别数量和准确率时，正类召回率的可行范围。"},"seconds":19.23}}},{"id":"handshake","title":"握手问题","problem":"聚会上至少有两个人。任意两人最多握手一次，不与自己握手。一定有两个人握手次数相同吗？请说明理由。","roles":{"attempt":{"name":"主攻","task":"从每人可能的握手次数入手，说明哪些值不能同时出现。","provider":"codex-cli","model":"gpt-6.3-astra"},"explore":{"name":"探索","task":"先检查人数最少的情形，再尝试用另一种方法或反设找出关键限制。","provider":"gemini-cli","model":"gemini-4-neon-medium"},"merge":{"name":"合稿","task":"比较原帖及回复，说明取舍","provider":"codex-cli","model":"gpt-6.3-astra"},"review":{"name":"复核","task":"仅凭原题和合稿独立复核","provider":"gemini-cli","model":"gemini-4-neon-medium"}},"posts":{"attempt":{"id":"attempt","role":"attempt","parents":[],"data":{"route":"排除握手次数为0和n−1同时出现的可能，再用抽屉原理证明。","argument":"一定有。设聚会上共有n人，其中n≥2。由于每人不能与自己握手，且任意两人最多握手一次，每人的握手次数只能是0到n−1之间的整数。若有人握手n−1次，则他与其余每个人都握过手，所以无人握手0次。因此，0和n−1不能同时出现，实际握手次数至多有n−1种。由抽屉原理，n人中至少有两人的握手次数相同。","dependency":"无，证明完整。"},"seconds":17.09},"explore":{"id":"explore","role":"explore","parents":[],"data":{"route":"将握手建模为简单无向图的顶点度数，先验 n=2 最小情形，再用反证法与 0 和 n-1 互斥结合抽屉原理证明。","argument":"结论为一定有两人握手次数相同。设人数为 n（n>=2），每人握手次数即简单图顶点度数，取值范围为 0 到 n-1。先查最小情形 n=2：两人不握得(0,0)，互握得(1,1)，必有相同。一般情形用反设：假设 n 人次数互不相同，则 0,1,...,n-1 这 n 个数必各出现一次。于是同时存在握手 0 次的甲与握手 n-1 次的乙。但乙须与其余所有 n-1 人握手，包含甲，这与甲握手 0 次矛盾。故反设不成立，必有两人握手次数相同。手算复查 n=3：若次数为(0,1,2)，2 次者必与另两人全握，0 次者次数至少为 1，立见矛盾。","dependency":"适用于有限且 n>=2 的简单无向图（对称、无自环、无重边）。若允许自握、重复握手、单向关系、n=1 或人数无穷，度集不再受限于互斥的 0 与 n-1，此路线失效。"},"seconds":30.39},"attempt_reply":{"id":"attempt_reply","role":"attempt","parents":["explore"],"data":{"quote":"但乙须与其余所有 n-1 人握手，包含甲","stance":"use","reason":"乙已与其余所有人握手，甲就至少握过一次，故握手次数 0 与 n-1 不可能同时出现。","action":"合稿保留这一互斥论证，直接推出握手次数至多有 n-1 种，再用抽屉原理收尾，省去特殊情形复查。"},"seconds":16.85,"location":{"char_start":167,"char_end":187,"quote_matches":1}},"explore_reply":{"id":"explore_reply","role":"explore","parents":["attempt"],"data":{"quote":"0和n−1不能同时出现，实际握手次数至多有n−1种","stance":"use","reason":"该步由“有人握手n−1次则必与其余每人相握，故无人握手0次”推出两极值互斥，从而将可能取值压至至多n−1种，再接抽屉原理立得结论，逻辑严密且比反证法更直接。","action":"合稿直接采用此互斥加抽屉原理的主证明，并补一句明确人数有限与握手关系对称的适用前提，可附n=2情形作直观核验。"},"seconds":24.78,"location":{"char_start":99,"char_end":124,"quote_matches":1}},"merge":{"id":"merge","role":"merge","parents":["attempt","explore","attempt_reply","explore_reply"],"data":{"route":"利用握手次数0与n−1不能同时出现的性质，结合抽屉原理证明。","argument":"一定有。设聚会上共有n人，n≥2。由于不能与自己握手，且任意两人最多握手一次，每人的握手次数只能是0到n−1之间的整数。若有人握手n−1次，则他与其余每个人都握过手，因此无人握手0次。故0与n−1不能同时出现，实际握手次数至多有n−1种。由抽屉原理，n人中至少有两人的握手次数相同。","dependency":"人数有限且至少为2，握手是双方共同参与的行为。其余条件由题目给出。","decision":"采纳主答者attempt与探索者explore共同认可的互斥加抽屉原理证明，因其直接严密。采纳explore补明适用前提的建议，依attempt建议省去特例复查，亦不另列反证法。"},"seconds":18.78},"review":{"id":"review","role":"review","parents":["merge"],"data":{"verdict":"survived_check","finding":"推导完整有效，未发现逻辑缺口或反例；在常规有限人数与握手对称前提下结论成立。","check":"核对范围、互斥与边界：n≥2时每人次数在0到n−1间；有人达n−1次则全体至少1次，故0与n−1互斥，实际取值至多n−1种，抽屉原理成立；n=2及全0无误，有限与对称前提已明示。","next_step":"可进入最终定稿；若需更严密，可在正文中显式写明人数有限及握手关系对称。"},"seconds":27.57}}},{"id":"limit","title":"函数极限","problem":"闭区间上的连续函数列若逐点收敛，极限函数一定连续吗？如不成立，请给反例和一个能保证连续的充分条件。","roles":{"attempt":{"name":"主攻","task":"用区间 [0,1] 上的幂函数检验原命题，说明极限在端点的表现。","provider":"codex-cli","model":"gpt-6.3-astra"},"explore":{"name":"探索","task":"从量词先后找出误用的步骤，说明增加怎样的条件可以修正。","provider":"gemini-cli","model":"gemini-4-neon-medium"},"merge":{"name":"合稿","task":"比较原帖及回复，说明取舍","provider":"codex-cli","model":"gpt-6.3-astra"},"review":{"name":"复核","task":"仅凭原题和合稿独立复核","provider":"gemini-cli","model":"gemini-4-neon-medium"}},"posts":{"attempt":{"id":"attempt","role":"attempt","parents":[],"data":{"route":"用幂函数列构造反例，再证明一致收敛是保证极限连续的充分条件。","argument":"原命题不成立。对任意正整数 n，令 fₙ(x)=xⁿ，均在 [0,1] 上连续。当 0≤x\u003c1 时，xⁿ→0；当 x=1 时，xⁿ=1。故逐点极限 f 在 [0,1) 上恒为 0，而 f(1)=1，左极限为 0，因此在 1 处不连续。充分条件是一致收敛。设连续函数列 fₙ 在闭区间上一致收敛于 f。任取区间内一点 a 和 ε>0，存在 N 使所有 x 均满足 |fₙ(x)−f(x)|\u003cε/3（n≥N）。由 f_N 连续，存在 δ>0，使区间内 |x−a|\u003cδ 时 |f_N(x)−f_N(a)|\u003cε/3。由三角不等式，|f(x)−f(a)|\u003cε，故 f 连续。","dependency":"无。"},"seconds":19.33},"explore":{"id":"explore","role":"explore","parents":[],"data":{"route":"从三段三角不等式的量词先后切入，定位逐点收敛无法统一选取指标的误用，用闭区间上的幂函数列构造反例并以一致收敛修正。","argument":"不成立。误用在于对 |f(x)-f(x0)| ≤ |f(x)-f_n(x)| + |f_n(x)-f_n(x0)| + |f_n(x0)-f(x0)| 估值时，逐点收敛只给依赖 x 的 N(x,ε)，不能先定与 x 无关的 n 再按 f_n 连续性取 δ。反例：[0,1] 上 f_n(x)=x^n 均连续，极限在 [0,1) 为 0、在 1 为 1，不连续。手算复查：取 ε=1/2，对任意 n 令 x=(1/2)^(1/n)∈(0,1)，得 |f_n(x)-f(x)|=1/2，可见 N 随 x→1 无界。修正：加一致收敛（N 仅依赖 ε）即可先定 n 再取 δ。失效：若极限连续但不一致收敛，如 f_n(x)=nx/(1+n^2x^2)，此路线无法证明连续。","dependency":"依赖连续性定义、实数三角不等式与一致收敛定义；适用于闭区间或一般度量空间上的实值函数列，不要求单调性或可微性，但一致收敛仅是充分非必要条件。"},"seconds":29.97},"attempt_reply":{"id":"attempt_reply","role":"attempt","parents":["explore"],"data":{"quote":"逐点收敛只给依赖 x 的 N(x,ε)","stance":"use","reason":"逐点收敛允许 N 随 x 变化，无法保证同一指标在邻域内统一控制误差，准确指出了连续性证明的缺口。","action":"合稿时保留量词分析，再用一致收敛统一选取 N，利用 f_N 的连续性选取 δ，完成三段 ε/3 估计。"},"seconds":16.77,"location":{"char_start":80,"char_end":99,"quote_matches":1}},"explore_reply":{"id":"explore_reply","role":"explore","parents":["attempt"],"data":{"quote":"存在 N 使所有 x 均满足 |fₙ(x)−f(x)|\u003cε/3","stance":"use","reason":"该步准确刻画了一致收敛中指标 N 与 x 无关的核心性质，使后续能固定 f_N 并利用其连续性控制中间项，与我方关于三段三角不等式量词次序的分析完全契合，证明严格有效。","action":"合稿时采用对方的反例与 ε/3 证明，补写三段三角不等式展开步骤并统一函数下标记号；同时融入我方对逐点收敛量词失效的说明，并注明一致收敛仅是充分非必要条件。"},"seconds":24.89,"location":{"char_start":166,"char_end":197,"quote_matches":1}},"merge":{"id":"merge","role":"merge","parents":["attempt","explore","attempt_reply","explore_reply"],"data":{"route":"用幂函数列构造反例，再从量词次序说明一致收敛为何能保证极限连续。","argument":"不一定。令 fₙ(x)=xⁿ，均在 [0,1] 上连续。其逐点极限 f 在 [0,1) 上恒为 0，而 f(1)=1，故在 1 处不连续。逐点收敛允许指标随 x 变化，无法保证统一控制误差。充分条件是一致收敛。任取闭区间内一点 a 和 ε>0，由一致收敛可固定 N，使所有 x 均满足 |f_N(x)−f(x)|\u003cε/3。由 f_N 连续，存在 δ>0，使区间内 |x−a|\u003cδ 时，|f_N(x)−f_N(a)|\u003cε/3。于是 |f(x)−f(a)|≤|f(x)−f_N(x)|+|f_N(x)−f_N(a)|+|f_N(a)−f(a)|\u003cε，故 f 连续。","dependency":"仅依赖收敛与连续性的定义、幂函数的基本极限及三角不等式，无未决疑点。","decision":"采纳 attempt（主解岗）的反例与证明，以及 explore（探索岗）的量词分析和展开估计建议，二者互补且正确。未纳入非必要性示例及额外验算，因题目只要求一个充分条件。"},"seconds":20.3},"review":{"id":"review","role":"review","parents":["merge"],"data":{"verdict":"survived_check","finding":"推导通过复核。反例构造有效，一致收敛的充分性及经典 ε/3 论证严密，无逻辑缺口。","check":"反例 [0,1] 上 fₙ(x)=xⁿ 连续，逐点极限在 1 处左极限 0≠1 不连续。证明先依 ε 固定与 x 无关的 N，再依 f_N 连续取 δ 并限定区间内 |x−a|\u003cδ 兼顾端点，三角不等式合成小于 ε，无误。","next_step":"可补充说明闭区间非必须，或进一步对比 Dini 定理等依赖单调性的其他充分条件。"},"seconds":24.06}}},{"id":"matrix","title":"矩阵平方","problem":"对于同阶实方阵 A 和 B，(A+B)²=A²+2AB+B² 总是成立吗？给出成立的充要条件，并在不成立时举例。","roles":{"attempt":{"name":"主攻","task":"逐项展开并给出充要条件。","provider":"codex-cli","model":"gpt-6.3-astra"},"explore":{"name":"探索","task":"用只有一个非零元的二阶矩阵构造反例，逐项核验。","provider":"gemini-cli","model":"gemini-4-neon-medium"},"merge":{"name":"合稿","task":"比较原帖及回复，说明取舍","provider":"codex-cli","model":"gpt-6.3-astra"},"review":{"name":"复核","task":"仅凭原题和合稿独立复核","provider":"gemini-cli","model":"gemini-4-neon-medium"}},"posts":{"attempt":{"id":"attempt","role":"attempt","parents":[],"data":{"route":"利用矩阵乘法的分配律展开两边，比较交叉项。","argument":"不总成立。对任意同阶实方阵 A、B，由分配律得 (A+B)²=A²+AB+BA+B²。两边消去公共项，原等式成立 ⇔ AB+BA=2AB ⇔ BA=AB。故充要条件是 A 与 B 可交换。取 A=[[0,1],[0,0]]，B=[[0,0],[1,0]]。直接计算得 AB=[[1,0],[0,0]]，BA=[[0,0],[0,1]]。由于 AB≠BA，原等式不成立。","dependency":"无，充要条件及反例均已证明。"},"seconds":19.79},"explore":{"id":"explore","role":"explore","parents":[],"data":{"route":"由矩阵分配律推出充要条件为 AB=BA，再用仅含单个非零元的二阶矩阵基 E_11 与 E_12 构造反例并逐项手算核验。","argument":"不总是成立。由分配律得 (A+B)²=A²+AB+BA+B²，与 A²+2AB+B² 对比并消去相同项，可知等式成立的充要条件是 AB=BA（两矩阵可交换）。在二阶情形取仅含一个非零元的矩阵 A=[[1,0],[0,0]] 与 B=[[0,1],[0,0]]。逐项手算：A+B=[[1,1],[0,0]]，故左边 (A+B)²=[[1,1],[0,0]]。又 A²=[[1,0],[0,0]]，B²=[[0,0],[0,0]]，AB=[[0,1],[0,0]]，BA=[[0,0],[0,0]]，故右边 A²+2AB+B²=[[1,2],[0,0]]。对比 (1,2) 元得 1≠2，且 AB≠BA，反例成立。","dependency":"推导依赖矩阵乘法分配律与加法消去律，充要条件对任意 n≥1 成立。该反例路线仅适用于 n≥2；当 n=1 时矩阵退化为实数恒可交换而失效，且若所选单非零元矩阵均在对角线上或下标无法相乘衔接也会失效。"},"seconds":28.56},"attempt_reply":{"id":"attempt_reply","role":"attempt","parents":["explore"],"data":{"quote":"对比 (1,2) 元得 1≠2","stance":"use","reason":"两边的第 (1,2) 元分别为 1 和 2，单个对应元素不同就足以证明矩阵不相等。","action":"合稿采用该二阶反例，保留 AB=B、BA=0 的计算，并用第 (1,2) 元的差异直观展示原等式失效。"},"seconds":24.3,"location":{"char_start":276,"char_end":291,"quote_matches":1}},"explore_reply":{"id":"explore_reply","role":"explore","parents":["attempt"],"data":{"quote":"两边消去公共项，原等式成立 ⇔ AB+BA=2AB ⇔ BA=AB。","stance":"use","reason":"该步用等价符号清晰给出由展开式消去公共项推得可交换条件的完整逻辑，比纯文字叙述更紧凑严谨，且对任意阶实方阵均成立。","action":"合稿时直接采用此等价推导链证明充要条件；反例部分可结合双方矩阵，补算 (A+B)² 与 A²+2AB+B² 的具体结果并注明一阶恒成立。"},"seconds":27.43,"location":{"char_start":43,"char_end":77,"quote_matches":1}},"merge":{"id":"merge","role":"merge","parents":["attempt","explore","attempt_reply","explore_reply"],"data":{"route":"由矩阵乘法分配律展开并比较交叉项，再构造二阶反例。","argument":"不总成立。由分配律得 (A+B)²=A²+AB+BA+B²。因此原等式成立 ⇔ AB+BA=2AB ⇔ BA=AB，即充要条件是 A 与 B 可交换。取 A=[[1,0],[0,0]]，B=[[0,1],[0,0]]，则 A²=A，B²=0，AB=B，BA=0。故 (A+B)²=[[1,1],[0,0]]，而 A²+2AB+B²=[[1,2],[0,0]]。两边第 (1,2) 元分别为 1 和 2，原等式不成立。","dependency":"仅依赖矩阵乘法分配律和加法消去律。充要条件适用于任意正整数阶，一阶实方阵恒可交换。无未决疑点。","decision":"采纳 attempt 的反例选取与对应元素比较建议，直观易核验；采纳 explore 的等价推导和一阶说明，逻辑完整。两组反例均正确，仅保留一组以免重复。"},"seconds":18.45},"review":{"id":"review","role":"review","parents":["merge"],"data":{"verdict":"survived_check","finding":"推导完整有效，结论、充要条件及反例均正确，未发现逻辑缺口或计算错误。","check":"由分配律与加法消去律得原式等价于AB=BA，适用于任意正整数阶（一阶恒成立）。复算反例：A²=A，B²=0，AB=B，BA=0，故(A+B)²=[[1,1],[0,0]]≠[[1,2],[0,0]]。","next_step":"可直接采纳该解答；若需拓展，可进一步讨论高次二项式(A+B)ⁿ展开成立的条件。"},"seconds":24.22}}},{"id":"path","title":"最短路","problem":"一张有限有向图的边长都非负。起点到终点有路径。能否保证存在一条不重复顶点的最短路？每条最短游走都不重复顶点吗？","roles":{"attempt":{"name":"主攻","task":"通过删去回路讨论是否存在简单最短路。","provider":"codex-cli","model":"gpt-6.3-astra"},"explore":{"name":"探索","task":"考察零权环，区分存在和任意。","provider":"gemini-cli","model":"gemini-4-neon-medium"},"merge":{"name":"合稿","task":"比较原帖及回复，说明取舍","provider":"codex-cli","model":"gpt-6.3-astra"},"review":{"name":"复核","task":"仅凭原题和合稿独立复核","provider":"gemini-cli","model":"gemini-4-neon-medium"}},"posts":{"attempt":{"id":"attempt","role":"attempt","parents":[],"data":{"route":"删去重复顶点之间的闭合子游走，利用边长非负和图的有限性证明存在性，再用零长回路构造反例。","argument":"对任意从起点到终点的游走，若某顶点重复出现，删去其两次出现之间的闭合子游走。所得游走起终点不变，因边长非负，总长度不增加，且边数严格减少。反复操作必终止，得到不重复顶点的路径。有限图中此类路径只有有限条，且由可达性知至少有一条。取其中长度最小者，由上述删去过程知其长度不超过任意游走，故存在简单最短路。但并非每条最短游走都简单。例如图仅有边 s→a、a→b、b→a、a→t，长度依次为1、0、0、1。任何从s到t的游走长度均为2，而游走s→a→b→a→t重复了顶点a。","dependency":"无未证部分。若起终点相同，允许零条边的平凡路径。"},"seconds":20.6},"explore":{"id":"explore","role":"explore","parents":[],"data":{"route":"通过删去重复顶点间的非负权闭游走证明最短简单路必存在，并用含零权环的极小反例否定任意最短游走皆简单。","argument":"设有限有向图边权均非负且起点 s 到终点 t 可达。先证存在性：对任意 s 到 t 的游走，若某顶点重复出现，删去两次出现之间的闭游走后仍连通 s 与 t，且因边权非负，总权不增、边数严格减少；有限步后必得权不大于原游走的简单路。又因有限图中 s 到 t 的简单路非空且有限，其中必有最小权者，它也是全局最短游走（含 s=t 时零边平凡路权为 0）。再证“任意”不成立：取三点 s,a,t 与三边 s->a(0)、a->s(0)、a->t(1)。手算复查：简单路 s->a->t 权为 0+1=1；绕行零权环一次得游走 s->a->s->a->t，权为 0+0+0+1=1，同为最短却重复了 s 与 a。故答案依次为“能保证”与“不是”。","dependency":"依赖图有限与边权非负。若允许负权边，删环可能使总权变大，含负环时最短游走不存在，删环论证失效；若图无限，最小权可能取不到。反之若边权严格为正，则无零权环，每条最短游走都必不重复顶点。"},"seconds":31.78},"attempt_reply":{"id":"attempt_reply","role":"attempt","parents":["explore"],"data":{"quote":"总权不增、边数严格减少","stance":"use","reason":"总权不增保证删环后不会损失最优性，边数严格减少保证操作终止，即使存在零权环也成立。","action":"合稿采用该删环论证和三点反例，补明到达 t 必经权为 1 的边 a->t，故两条游走均为最短。"},"seconds":14.67,"location":{"char_start":85,"char_end":96,"quote_matches":1}},"explore_reply":{"id":"explore_reply","role":"explore","parents":["attempt"],"data":{"quote":"取其中长度最小者，由上述删去过程知其长度不超过任意游走","stance":"use","reason":"该步将简单路集合中的最小长度直接与任意游走比较，既避开了直接对无限游走集取最小值的隐患，又严密说明了最短简单路也是全局最短游走，逻辑完整无漏洞。","action":"合稿可直接采用此先在有限简单路中取最小、再由删环不增说明全局最优的框架，并在正文补一句说明起终点重合时零边平凡路有效，再配上任一零权环反例即可。"},"seconds":28.09,"location":{"char_start":114,"char_end":141,"quote_matches":1}},"merge":{"id":"merge","role":"merge","parents":["attempt","explore","attempt_reply","explore_reply"],"data":{"route":"删去非负长度的闭合子游走证明简单最短路存在，再用零长环构造反例。","argument":"对任意从 s 到 t 的游走，若某顶点重复出现，就删去其两次出现之间的闭合子游走。起终点不变，长度不增，边数严格减少，故有限步后得到简单路。有限图中从 s 到 t 的简单路非空且有限，取其中最短者，由删环过程知其长度不超过任意游走，故为全局最短路。若 s=t，零边平凡路即为最短路。但并非每条最短游走都简单。设图仅有边 s→a、a→s、a→t，长度依次为 0、0、1。到达 t 必经长度为 1 的边 a→t，故游走 s→a→s→a→t 长度为 1，已是最短，却重复了 s 和 a。","dependency":"依赖图有限、边长非负及终点可达。允许零边平凡路。无遗留疑点。","decision":"采纳 attempt（证明岗）的删环终止论证、三点反例及长度下界，采纳 explore（探索岗）的有限集取最小框架和平凡路说明，逻辑完整。未纳入四点反例及题外推广，也不主张反例极小。"},"seconds":23.75},"review":{"id":"review","role":"review","parents":["merge"],"data":{"verdict":"survived_check","finding":"推导完整有效，未发现逻辑缺口或反例。两问结论均正确：有限非负权有向图中必存在简单最短路，但最短游走不必简单。","check":"删环步利用非负权与边数递减，将任意游走化为不更长的简单路；有限图简单路非空有限，其最短者即全局最短，含s=t情形。反例仅边a→t入t且长为1，故最短长为1，游走s→a→s→a→t长为1且重复顶点，均成立。","next_step":"可进一步讨论严格正边权下每条最短游走是否必为简单路，作为结论的对照补充。"},"seconds":39.62}}}];
-/* One implementation for local files, the research view, and the offline evaluator. */
+<script>/* One implementation for local files, the research view, and the offline evaluator. */
 (function (root, make) {
   'use strict';
   if (typeof module === 'object' && module.exports) module.exports = make();
@@ -615,176 +509,6 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
   return {original,alternative,distance,parse,count,edges,extractGroup,verify,checkFamily};
 });
 
-/* Shared, read-only renderer for a live project's posts and a public course example. */
-(function(root){
-  'use strict';
-  const roles=['attempt','explore','merge','review'];
-  const names={attempt:'主攻',explore:'探索',merge:'合稿',review:'复核'};
-  const stageNames={seats:'任务分配',start:'独立发帖',replies:'交叉回复',merge:'合稿取舍',review:'独立复核'};
-  const tones={use:'建议采用',question:'提出质疑',repair:'建议修正'};
-  const verdicts={gap:'发现缺口',counterexample_candidate:'发现候选反例',survived_check:'通过本轮检查'};
-  function el(parent,tag,cls,value){
-    const n=document.createElement(tag);if(cls)n.className=cls;
-    if(value!==undefined)n.textContent=value; parent.append(n);return n;
-  }
-  function button(parent,cls,caption,act){
-    const b=el(parent,'button',cls,caption);b.type='button';b.onclick=act;return b;
-  }
-  // Keep source coordinates in JS string units. Never treat an approximate match as a citation.
-  function search(thread,query,ranker,model,author='all'){
-    const lines=[],hits=[];
-    const q=query.trim();
-    if(!q)return {items:[],exact:false};
-    for(const role of roles.slice(0,2)){
-      if(author!=='all'&&role!==author)continue;
-      const raw=thread.posts[role]?.data.argument;
-      if(!raw)continue;
-      const i=raw.indexOf(q);
-      if(i>=0)hits.push({role,text:q,start:i});
-      for(const m of raw.matchAll(/[^。！？\n]+[。！？]?/gu)){
-        const text=m[0].trim();
-        if(text)lines.push({role,text,start:m.index+m[0].indexOf(text)});
-      }
-    }
-    if(hits.length)return {items:hits,exact:true};
-    if(!lines.length)return {items:[],exact:false};
-    const ranked=ranker.rank(q,lines.map(x=>x.text),model);
-    const items=ranked.items.filter(o=>ranker.hasSignal(o.x)).map(o=>lines[o.index]);
-    return {items,exact:false};
-  }
-  function mount(host,thread,options={}){
-    const posts=thread.posts, seats=thread.roles;
-    const present={seats:true,start:!!(posts.attempt||posts.explore),replies:!!(posts.attempt_reply||posts.explore_reply),
-                   merge:!!posts.merge,review:!!posts.review};
-    const ui=options.state||{};
-    if(!Object.hasOwn(present,ui.stage)||!present[ui.stage])ui.stage=Object.hasOwn(present,options.stage)&&present[options.stage]?options.stage:'seats';
-    if(!posts[ui.reply])ui.reply=posts.explore_reply?'explore_reply':'attempt_reply';
-    host.classList.add('mp-forum');host.replaceChildren();
-    const tabs=el(host,'nav','mf-stages');tabs.setAttribute('aria-label','查看讨论阶段');
-    const content=el(host,'div','mf-content');
-    const ranker=root.MathPathRank,model=root.MathPathClaimModel;
-    if(present.start&&ranker&&model){
-      const form=el(host,'form','mf-search'),row=el(form,'div','mf-searchrow');
-      const label=el(row,'label','mf-label','用自己的话查原帖');
-      const input=el(label,'input','mf-query');input.type='search';input.maxLength=300;
-      input.autocomplete='off';input.value=ui.query??(options.query||'');
-      input.placeholder='输入想核对的一句话';input.setAttribute('aria-label','用自己的话查原帖');
-      const who=el(row,'select','mf-who');who.setAttribute('aria-label','检索范围');
-      for(const role of ['all','attempt','explore']){
-        if(role==='all'||posts[role])el(who,'option','',role==='all'?'全部原帖':'只查'+names[role]).value=role;
-      }
-      who.value=ui.who||'all';
-      const go=el(row,'button','mf-go','查找原句');go.type='submit';
-      const out=el(form,'div','mf-results');out.setAttribute('aria-live','polite');
-      input.oninput=who.onchange=()=>{ui.query=input.value;ui.who=who.value;ui.hit=null;out.replaceChildren();};
-      form.onsubmit=e=>{
-        e.preventDefault();out.replaceChildren();ui.query=input.value;
-        if(input.value.trim().length<2){el(out,'p','','请至少输入两个字符。');return;}
-        const found=search(thread,input.value,ranker,model,who.value);
-        if(!found.items.length){el(out,'p','','暂时找不到相关原句，请换用原帖中的词语。');return;}
-        el(out,'p','',found.exact?'原文命中，点击查看上下文。':'按字词、数字和符号的关联排序。点击候选句回到原帖核对。');
-        for(const hit of found.items.slice(0,2)){
-          button(out,'mf-result',names[hit.role]+'　'+hit.text,()=>{
-            ui.stage='start';ui.hit=hit;redraw();
-            const mark=content.querySelector('mark');
-            if(mark){mark.tabIndex=-1;mark.focus({preventScroll:true});mark.scrollIntoView({block:'nearest'});}
-          });
-        }
-        out.scrollIntoView({block:'nearest'});
-      };
-    }
-    const head=(parent,key,mode='')=>{
-      const seat=seats[key],row=el(parent,'div','mf-head');
-      el(row,'strong','mf-name',names[key]);
-      const model=({'codex-cli':'Codex','gemini-cli':'Gemini','chatgpt':'ChatGPT'})[seat.provider];
-      const text=el(row,'span','mf-model',model||seat.model);text.title=seat.model;
-      if(mode)el(row,'span','mf-kind',mode);
-    };
-    const para=(parent,text,cls='')=>el(parent,'p',cls,text);
-    const note=(parent,title,text)=>{
-      const d=el(parent,'details','mf-note');el(d,'summary','',title);para(d,text);return d;
-    };
-    const pair=()=>{const area=el(content,'div','mf-pair');return [el(area,'article'),el(area,'article')];};
-    function showSeats(){
-      const list=el(content,'div','mf-seats');
-      for(const k of roles){
-        const li=el(list,'div','mf-seat');head(li,k);
-        para(li,seats[k].task,'mf-duty');para(li,seats[k].model,'mf-version');
-      }
-      para(content,'主攻和探索先各自发帖，再互相引用。合稿说明取舍，复核只读原题和合稿。','mf-scope');
-    }
-    function showStart(){
-      const parts=pair();
-      for(const [i,key] of ['attempt','explore'].entries()){
-        const post=posts[key],piece=parts[i];head(piece,key,'原帖');
-        if(!post){para(piece,'等待发帖。','mf-scope');continue;}
-        para(piece,post.data.route,'mf-lead');
-        const raw=post.data.argument,hit=ui.hit;
-        if(hit?.role===key&&raw.slice(hit.start,hit.start+hit.text.length)===hit.text){
-          const source=para(piece,'');source.append(raw.slice(0,hit.start));
-          el(source,'mark','mf-target',hit.text);source.append(raw.slice(hit.start+hit.text.length));
-        }else para(piece,raw);
-        note(piece,'前提和适用范围',post.data.dependency);
-      }
-    }
-    function showReplies(){
-      const switcher=el(content,'div','mf-dirs');
-      for(const id of ['explore_reply','attempt_reply']){
-        const item=posts[id];if(!item)continue;
-        const b=button(switcher,'mf-choice',names[item.role]+' 回复 '+names[item.parents[0]],()=>{
-          ui.reply=id;redraw();content.querySelector('.mf-choice[aria-pressed="true"]').focus({preventScroll:true});
-        });
-        b.dataset.reply=id;b.setAttribute('aria-pressed',String(id===ui.reply));
-      }
-      const [src,response]=pair(),reply=posts[ui.reply],key=reply.parents[0],post=posts[key];
-      head(src,key,'原帖');head(response,reply.role,tones[reply.data.stance]);
-      const raw=post.data.argument,quote=reply.data.quote,target=para(src,'','mf-source');
-      const start=raw.indexOf(quote);
-      if(start>=0){
-        target.append(raw.slice(0,start));const mark=el(target,'mark','',quote);target.append(raw.slice(start+quote.length));
-        const jump=button(response,'mf-quote','“'+quote+'”',()=>{
-          mark.classList.toggle('mf-target',true);
-          mark.tabIndex=-1;mark.focus({preventScroll:true});mark.scrollIntoView({block:'nearest'});
-          options.onEvent?.('quote');
-        });
-        jump.title='在原帖中定位引文';jump.setAttribute('aria-label','在原帖中定位引文 '+quote);
-        if(raw.indexOf(quote,start+1)>=0)para(src,'原文有多处相同片段，已标出第一处。','mf-scope');
-      }else{
-        target.textContent=raw;para(response,'未在原帖找到这段引文，请回到原文核对。','mf-scope');
-      }
-      para(response,reply.data.reason);para(response,reply.data.action,'mf-action');
-    }
-    function showMerge(){
-      const [why,out]=pair(),d=posts.merge.data;
-      head(why,'merge','取舍依据');para(why,d.decision);
-      el(out,'strong','mf-name','合并后的推导');para(out,d.argument);
-      note(out,'关键前提',d.dependency);
-    }
-    function showReview(){
-      const [doc,out]=pair(),d=posts.review.data;
-      el(doc,'strong','mf-name','复核收到的材料');
-      para(doc,'只提供原题和合稿。原帖、回复、取舍理由和模型名称均不发送给复核。','mf-scope');
-      note(doc,'原题',thread.problem);note(doc,'合稿',Object.values({
-        route:posts.merge.data.route,argument:posts.merge.data.argument,dependency:posts.merge.data.dependency
-      }).join('\n'));
-      head(out,'review',verdicts[d.verdict]);
-      para(out,d.finding);note(out,'查看复核依据',d.check);para(out,d.next_step,'mf-action');
-    }
-    const parts={seats:showSeats,start:showStart,replies:showReplies,merge:showMerge,review:showReview};
-    function redraw(){
-      for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(ui.stage===b.dataset.stage));
-      content.replaceChildren();content.dataset.stage=ui.stage;parts[ui.stage]();
-    }
-    for(const [key,label] of Object.entries(stageNames)){
-      const b=button(tabs,'mf-tab',label,()=>{ui.stage=key;redraw();options.onEvent?.(key);});
-      b.dataset.stage=key;b.disabled=!present[key];
-    }
-    redraw();
-    return ui;
-  }
-  root.MathPathForum={mount,search};
-})(globalThis);
-
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -795,12 +519,6 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     blue:'只要找到一个全蓝的五点组，就能排除这份染色方案。',
     scope:'这里用到循环对称性，不能推广到任意染色。'};
   const actions={located:false,counted:false,changed:false};
-  const forumActions={quote:false,review:false,merge:false};
-  const params=new URLSearchParams(location.search);
-  const trial=params.get('trial')==='1';
-  const threads=globalThis.MathPathForumExamples;
-  const forumMode=params.get('forum')==='1'||(!trial&&params.get('example')!=='1');
-  let inForum=false;
   let custom=false, manual='', demo=prompts.red, ids=[], reviews=[], chosenReview=null,
     last=null, visible=4, selected=-1, reply=null, sessionID=null, ticket=0;
   const item=(tag,text,parent)=>{
@@ -869,11 +587,6 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     notify('按文字关联查找。原句是否成立，还需要核对。');draw();
   }
   function chooseMode(useCustom){
-    if(inForum){
-      inForum=false;$('forumPage').hidden=true;$('forumNav').setAttribute('aria-pressed','false');
-      $('lookup').hidden=document.querySelector('.about').hidden=false;
-      updateForm();
-    }
     ticket++;
     if(custom)manual=$('query').value;else demo=$('query').value;
     custom=useCustom;
@@ -1096,51 +809,9 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     }catch(e){$('familyError').textContent=e.message;}
   };
   $('compute').onclick=compute;setDistances(C.original);resetRank();
+  const trial=new URLSearchParams(location.search).get('trial')==='1';
   $('task').hidden=$('toFeedback').hidden=!trial;
-  $('forumTask').hidden=!trial;
-  $('feedbackLink').onclick=$('forumFeedback').onclick=$('toFeedback').onclick=()=>{$('feedback').open=true;$('feedback').scrollIntoView({block:'start'});};
-  const drafts=new Map();
-  function updateForm(){
-    const form=$('response');
-    drafts.set(!inForum,Object.fromEntries(new FormData(form)));
-    form.reset();invalidateReply();$('feedback').open=false;
-    $('trialIntro').textContent=(inForum?'请点击交叉回复中的引文，并查看独立复核的输入。':'请先试一次定位和枚举。')+'没能完成也可以反馈。结果只在本机生成，由你决定是否交给项目作者。';
-    $('bothLabel').textContent=inForum?'找到了原句，也看过复核收到的材料':'找到了原句，也看懂了枚举结果';
-    $('easeLabel').textContent=inForum?'从回复找到对应原句有多容易？':'找到对应论断有多容易？';
-    $('understandLabel').textContent=inForum?'复核这个岗位会收到什么？':'这次枚举能说明什么？';
-    const answers=inForum?[['all','完整论坛讨论和所有模型的名称'],['draft','原题和合并后的推导']]:
-      [['one','检验当前填写的一组距离'],['all','检验 43 个点的所有染法']];
-    $('understand').replaceChildren();
-    for(const [key,text] of [['','请选择'],...answers,['unknown','还不确定']])item('option',text,$('understand')).value=key;
-    const draft=drafts.get(inForum);
-    if(draft)for(const [key,value] of Object.entries(draft))form.elements.namedItem(key).value=value;
-  }
-  for(const topic of threads)item('option',topic.title,$('topic')).value=topic.id;
-  const preferred=threads.find(t=>t.id===params.get('topic'))||threads[0];
-  $('topic').value=preferred.id;
-  const states=new Map();
-  const searches={
-    reading:'每人读过的书可以不一样吗？',metric:'把所有文本都判负，能有多高的准确率？',
-    handshake:'为什么不可能有人和所有人都握过手，还有人一次都没握过？',
-    matrix:'两个矩阵必须能交换吗？',limit:'逐点收敛允许 N 依赖于 x 吗？',path:'绕行零权环是否改变最短路的长度？'
-  };
-  function openForum(){
-    if(!inForum){
-      inForum=true;ticket++;updateForm();
-      for(const id of ['lesson','own','lookup','countArea','family'])$(id).hidden=true;
-      document.querySelector('.about').hidden=true;
-      for(const id of ['personal','example'])$(id).setAttribute('aria-pressed','false');
-      $('forumNav').setAttribute('aria-pressed','true');$('forumPage').hidden=false;
-    }
-    const t=threads.find(x=>x.id===$('topic').value)||preferred;
-    $('forumProblem').textContent=t.problem;
-    const state=states.get(t.id)||{};
-    states.set(t.id,globalThis.MathPathForum.mount($('discussion'),t,{
-      state,stage:params.get('stage')||'seats',query:searches[t.id],
-      onEvent:event=>{if(Object.hasOwn(forumActions,event))forumActions[event]=true;}
-    }));
-  }
-  $('topic').onchange=$('forumNav').onclick=openForum;
+  $('feedbackLink').onclick=$('toFeedback').onclick=()=>{$('feedback').open=true;$('feedback').scrollIntoView({block:'start'});};
   function invalidateReply(){reply=null;$('receipt').hidden=true;$('copyText').value='';$('formStatus').textContent='';}
   $('response').oninput=invalidateReply;
   $('response').onsubmit=e=>{
@@ -1149,8 +820,8 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     if(!data.comment.trim()){$('formStatus').textContent='请写下你的实际体验。';$('comment').focus();return;}
     if(!sessionID)sessionID=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join('');
     // Allowlist only. No queries, proof text, profile, address or timing information.
-    reply=JSON.stringify({schema:inForum?'mathpath-forum-1':'mathpath-review-1',id:sessionID,consent:true,outcome:data.outcome,
-      understand:data.understand,ease:Number(data.ease),comment:data.comment.trim(),actions:inForum?{...forumActions}:{...actions}});
+    reply=JSON.stringify({schema:'mathpath-review-1',id:sessionID,consent:true,outcome:data.outcome,
+      understand:data.understand,ease:Number(data.ease),comment:data.comment.trim(),actions:{...actions}});
     $('copyText').value=reply;$('receipt').hidden=false;$('formStatus').textContent='已生成，还没有发送。';
     scroll($('receipt'));
   };
@@ -1167,15 +838,13 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
   };
   $('another').onclick=()=>{
     $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
-    states.clear();drafts.clear();Object.keys(forumActions).forEach(k=>forumActions[k]=false);$('topic').value=preferred.id;
     $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
     $('twoRoutes').open=false;$('quoteInput').value=$('quoteInput').defaultValue;
     $('familyResult').hidden=true;$('familyError').textContent='';$('ring').replaceChildren();$('totals').open=false;
-    setDistances(C.original);$('feedback').open=false;if(forumMode)openForum();window.scrollTo(0,0);
+    setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
   };
   // Do not restore personal text into a new trial.
   $('response').reset();
-  if(forumMode)openForum();
 })();
 </script>
 </body>

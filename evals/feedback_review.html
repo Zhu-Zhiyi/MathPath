@@ -14,7 +14,7 @@ blockquote{margin:6px 0 15px;padding:8px 13px;background:#eef4fb;white-space:pre
 <h1>MathPath 试用反馈整理</h1>
 <div class="entry">
 <p>只整理参与者本人交回、已同意用于课程评估的反馈。此页不联网，不保存，也不会代填任何答案。每次打开时都是空白。</p>
-<p><a href="https://zhu-zhiyi.github.io/MathPath/?forum=1&amp;trial=1" target="_blank" rel="noopener noreferrer">论坛试用</a>　<a href="https://zhu-zhiyi.github.io/MathPath/?trial=1" target="_blank" rel="noopener noreferrer">枚举试用</a>　按一条一行粘贴，或一次选择多个 JSON 文件。</p>
+<p><a href="https://zhu-zhiyi.github.io/MathPath/?trial=1" target="_blank" rel="noopener noreferrer">打开试用入口</a>　收到的内容按一条一行粘贴，或一次选择多个 JSON 文件。</p>
 <label for="raw">反馈原文</label>
 <textarea id="raw" rows="5" maxlength="150000" spellcheck="false" placeholder="在这里粘贴对方发回的完整反馈，不需要填写姓名。"></textarea>
 <input type="file" id="files" multiple accept=".json,application/json" aria-label="选择反馈文件">
@@ -28,16 +28,14 @@ blockquote{margin:6px 0 15px;padding:8px 13px;background:#eef4fb;white-space:pre
 const id=s=>document.getElementById(s);
 const outcomes={both:'完成两项',part:'部分完成',stuck:'未完成'};
 const scopes={one:'只检验输入的染色',all:'认为已检查全部染法',unknown:'还不确定'};
-const forumScopes={draft:'复核只读原题和合稿',all:'认为复核会看到全部讨论',unknown:'还不确定'};
-const forum=v=>v.schema==='mathpath-forum-1';
 const isBool=x=>typeof x==='boolean';
 function valid(v){
-  return v && (v.schema==='mathpath-review-1'||forum(v)) && typeof v.id==='string' && /^[0-9a-f]{16}$/.test(v.id)
+  return v && v.schema==='mathpath-review-1' && typeof v.id==='string' && /^[0-9a-f]{16}$/.test(v.id)
     && v.consent===true && typeof v.outcome==='string' && Object.hasOwn(outcomes,v.outcome)
-    && typeof v.understand==='string' && Object.hasOwn(forum(v)?forumScopes:scopes,v.understand)
+    && typeof v.understand==='string' && Object.hasOwn(scopes,v.understand)
     && Number.isInteger(v.ease) && v.ease>=1 && v.ease<=5
     && typeof v.comment==='string' && v.comment.trim() && v.comment.length<=350
-    && v.actions && (forum(v)?['quote','review','merge']:['located','counted','changed']).every(k=>isBool(v.actions[k]));
+    && v.actions && ['located','counted','changed'].every(k=>isBool(v.actions[k]));
 }
 let version=0;
 function clear(){
@@ -73,15 +71,14 @@ id('read').onclick=async()=>{
   const report=[
     '有效回执 '+n+' 份，独立人数仍需核实。',
     '自报完成两项 '+num(v=>v.outcome==='both')+' 份，部分完成 '+num(v=>v.outcome==='part')+' 份，未完成 '+num(v=>v.outcome==='stuck')+' 份。',
-    '原句定位易用度中位数为 '+median+' / 5。'
+    '正确指出枚举只检验当前染色的有 '+num(v=>v.understand==='one')+' 份。定位易用度中位数为 '+median+' / 5。',
+    '记录到定位操作 '+num(v=>v.actions.located)+' 份，枚举操作 '+num(v=>v.actions.counted)+' 份。'
   ];
-  if(num(forum))report.push('论坛试用 '+num(forum)+' 份。其中点击原句 '+num(v=>v.actions.quote)+' 份，查看合稿 '+num(v=>v.actions.merge)+' 份，查看复核 '+num(v=>v.actions.review)+' 份，正确指出复核只读原题和合稿 '+num(v=>v.understand==='draft')+' 份。');
-  if(n>num(forum))report.push('枚举试用 '+(n-num(forum))+' 份。其中定位原句 '+num(v=>v.actions.located)+' 份，执行枚举 '+num(v=>v.actions.counted)+' 份，正确指出检验范围 '+num(v=>v.understand==='one')+' 份。');
   function add(tag,s){const a=document.createElement(tag);a.textContent=s;id('quotes').append(a);}
   id('report').textContent=report.join('\n');
   rows.forEach((v,i)=>{
     add('h2','回执 '+(i+1)+'　'+outcomes[v.outcome]);
-    add('p',(forum(v)?'论坛试用 · '+forumScopes[v.understand]:'枚举试用 · '+scopes[v.understand])+'，定位易用度 '+v.ease+' / 5。');
+    add('p',scopes[v.understand]+'，定位易用度 '+v.ease+' / 5。');
     add('blockquote',v.comment);
   });
   id('print').hidden=false;

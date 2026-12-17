@@ -5,33 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>MathPath · 智能体论坛与复核工作台</title>
+<title>MathPath · 复核工作台</title>
 <style>/* STYLE */</style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand">MathPath <span>研究工作台</span></div>
+  <div class="brand">MathPath <span>复核工作台</span></div>
   <nav aria-label="切换任务">
-    <button id="forumNav" aria-pressed="false">智能体论坛</button>
     <button id="example" aria-pressed="true">43 点案例</button>
     <button id="personal" aria-pressed="false">自己的材料</button>
     <button id="feedbackLink">试用反馈</button>
   </nav>
 </div></header>
 <main class="wrap">
-  <section id="forumPage" hidden>
-    <div class="sectionbar forum-top">
-      <h1 id="forumTitle">智能体论坛</h1>
-      <div class="topic-choice"><label for="topic">换个课题</label><select id="topic"></select></div>
-    </div>
-    <p class="lead" id="forumProblem"></p>
-    <p class="caption" id="forumTask" hidden>试用任务　打开「交叉回复」，点击引文找到原句，再查看「独立复核」收到了哪些材料。</p>
-    <div id="discussion"></div>
-    <div class="sectionbar forum-footer">
-      <p class="caption">正在查看一次已完成的讨论。<a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026#forum" target="_blank" rel="noreferrer noopener">本机版可自行发起讨论</a>。</p>
-      <button id="forumFeedback" class="linkbutton">记录试用体验</button>
-    </div>
-  </section>
   <section id="lesson">
     <p class="overline">数学研究 · 图论</p>
     <p id="task" hidden>试用任务　请定位一条复核意见，枚举五点组，再到「试用反馈」记录你的判断。</p>
@@ -148,15 +134,15 @@
   </details>
   <details id="feedback"><summary>试用反馈<span>自愿填写，约 30 秒</span></summary>
     <form id="response" autocomplete="off">
-      <p id="trialIntro">请先试一次定位和枚举。没能完成也可以反馈。结果只在本机生成，由你决定是否交给项目作者。</p>
+      <p>请先试一次定位和枚举。没能完成也可以反馈。结果只在本机生成，由你决定是否交给项目作者。</p>
       <fieldset><legend>这次试用完成了什么？</legend>
-        <label><input type="radio" name="outcome" value="both" required><span id="bothLabel">找到了原句，也看懂了枚举结果</span></label>
+        <label><input type="radio" name="outcome" value="both" required>找到了原句，也看懂了枚举结果</label>
         <label><input type="radio" name="outcome" value="part">只完成了一部分</label>
         <label><input type="radio" name="outcome" value="stuck">没能完成</label>
       </fieldset>
-      <label id="understandLabel" for="understand">这次枚举能说明什么？</label>
+      <label for="understand">这次枚举能说明什么？</label>
       <select id="understand" name="understand" required><option value="">请选择</option><option value="one">检验当前填写的一组距离</option><option value="all">检验 43 个点的所有染法</option><option value="unknown">还不确定</option></select>
-      <label id="easeLabel" for="ease">找到对应论断有多容易？</label>
+      <label for="ease">找到对应论断有多容易？</label>
       <select id="ease" name="ease" required><option value="">请选择</option><option value="1">1 · 很难</option><option value="2">2 · 比较难</option><option value="3">3 · 一般</option><option value="4">4 · 比较容易</option><option value="5">5 · 很容易</option></select>
       <label for="comment">哪一步最有帮助或最让你困惑？</label>
       <textarea rows="2" id="comment" name="comment" maxlength="350" placeholder="请写下你的实际体验，不要填写姓名、账号或私人材料。" required></textarea>
