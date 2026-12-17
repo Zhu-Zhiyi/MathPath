@@ -15,25 +15,96 @@
   const verdicts={gap:'发现缺口',counterexample_candidate:'找到候选反例',survived_check:'本轮有限检查未发现反例'};
   const modePicker=$('engine-choice');
   const pendingRounds=new Set();
+  const forums=$('forum-controls'),forumState=new Map(),activeForums=new Map();
+  const specs=[['attempt','主攻','写出完整推导'],['explore','探索','改换方法或找反例'],
+               ['merge','合稿','比较两帖与回复'],['review','复核','只看原题和合稿']];
+  let connectorsVersion=0;
+  function forumPlan(thread){
+    if(thread)return {assignments:thread.assignments,focus:thread.focus};
+    const assignments={},focus={};
+    for(const el of forums.querySelectorAll('select'))assignments[el.dataset.role]=el.value;
+    for(const el of forums.querySelectorAll('textarea'))if(el.value.trim())focus[el.dataset.role]=el.value.trim();
+    return {assignments,focus};
+  }
+  async function setupForum(){
+    const rev=++connectorsVersion,options=forums.querySelector('.mf-options'),message=forums.querySelector('small');
+    if(!options.childElementCount){
+      for(const [key,label,desc] of specs){
+        const group=node('div',undefined,options);
+        const pick=node('label',undefined,group);node('span',label+' · '+desc,pick);
+        const select=node('select',undefined,pick);select.dataset.role=key;
+        select.setAttribute('aria-label',label+'模型');
+        const item=node('option','当前模型',select);item.value='default';
+        if(key==='attempt'||key==='explore'){
+          const box=node('textarea',undefined,node('label',undefined,group));
+          box.dataset.role=key;box.rows=2;box.maxLength=240;
+          box.placeholder=label+'的具体任务（可选）';box.setAttribute('aria-label',label+'的任务');
+        }
+      }
+    }
+    try{
+      const result=await api('forum/connectors');
+      if(rev!==connectorsVersion)return;
+      for(const select of options.querySelectorAll('select')){
+        const chosen=select.value;
+        select.replaceChildren();
+        for(const opt of result.options)node('option',opt.label,select).value=opt.id;
+        if(result.options.some(o=>o.id===chosen))select.value=chosen;
+        else{const invalid=node('option','原连接不可用，请重新选择',select);invalid.value='';invalid.selected=true;}
+      }
+      message.textContent='可用不同模型承担不同岗位。客户端需在本机登录。也可以使用设置中保存的模型连接。';
+    }catch(e){message.textContent='无法更新可选连接。请检查设置后重新选择论坛。';}
+  }
   function displayMode(){
     const mode=modePicker.value;
+    forums.hidden=mode!=='forum';
+    if(!forums.hidden)setupForum();
     $('round-mode-hint').textContent=mode==='quick'?'调用当前模型起草一次，再单独复核一次。草稿保存后可继续复核。':
       mode==='team'?'主攻和探索分别读取原题，合稿比较两路，复核只看原题和合稿。一次新任务需四次生成。':
+      mode==='forum'?'一次新讨论需六次生成。所选模型将收到相应的题目、项目背景、历史材料或帖子，并消耗对应额度。':
       '外部研究工具使用本机 Codex。每轮最多 20 分钟，可随时停止。';
   }
   modePicker.addEventListener('change',displayMode);displayMode();
-  async function startRound(button,problem,parent='',mode='quick'){
+  function watchForum(id){
+    const token={};activeForums.set(id,token);
+    let signature='';
+    async function update(){
+      if(activeForums.get(id)!==token)return;
+      if(id===workspace())try{
+        const result=await api(id);
+        if(id!==workspace()||activeForums.get(id)!==token)return;
+        const updated=JSON.stringify((result.discussions||[]).map(d=>[d.id,Object.keys(d.posts)]));
+        if(updated!==signature&&result.discussions?.length){showRounds(result);signature=updated;}
+      }catch{/* The final POST reports request errors. */}
+      if(activeForums.get(id)===token)token.timer=setTimeout(update,3500);
+    }
+    token.timer=setTimeout(update,1200);
+    return ()=>{if(activeForums.get(id)===token)activeForums.delete(id);clearTimeout(token.timer);};
+  }
+  async function startRound(button,problem,parent='',mode='quick',thread=null){
     if(!problem){roundStatus.textContent='请先写下一个具体问题。';$('round-problem').focus();return;}
+    if(pendingRounds.has(workspace())){roundStatus.textContent='请等待本工作区正在进行的推演。';return;}
+    const plan=mode==='forum'?forumPlan(thread):{};
+    if(mode==='forum'&&Object.values(plan.assignments).some(v=>!v)){
+      roundStatus.textContent='请为每个岗位选择可用连接。';return;
+    }
     button.disabled=true;
-    let id=null;
+    let id=null,stopWatching=null;
     try{
       id=await window.mathPathRoundWorkspace(problem);
       if(workspace()===id)$('round-problem').value=problem;
       pendingRounds.add(id);submit.disabled=true;
       roundStatus.textContent=mode==='team'?'正在分别尝试两路推导，随后合稿和复核。已完成的阶段会保存。':'正在尝试推导，再复核关键步骤…';
-      const data=await api(id+'/rounds',{problem,parent,mode});
+      if(mode==='forum'){
+        roundStatus.textContent='讨论已发起。下方将陆续显示原帖、回复和合稿。';
+        stopWatching=watchForum(id);
+      }
+      const data=await api(id+'/rounds',{problem,parent,mode,...plan});
+      stopWatching?.();
       if(workspace()===id){++version;render(data);roundStatus.textContent='本轮推演与复核已保存。';}
     }catch(error){
+      stopWatching?.();
+      if(id)pendingRounds.delete(id);
       if(!id||workspace()===id){
         if(id)await refresh();
         if(!id||workspace()===id)roundStatus.textContent=error.message;
@@ -78,7 +149,7 @@
   window.addEventListener('mathpath-research-workspace',()=>{engineHistory.replaceChildren();submit.disabled=false;loadEngines();});
   roundForm.onsubmit=async event=>{
     event.preventDefault();const problem=$('round-problem').value.trim(),engine=$('engine-choice').value;
-    if(engine==='quick'||engine==='team'){await startRound(submit,problem,'',engine);return;}
+    if(['quick','team','forum'].includes(engine)){await startRound(submit,problem,'',engine);return;}
     if(!problem){roundStatus.textContent='请写下研究问题。';$('round-problem').focus();return;}
     submit.disabled=true;let id=null;
     try{
@@ -88,12 +159,28 @@
     }catch(e){if(!id||workspace()===id){submit.disabled=false;roundStatus.textContent=e.message;}}
   };
   loadEngines();
+  function displayThread(box,t){
+    const host=node('div',undefined,box);host.className='mf-live';
+    const state=forumState.get(t.id)||{};
+    forumState.set(t.id,window.MathPathForum.mount(host,t,{stage:'seats',state}));
+  }
   function showRounds(v){
     const out=$('round-history');out.replaceChildren();
+    for(const topic of [...(v.discussions||[])].reverse()){
+      const box=details(out,'智能体论坛 · '+topic.problem);box.className='record';box.open=true;
+      const n=Object.keys(topic.posts).length;
+      node('p','已保存 '+n+' / 6 篇帖子。'+(n<2?'等待独立发帖。':n<4?'等待交叉回复。':n<5?'等待合稿。':'等待复核。'),box).className='mf-running';
+      displayThread(box,topic);
+      if(!pendingRounds.has(workspace())){
+        const resume=node('button','按原分工继续讨论',box);resume.className='secondary-button';resume.type='button';
+        resume.onclick=()=>startRound(resume,topic.problem,topic.parent,'forum',topic);
+      }
+    }
     for(const [index,r] of [...(v.rounds||[])].reverse().entries()){
       const box=node('details',undefined,out);box.className='record';box.open=index===0;
-      node('summary',(r.mode==='team'?'四岗协作 · ':'快速推演 · ')+r.problem,box);
-      if(r.roles){
+      node('summary',(r.mode==='forum'?'智能体论坛 · ':r.mode==='team'?'四岗协作 · ':'快速推演 · ')+r.problem,box);
+      if(r.forum)displayThread(box,r.forum);
+      else if(r.roles){
         const work=details(box,'查看主攻、探索和合稿依据');
         for(const [role,label] of [['attempt','主攻'],['explore','探索']]){
           const leg=r.roles[role];node('strong',label,work);node('p',leg.route,work);
@@ -114,7 +201,7 @@
         node('strong','下一步建议',box);node('p',r.audit.next_step,box);
       }
       if(r.sources.length){const refs=details(box,'参考过的 math-lab 记录');for(const s of r.sources){const a=node('a',s.summary,node('p',undefined,refs));a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';}}
-      const next=node('button',r.audit?'沿这一步继续':'继续复核',box);next.className='secondary-button';next.onclick=()=>startRound(next,r.problem,r.audit?r.id:r.parent,r.mode||'quick');
+      const next=node('button',r.forum?'按原分工发起下一轮':r.audit?'沿这一步继续':'继续复核',box);next.className='secondary-button';next.onclick=()=>startRound(next,r.problem,r.audit?r.id:r.parent,r.mode||'quick',r.forum);
       const a=node('a','导出给 do-math',box);a.className='secondary-button';a.download='MathPath-do-math.zip';a.href='/research/lab/'+workspace()+'/rounds/'+r.id+'/do-math.zip';
     }
   }

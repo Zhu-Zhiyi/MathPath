@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import threading
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -172,6 +172,9 @@ def markdown(s):
         lines += [f"## 候选问题：{q['question']}",f"状态：{q['status']}（用户选定不表示创新性已认证）",'证据：'+'、'.join(q['evidence_ids']),'拟改变：'+q['change'],'障碍：'+'；'.join(q['obstacles']),'待查：'+'；'.join(q['missing_checks']),'最小任务：'+q['minimal_task'],'下一学习目标：'+q['next_learning_goal'],'']
     for r in s.get('rounds', []):
         lines += ['## '+r['problem'], '尝试：'+r['draft']['route'], r['draft']['argument'], '待成立的前提：'+r['draft']['dependency']]
+        if r.get('forum'):
+            from research_forum import markdown as forum_markdown
+            lines.extend(forum_markdown(r['forum']))
         if r.get('roles'):
             for role,label in [('attempt','主攻'),('explore','探索')]:
                 leg=r['roles'][role]
@@ -197,7 +200,8 @@ def save(workspace,s):
 def public(workspace):
     with lock:
         s=read(workspace)
-        return {**s,'requests':{},'papers':[{k:v for k,v in p.items() if k!='source_text'} for p in s['papers']],
+        pending = [v['thread'] for k,v in s['requests'].items() if k.startswith('forum:') and 'thread' in v]
+        return {**s,'requests':{},'discussions':pending,'papers':[{k:v for k,v in p.items() if k!='source_text'} for p in s['papers']],
                 'review_required':True,'search_scope':'项目内已保存材料；不是全面文献查新'}
 
 
@@ -446,9 +450,20 @@ def material(workspace:str,paper_id:str):
 
 
 class RoundInput(Input):
-    mode: Literal['quick','team'] = 'quick'
+    mode: Literal['quick','team','forum'] = 'quick'
     problem: str = Field(min_length=1, max_length=4000)
     parent: str = Field(default='', max_length=36)
+    assignments: dict[Literal['attempt','explore','merge','review'],
+                      Annotated[str, Field(pattern=r'^(?:default|codex-cli|gemini-cli|[0-9a-f]{32})$')]] = Field(default_factory=dict)
+    focus: dict[Literal['attempt','explore'],Annotated[str,Field(min_length=1,max_length=240)]] = Field(default_factory=dict)
+
+    @model_validator(mode='after')
+    def check_mode(self):
+        if self.mode != 'forum' and (self.assignments or self.focus):
+            raise ValueError('Only a forum has named seats')
+        if any(not v.strip() for v in self.focus.values()):
+            raise ValueError('Empty task')
+        return self
 
 
 class Draft(Input):
@@ -538,6 +553,9 @@ def research_round(workspace, body):
     problem = body.problem.strip()
     if not problem:
         raise store.LectureError('请写下想研究的问题。', 422)
+    if body.mode == 'forum':
+        from research_forum import run
+        return run(workspace, body)
     # Keep the historical key for resumable two-step rounds.
     identity = [problem,body.parent] if body.mode=='quick' else [problem,body.parent,body.mode]
     digest = hashlib.sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()
@@ -591,6 +609,13 @@ def research_round(workspace, body):
     finally:
         with lock:
             _inflight.discard(key)
+
+
+@router.get('/forum/connectors')
+def forum_connectors():
+    from forum_models import options
+    from fastapi.responses import JSONResponse
+    return JSONResponse(options(),headers={'Cache-Control':'no-store'})
 
 
 @router.post('/{workspace}/rounds')
