@@ -28,6 +28,8 @@ async function run(browser,width,height){
   assert.match(await text('#oneResult'),/不构成单色组/);
   await click('#twoRoutes summary');
   await click('#red');await click('#compute');
+  assert(!await q('#totals').evaluate(e=>e.open));
+  await click('#totals summary');
   assert.equal(await text('#n'),'962,598');assert.equal(await text('#redCount'),'0');
   assert.equal(await text('#blueCount'),'1,161');assert.equal(await q('#graph circle').count(),5);
   assert.equal(await text('#verdict'),'找到全蓝反例，可以排除原染色方案。');
@@ -44,7 +46,18 @@ async function run(browser,width,height){
   await click('#compute');assert.match(await text('#checkError'),/重复/);
   await q('#distances').fill('');await click('#compute');assert.equal(await text('#blueCount'),'962,598');
   await click('#restore');assert.equal(await text('#blueCount'),'1,161');
+  assert(await q('#familyResult').isHidden());
+  await click('#runFamily');assert(await q('#familyResult').isVisible());
+  assert.match(await text('#familyVerdict'),/循环染色必有单色五点组/);
+  assert.equal(await q('#ring .picked').count(),5);
+  assert.equal(await q('#ring .dot').count(),38);
+  assert.equal(await q('#ring .ringEdge').count(),10);
+  await q('#ring .ringHit').first().press('Enter');
+  assert.equal(await q('#ring .same').count(),43);
+  await click('#resetRing');assert.equal(await q('#ring .same').count(),0);
+  await checkSize();
   await click('#personal');
+  assert(await q('#family').isHidden());
   const privateText='PRIVATE_FIXTURE <b>example</b>';
   await q('#statements').fill('全红的五点组。\n全蓝的五点组。\n'+privateText);
   await q('#query').fill('全蓝的五点组。');await q('#query').press('Control+Enter');
@@ -75,7 +88,7 @@ async function run(browser,width,height){
   await click('#response button[type=submit]');assert.equal(JSON.parse(await q('#copyText').inputValue()).id,data.id);
   await click('#another');assert.equal(await q('#comment').inputValue(),'');
   assert.equal(await q('#statements').inputValue(),'');assert(await q('#checkResult').isHidden());
-  assert(await q('#lesson').isVisible());await checkSize();
+  assert(await q('#lesson').isVisible());assert(await q('#familyResult').isHidden());await checkSize();
   if(width===390){
     await page.goto(pathToFileURL(path.join(__dirname,'../evals/feedback_review.html')).href);
     assert.match(await text('#report'),/尚未/);

@@ -21,8 +21,8 @@
   <section id="lesson">
     <p class="overline">数学研究 · 图论</p>
     <p id="task" hidden>试用任务　请定位一条复核意见，枚举五点组，再到「试用反馈」记录你的判断。</p>
-    <h1>从一句复核意见查到十条边</h1>
-    <p class="lead">43 个点两两相连，每条边涂红或蓝。目标是让任意五个点之间都能看到两种颜色。十条边全部同色就是一个反例。</p>
+    <h1>等长的边涂同一种颜色，能避开单色五点组吗？</h1>
+    <p class="lead">把 43 个点均匀排成一圈，两两连线。每条边涂红或蓝。若五个点之间的边全红或全蓝，它们就组成了单色五点组。</p>
     <p class="caption">论断根据实际推演整理，复核意见可改写。排序和计数都在本机实时计算。</p>
   </section>
   <section id="own" hidden>
@@ -63,7 +63,7 @@
     </div>
   </section>
   <section id="countArea" class="proof">
-    <div class="sectionbar"><div><h2>直接检查这份染色</h2>
+    <div class="sectionbar"><div><h2>核对一个具体方案</h2>
       <p id="rule" class="secondary">43 个点围成一圈，编号为 0 到 42。两点沿圆周的较短距离在下列集合里就连红边，其余连蓝边。</p></div>
     </div>
     <div class="setrow">
@@ -89,22 +89,42 @@
     </details>
     <p id="checkError" role="alert"></p>
     <div id="checkResult" tabindex="-1" hidden>
-      <div class="numbers">
-        <div><span>共检查</span><strong id="n"></strong></div>
-        <div class="red"><span>全红五点组</span><strong id="redCount"></strong></div>
-        <div class="blue"><span>全蓝五点组</span><strong id="blueCount"></strong></div>
-      </div>
       <div class="evidence"><div><h3 id="verdict" role="status"></h3>
       <p id="witness"></p>
       <p class="caption" id="graphNote">图中只画出了这个五点组的十条边。选一条边可查看它的距离。</p>
       <p id="edgeLabel" role="status"></p></div>
       <svg id="graph" viewBox="-150 -125 300 250" role="group" aria-label="单色五点完全子图"></svg></div>
+      <details id="totals"><summary>查看这份方案的计数</summary>
+        <div class="numbers">
+          <div><span>共检查</span><strong id="n"></strong></div>
+          <div class="red"><span>全红五点组</span><strong id="redCount"></strong></div>
+          <div class="blue"><span>全蓝五点组</span><strong id="blueCount"></strong></div>
+        </div>
+      </details>
       <details id="edgeBox"><summary>逐条检查这十条边</summary>
         <p class="caption">距离等于两点编号差的绝对值和它的补数（43 减去该差）中较小的一个。</p>
         <table><thead><tr><th>端点</th><th>圆周距离</th><th>边的颜色</th></tr></thead><tbody id="edgeList"></tbody></table>
       </details>
       <p class="secondary">这次计数只针对上面这一组距离。文本检索区始终展示原候选的推导。</p>
       <button id="toFeedback" class="linkbutton" hidden>记录这次试用体验</button>
+    </div>
+  </section>
+  <section class="proof family" id="family">
+    <div class="familyIntro">
+      <div><h2>如果换一种涂法呢？</h2>
+        <p class="secondary">只保留一个条件，等长的边必须同色。这样的涂法称为循环染色。</p>
+      </div>
+      <button type="button" id="runFamily" class="primary" aria-controls="familyResult">检验所有循环染色</button>
+    </div>
+    <p id="familyError" role="alert"></p>
+    <div id="familyResult" hidden tabindex="-1">
+      <div><h3 id="familyVerdict" role="status"></h3>
+        <p id="familyMeaning"></p>
+        <p class="secondary" id="familyCaption">圆图展示其中一种涂法里的全蓝五点组。选中一条蓝边，可以看到与它等长的边。</p>
+        <button id="resetRing" class="linkbutton" type="button">只看五点之间的边</button>
+        <p id="ringStatus" role="status"></p>
+      </div>
+      <svg id="ring" viewBox="-185 -185 370 370" role="group" aria-label="圆周上四十三个等距点和其中一组全蓝五点"></svg>
     </div>
   </section>
   <details class="about"><summary>排序是怎么算的？</summary>

@@ -5,7 +5,7 @@
   const claims=['两点的圆周距离决定了这条边的颜色。','这个候选中不存在全红的五点组。',
     '这个候选中存在全蓝的五点组。','考察循环染色，无法排除其他类型的染色。'];
   const prompts={red:'把所有可能的五个点逐一核对，没有找到全红的五点组。',
-    blue:'只要有一个全蓝的五点组，就说明这个候选没有达到目标。',
+    blue:'只要找到一个全蓝的五点组，就能排除这份染色方案。',
     scope:'这里用到循环对称性，不能推广到任意染色。'};
   const actions={located:false,counted:false,changed:false};
   let custom=false, manual='', demo=prompts.red, ids=[], reviews=[], chosenReview=null,
@@ -81,7 +81,7 @@
     custom=useCustom;
     $('example').setAttribute('aria-pressed',String(!custom));
     $('personal').setAttribute('aria-pressed',String(custom));
-    $('lesson').hidden=$('presets').hidden=$('countArea').hidden=custom;
+    $('lesson').hidden=$('presets').hidden=$('countArea').hidden=$('family').hidden=custom;
     $('own').hidden=!custom;
     $('query').value=custom?manual:demo;
     resetRank();
@@ -245,6 +245,58 @@
     try{const s=C.parse($('distances').value);setDistances(Array.from({length:21},(_,i)=>i+1).filter(i=>!s.includes(i)));compute();}
     catch(e){$('checkError').textContent=e.message;}
   };
+  // An example is displayed separately from the all-rules calculation.
+  function drawRing(group){
+    const svg=$('ring');svg.replaceChildren();
+    const xy=Array.from({length:43},(_,i)=>{
+      const angle=(i-1.5)*2*Math.PI/43-Math.PI/2;
+      return [165*Math.cos(angle),165*Math.sin(angle)];
+    });
+    function add(tag,attrs,parent=svg){
+      const el=document.createElementNS(svg.namespaceURI,tag);
+      for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+      parent.append(el);return el;
+    }
+    function ends(a,b){
+      const [x1,y1]=xy[a],[x2,y2]=xy[b];return {x1,y1,x2,y2};
+    }
+    add('circle',{cx:0,cy:0,r:165,stroke:'#d8e3f1',fill:'none','stroke-width':1.4});
+    const same=add('g',{'aria-hidden':'true'});
+    const clear=()=>{
+      same.replaceChildren();svg.querySelector('.selected')?.classList.remove('selected');
+      $('ringStatus').textContent='';
+    };
+    $('resetRing').onclick=clear;clear();
+    for(const {a,b,distance} of C.edges(group)){
+      const label='显示与点 '+a+' 和 '+b+' 之间的边等长的边';
+      const hit=add('line',{...ends(a,b),class:'ringHit',tabindex:'0',role:'button','aria-label':label});
+      const line=add('line',{...ends(a,b),class:'ringEdge'});
+      hit.onclick=()=>{
+        clear();line.classList.add('selected');
+        for(let i=0;i<43;i++)add('line',{...ends(i,(i+distance)%43),class:'same'},same);
+        $('ringStatus').textContent='浅蓝色的边与选中的边等长。按规则，它们都要涂蓝色。';
+      };
+      hit.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit.onclick();}};
+    }
+    for(const [i,[cx,cy]] of xy.entries()){
+      const chosen=group.includes(i);
+      add('circle',{cx,cy,r:chosen?9.3:3.8,class:chosen?'picked':'dot'});
+    }
+  }
+  $('runFamily').onclick=()=>{
+    $('familyError').textContent='';$('familyResult').hidden=true;
+    try{
+      const check=C.checkFamily();
+      if(check.vertices!==43||check.rules!==2**21||check.groups!==111930||check.avoiding!==0)
+        throw new Error('核对结果与原记录不一致，请检查程序与输入。');
+      const group=C.count(C.alternative).blueWitness;
+      if(!group||C.verify(group,C.alternative).blue!==10)throw new Error('图示未通过独立检查。');
+      drawRing(group);
+      $('familyVerdict').textContent='43 点的循环染色必有单色五点组。';
+      $('familyMeaning').textContent='想避开它，就必须让某些等长的边涂上不同的颜色。';
+      $('familyResult').hidden=false;scroll($('familyResult'));
+    }catch(e){$('familyError').textContent=e.message;}
+  };
   $('compute').onclick=compute;setDistances(C.original);resetRank();
   const trial=new URLSearchParams(location.search).get('trial')==='1';
   $('task').hidden=$('toFeedback').hidden=!trial;
@@ -277,6 +329,7 @@
     $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
     $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
     $('twoRoutes').open=false;$('quoteInput').value=$('quoteInput').defaultValue;
+    $('familyResult').hidden=true;$('familyError').textContent='';$('ring').replaceChildren();$('totals').open=false;
     setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
   };
   // Do not restore personal text into a new trial.

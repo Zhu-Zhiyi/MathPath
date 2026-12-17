@@ -6,6 +6,28 @@ require('../static/claim_model.js');
 const m=globalThis.MathPathClaimModel;
 const {maskIDs}=require('../evals/claim_ranking/prepare.cjs');
 const {ranking}=require('../evals/claim_ranking/evaluate.cjs');
+test('all distance colourings on 43 points have a monochromatic five-set',()=>{
+  assert.deepEqual(C.checkFamily(),{vertices:43,groups:111930,rules:2097152,avoiding:0,example:null});
+  for(const n of [0,4,6,42,45,7.1])assert.throws(()=>C.checkFamily(n));
+});
+test('family check agrees with direct enumeration when solutions exist',()=>{
+  for(const n of [5,7,9,11,13]){
+    const valid=[];
+    for(let mask=0;mask<1<<(n>>1);mask++){
+      let ok=true;
+      for(let i=0;i<n-4;i++)for(let j=i+1;j<n-3;j++)for(let k=j+1;k<n-2;k++)
+        for(let l=k+1;l<n-1;l++)for(let m=l+1;m<n;m++){
+          const group=[i,j,k,l,m],colours=new Set();
+          for(const a of group)for(const b of group)if(a<b)colours.add(mask>>(Math.min(b-a,n-b+a)-1)&1);
+          if(colours.size===1)ok=false;
+        }
+      if(ok)valid.push(mask);
+    }
+    const r=C.checkFamily(n);
+    assert(valid.length>0);assert.equal(r.avoiding,valid.length);
+    assert(valid.includes(r.example.reduce((a,d)=>a|(1<<(d-1)),0)));
+  }
+});
 const sentences=['两点的圆周距离决定红蓝颜色。','这个候选不存在全红的五点组。',
   '这个候选存在全蓝的五点组。','这里仅考察循环染色。'];
 test('offline model shape and nonzero gap threshold',()=>{

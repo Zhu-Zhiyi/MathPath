@@ -107,6 +107,21 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
 .evidence{display:flex;align-items:center;justify-content:space-between}
 #edgeLabel{color:#8a4404;font-size:15px;margin-top:5px}
 #graphNote{margin-top:5px}
+#totals summary{padding-bottom:8px}
+.familyIntro,#familyResult{display:flex;align-items:center;justify-content:space-between;gap:22px}
+#familyResult{margin-top:16px;border-top:1px solid var(--hair);padding-top:12px}
+#familyResult h3{color:var(--blue);font-size:clamp(21px,2.15vw,28px);line-height:1.5;text-wrap:balance}
+#familyMeaning{font-size:18px;margin:13px 0 18px}
+#familyError{color:#8a4404}
+#ring{width:clamp(250px,32vw,380px);max-width:100%;flex-shrink:0;display:block;background:#fff}
+#ring .ringEdge{stroke:var(--blue);stroke-width:3;pointer-events:none}
+#ring .ringHit{cursor:pointer;stroke:transparent;stroke-width:13}
+#ring .ringHit:hover+.ringEdge,#ring .ringHit:focus+.ringEdge,#ring .ringEdge.selected{stroke:#06245f;stroke-width:5}
+#ring .same{stroke:#77a7dc;stroke-width:1.25}
+#ring .dot{fill:#90a8c1}
+#ring .picked{fill:#154ba5;stroke:white;stroke-width:2.8}
+#ringStatus{font-size:15px;color:var(--blue)}
+@media(max-width:690px){.familyIntro,#familyResult{display:block}#runFamily{margin-top:12px;width:100%}#ring{margin:auto;width:min(100%,320px)}#familyMeaning{font-size:16px}}
 #edgeBox summary{padding-top:0}
 @media(min-width:851px) and (max-height:820px){
   .bar{min-height:52px}nav button{padding:12px 0 10px}main{padding-top:18px}

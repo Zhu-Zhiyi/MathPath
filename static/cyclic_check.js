@@ -59,5 +59,32 @@
     const red=pairs.filter(i=>i.red).length;
     return {pairs,red,blue:10-red,mono:red===10||red===0};
   }
-  return {original,alternative,distance,parse,count,edges,extractGroup,verify};
+  // Distinct from count(S), which checks just the supplied colouring.
+  // A five-set can be translated to contain vertex zero. Its edge lengths
+  // form a bitmask T. Every superset of T colours this set red. Looking at
+  // the complementary mask answers the same question for blue.
+  function checkFamily(n=43){
+    if(!Number.isInteger(n)||n<5||n>43||n%2!==1)throw new Error('需使用 5 至 43 的奇数个顶点');
+    const size=1<<((n-1)/2), all=size-1, hit=new Uint8Array(size);
+    const lengthBit=Array.from({length:n},(_,k)=>k?1<<(Math.min(k,n-k)-1):0);
+    let groups=0;
+    for(let a=1;a<n-3;a++)for(let b=a+1;b<n-2;b++)for(let c=b+1;c<n-1;c++)
+      for(let d=c+1;d<n;d++){
+        const mask=lengthBit[a]|lengthBit[b]|lengthBit[c]|lengthBit[d]|
+          lengthBit[b-a]|lengthBit[c-a]|lengthBit[d-a]|
+          lengthBit[c-b]|lengthBit[d-b]|lengthBit[d-c];
+        hit[mask]=1;
+        groups++;
+      }
+    for(let bit=1;bit<size;bit<<=1)
+      for(let block=0;block<size;block+=bit*2)
+        for(let x=block;x<block+bit;x++)hit[x+bit]|=hit[x];
+    let avoiding=0,example=null;
+    for(let x=0;x<size;x++)if(!hit[x]&&!hit[all^x]){
+      if(example===null)example=Array.from({length:(n-1)/2},(_,i)=>i+1).filter(i=>x&(1<<(i-1)));
+      avoiding++;
+    }
+    return {vertices:n,groups,rules:size,avoiding,example};
+  }
+  return {original,alternative,distance,parse,count,edges,extractGroup,verify,checkFamily};
 });
