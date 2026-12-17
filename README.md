@@ -13,6 +13,8 @@
 
 在线版提供本地检索、独立枚举和自愿反馈。下载本分支后也可双击 [docs/index.html](docs/index.html) 断网使用，无需登录。页面没有反馈服务器，填写者可自行选择是否把匿名文件交给项目作者。代码不包含反馈原件或个人研究记录。
 
+参与者可点「试用反馈」生成匿名回执，自主交给邀请者。邀请者下载 [本地整理页](evals/feedback_review.html) 后在浏览器打开，粘贴回执或选择文件，即可归纳完成情况和原话。重复回执会合并，缺少同意的记录会排除。独立人数需另行核实，请勿上传反馈原文。
+
 ## 运行完整应用
 
 在终端中取得这一分支。以下命令在 Windows PowerShell 和 Python 3.14 环境验证。
@@ -46,6 +48,17 @@ node web/build.cjs --check
 ```
 
 [实验协议](evals/claim_ranking/PROTOCOL.md) 区分文字回查和数学验证。跨主题测试中，线性排序器把原对应论断列在第一位的次数为 318/442，字符 TF-IDF 为 299/442，BM25 为 285/442。教学题上排序器与 TF-IDF 同为 49/66。标签取自原模型复核记录，不能解释为真人评测或解题正确率。
+
+在安装了 Node.js 和 Chrome 的 Windows 上，可额外验证真实页面和旧进度文件的迁移。以下测试只在临时目录运行。构建单页无需安装浏览器测试包。
+
+```powershell
+npm install --no-save --package-lock=false playwright@1.62.1
+$env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+$env:MATHPATH_TEST_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+node tests/frontend_review.cjs
+node tests/frontend_v03.cjs
+node tests/frontend_v04.cjs
+```
 
 ## 分工与来源
 

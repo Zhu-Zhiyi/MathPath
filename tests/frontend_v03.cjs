@@ -1034,4 +1034,15 @@ async function main() {
   console.log("PASS frontend v0.3.2: existing learning flows, model settings, protected keys, explicit ChatGPT login, bounded polling, modal focus and stale response guards");
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+// v0.3 wrote imports to browser storage. Current releases persist them through FastAPI.
+// Retain the original release checks for the old runtime, and test the same v0.3 file
+// in a new library on current releases. frontend_v04.cjs covers the modern UI flows.
+async function checkSupportedRuntime() {
+  if (!script.includes("async function initializeLibrary()")) return main();
+  const environment=makeEnvironment({narrow:true});
+  await flush();
+  checkLessonValidation(environment);
+  assert.equal(environment.snapshot().viewMode, "list");
+  return require("./legacy_library_browser.cjs")(envelope());
+}
+checkSupportedRuntime().catch(error => { console.error(error); process.exitCode = 1; });

@@ -33,3 +33,4 @@ MathPath-full-backup-*.json
 features.local.json
 MathPath-feedback-*.json
 feedback-private/
+node_modules/

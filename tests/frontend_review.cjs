@@ -72,6 +72,22 @@ async function run(browser,width,height){
   await click('#another');assert.equal(await q('#comment').inputValue(),'');
   assert.equal(await q('#statements').inputValue(),'');assert(await q('#checkResult').isHidden());
   assert(await q('#lesson').isVisible());await checkSize();
+  if(width===390){
+    await page.goto(pathToFileURL(path.join(__dirname,'../evals/feedback_review.html')).href);
+    assert.match(await text('#report'),/尚未/);
+    await q('#raw').fill([reply,reply,JSON.stringify({...data,consent:false}),'invalid'].join('\n'));
+    await click('#read');
+    assert.match(await text('#warnings'),/重复回执 1 份/);
+    assert.match(await text('#warnings'),/跳过.* 2 份/);
+    assert.match(await text('#report'),/有效回执 1 份/);
+    assert.equal(await q('#quotes blockquote').count(),1);
+    await click('#reset');
+    await q('#files').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(reply)});
+    await click('#read');
+    await q('#quotes blockquote').waitFor();
+    assert.equal(await text('#quotes blockquote'),'AUTOMATED TEST ONLY');
+    await click('#reset');assert.equal(await q('#quotes blockquote').count(),0);await checkSize();
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(request,[]);await page.close();console.log(width+' x '+height+' browser checks OK');
 }
 (async()=>{

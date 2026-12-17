@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>MathPath · 本地整理反馈</title>
+<style>
+*{box-sizing:border-box}body{max-width:860px;margin:auto;padding:25px 22px;color:#183353;background:white;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+h1{font-size:25px}h2{font-size:19px;margin:26px 0 6px}p{margin:8px 0}small{color:#45617d}button,textarea,input{font:inherit;max-width:100%;color:inherit}button{padding:7px 16px;border:1px solid #b7c9e3;background:white;border-radius:5px;cursor:pointer;margin:6px 6px 6px 0}
+button:first-of-type{background:#144f98;color:white}textarea{border-radius:6px;border:1px solid #afc2db;width:100%;display:block;margin:9px 0;padding:10px}
+#out{border-top:2px solid #235998;padding-top:12px;margin-top:14px}#warnings{font-size:14px;color:#87410c}
+blockquote{margin:6px 0 15px;padding:8px 13px;background:#eef4fb;white-space:pre-wrap;overflow-wrap:anywhere}
+#report{font-variant-numeric:tabular-nums;white-space:pre-wrap}a{color:#124d9b}
+@media print{.entry,button,#warnings{display:none}body{font-size:11pt}blockquote{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body>
+<h1>MathPath 试用反馈整理</h1>
+<div class="entry">
+<p>只整理参与者本人交回、已同意用于课程评估的反馈。此页不联网，不保存，也不会代填任何答案。每次打开时都是空白。</p>
+<p><a href="https://zhu-zhiyi.github.io/MathPath/?trial=1" target="_blank" rel="noopener noreferrer">打开试用入口</a>　收到的内容按一条一行粘贴，或一次选择多个 JSON 文件。</p>
+<label for="raw">反馈原文</label>
+<textarea id="raw" rows="5" maxlength="150000" spellcheck="false" placeholder="在这里粘贴对方发回的完整反馈，不需要填写姓名。"></textarea>
+<input type="file" id="files" multiple accept=".json,application/json" aria-label="选择反馈文件">
+<div><button id="read">整理反馈</button><button id="reset">清空所有内容</button></div>
+<p id="warnings" role="alert"></p></div>
+<div id="out" aria-live="polite"><p id="report">尚未导入反馈。</p><div id="quotes"></div></div>
+<p><small>同一份回执多次出现只保留最后一份。回执数不能证明独立试用人数。请由邀请者核实参与人是否不同，确认匿名后再使用原话。未完成任务的意见同样保留。</small></p>
+<button id="print" hidden>打印或另存，留作个人记录</button>
+<script>
+'use strict';
+const id=s=>document.getElementById(s);
+const outcomes={both:'完成两项',part:'部分完成',stuck:'未完成'};
+const scopes={one:'只检验输入的染色',all:'认为已检查全部染法',unknown:'还不确定'};
+const isBool=x=>typeof x==='boolean';
+function valid(v){
+  return v && v.schema==='mathpath-review-1' && typeof v.id==='string' && /^[0-9a-f]{16}$/.test(v.id)
+    && v.consent===true && typeof v.outcome==='string' && Object.hasOwn(outcomes,v.outcome)
+    && typeof v.understand==='string' && Object.hasOwn(scopes,v.understand)
+    && Number.isInteger(v.ease) && v.ease>=1 && v.ease<=5
+    && typeof v.comment==='string' && v.comment.trim() && v.comment.length<=350
+    && v.actions && ['located','counted','changed'].every(k=>isBool(v.actions[k]));
+}
+let version=0;
+function clear(){
+  version++;id('quotes').replaceChildren();id('report').textContent='尚未导入反馈。';
+  id('warnings').textContent='';id('print').hidden=true;
+}
+id('raw').oninput=id('files').onchange=clear;
+id('reset').onclick=()=>{clear();id('raw').value='';id('files').value='';};
+id('read').onclick=async()=>{
+  clear();const active=version;
+  const selected=Array.from(id('files').files),entries=id('raw').value.split(/\r?\n/).filter(x=>x.trim());
+  if(selected.length>200||entries.length>200||selected.some(f=>f.size>16384)){
+    id('warnings').textContent='请分批整理，每次最多 200 份文件或 200 行文字，单个文件不超过 16 KB。';return;
+  }
+  let bad=0,dupes=0;
+  for(const f of selected){try{entries.push(await f.text());}catch{bad++;}}
+  if(version!==active)return;
+  const unique=new Map();
+  for(const s of entries){
+    try{
+      const v=JSON.parse(s.trim());
+      if(!valid(v)){bad++;continue;}
+      if(unique.has(v.id))dupes++;
+      unique.set(v.id,v);
+    }catch{bad++;}
+  }
+  id('warnings').textContent=[dupes?'合并重复回执 '+dupes+' 份。':'',bad?'跳过格式不符或缺少同意的内容 '+bad+' 份。':''].join(' ');
+  const rows=[...unique.values()],n=rows.length;
+  if(!n){id('report').textContent='没有可统计的有效反馈。';return;}
+  const num=f=>rows.filter(f).length;
+  const sorted=rows.map(v=>v.ease).sort((a,b)=>a-b);
+  const median=(sorted[Math.floor((n-1)/2)]+sorted[Math.floor(n/2)])/2;
+  const report=[
+    '有效回执 '+n+' 份，独立人数仍需核实。',
+    '自报完成两项 '+num(v=>v.outcome==='both')+' 份，部分完成 '+num(v=>v.outcome==='part')+' 份，未完成 '+num(v=>v.outcome==='stuck')+' 份。',
+    '正确指出枚举只检验当前染色的有 '+num(v=>v.understand==='one')+' 份。定位易用度中位数为 '+median+' / 5。',
+    '记录到定位操作 '+num(v=>v.actions.located)+' 份，枚举操作 '+num(v=>v.actions.counted)+' 份。'
+  ];
+  function add(tag,s){const a=document.createElement(tag);a.textContent=s;id('quotes').append(a);}
+  id('report').textContent=report.join('\n');
+  rows.forEach((v,i)=>{
+    add('h2','回执 '+(i+1)+'　'+outcomes[v.outcome]);
+    add('p',scopes[v.understand]+'，定位易用度 '+v.ease+' / 5。');
+    add('blockquote',v.comment);
+  });
+  id('print').hidden=false;
+};
+id('print').onclick=()=>window.print();
+</script></body></html>
