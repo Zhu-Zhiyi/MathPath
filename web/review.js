@@ -204,9 +204,9 @@
       $('n').textContent=format(result.n);$('redCount').textContent=format(result.red);
       $('blueCount').textContent=format(result.blue);
       const example=result.blueWitness||result.redWitness, colour=result.blueWitness?'蓝':'红';
+      const found=result.red && result.blue?'全红和全蓝':'全'+colour;
       $('verdict').textContent=example ?
-        (changed?'当前染色未达到目标。':'原候选未达到目标。')+
-        (result.red===0?'虽然没有全红组，仍有全蓝组。':result.blue===0?'虽然没有全蓝组，仍有全红组。':'两种颜色都出现了单色组。')
+        '找到'+found+'反例，可以排除'+(changed?'当前':'原')+'染色方案。'
         :'这份染色符合计数条件，请再用独立方法核实。';
       $('witness').textContent=example?'例如，点 '+example.join('、')+' 两两之间的十条边全是'+colour+'色。':'';
       showGraph(example,colour);

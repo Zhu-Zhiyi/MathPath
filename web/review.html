@@ -21,8 +21,8 @@
   <section id="lesson">
     <p class="overline">数学研究 · 图论</p>
     <p id="task" hidden>试用任务　请定位一条复核意见，枚举五点组，再到「试用反馈」记录你的判断。</p>
-    <h1>没有全红的五点组，问题就解决了吗？</h1>
-    <p class="lead">把 43 个点两两连线。目标是给每条边涂红或蓝，让任何五个点之间的十条边都不全同色。</p>
+    <h1>从一句复核意见查到十条边</h1>
+    <p class="lead">43 个点两两相连，每条边涂红或蓝。目标是让任意五个点之间都能看到两种颜色。十条边全部同色就是一个反例。</p>
     <p class="caption">论断根据实际推演整理，复核意见可改写。排序和计数都在本机实时计算。</p>
   </section>
   <section id="own" hidden>
@@ -74,7 +74,7 @@
     <div class="actions"><button id="restore" class="linkbutton">恢复原候选</button><button id="change" class="linkbutton">换一组距离</button><button id="invert" class="linkbutton">红蓝互换</button></div>
     <details id="twoRoutes">
       <summary>主攻和探索给出的五个点不同，哪组成立？</summary>
-      <p class="secondary">两组点来自一次实际运行的四岗协作，使用 Gemini，墙钟时间约 4 分 28 秒。下面按原输出整理。</p>
+      <p class="secondary">两路分别找到一组反例，合稿选出一组交给复核。以下是一次 Gemini 实测的推导摘要，全程约 4 分 28 秒。</p>
       <dl class="routes"><dt>主攻</dt><dd>取 0、3、8、13、21，检查十条边的距离。</dd>
         <dt>探索</dt><dd>先列出蓝边距离，再找到 0、3、8、13、16。</dd>
         <dt>合稿</dt><dd>两组都可用。选末点为 16 的一组，只需核对 6 种不同距离。</dd>
@@ -109,7 +109,7 @@
   </section>
   <details class="about"><summary>排序是怎么算的？</summary>
     <p>当复核文件带有效编号时，直接找出对应的论断。没有编号时，比较字词片段、数字、变量和符号等 12 项特征，用历史记录训练的线性排序器给候选排次。意见不明确时，会提示同时检查多条。标记只提示共同文字，不是整句语义解释。</p>
-    <p>换主题测试的 442 条复核意见中，第一名与原记录相符的有 318 条。训练数据中的关联来自模型复核记录。这个比例衡量文字定位，不代表数学结论正确的概率。</p>
+    <p>在比较概率研究的 442 条复核意见中，排序器把对应原句排在第一位的有 318 条（71.9%），比字符 TF-IDF 多 19 条。查看前两位可找到 368 条（83.3%）。这里按原模型复核记录里的关联评估文字定位，数学结论另行验算。</p>
     <p><a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026/evals/claim_ranking" rel="noreferrer noopener" target="_blank">查看实验协议、代码与结果</a></p>
   </details>
   <details id="feedback"><summary>试用反馈<span>自愿填写，约 30 秒</span></summary>

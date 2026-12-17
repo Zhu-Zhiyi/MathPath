@@ -30,12 +30,16 @@ async function run(browser,width,height){
   await click('#red');await click('#compute');
   assert.equal(await text('#n'),'962,598');assert.equal(await text('#redCount'),'0');
   assert.equal(await text('#blueCount'),'1,161');assert.equal(await q('#graph circle').count(),5);
+  assert.equal(await text('#verdict'),'找到全蓝反例，可以排除原染色方案。');
   assert.equal(await q('#graph line.edge').count(),10);
   await q('#graph .hit').first().focus();assert.match(await text('#edgeLabel'),/蓝边/);
   await click('#edgeBox summary');assert.equal(await q('#edgeList tr').count(),10);
   assert((await q('#edgeList tr td:last-child').allInnerTexts()).every(s=>s==='蓝'));
   await checkSize();await click('#change');assert.equal(await text('#blueCount'),'43');
   await click('#invert');assert.equal(await text('#redCount'),'43');assert.equal(await text('#blueCount'),'0');
+  assert.equal(await text('#verdict'),'找到全红反例，可以排除当前染色方案。');
+  await q('#distances').fill('1,2,3,4');await click('#compute');
+  assert.equal(await text('#verdict'),'找到全红和全蓝反例，可以排除当前染色方案。');
   await q('#distances').fill('1,2,2');assert(await q('#checkResult').isHidden());
   await click('#compute');assert.match(await text('#checkError'),/重复/);
   await q('#distances').fill('');await click('#compute');assert.equal(await text('#blueCount'),'962,598');
