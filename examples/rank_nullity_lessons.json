@@ -2,7 +2,7 @@
   "rn_linear_map": {
     "node_id": "rn_linear_map",
     "title": "线性映射与矩阵",
-    "definition": "实向量空间间的映射 T 是线性的，是指 $T(u+v)=T(u)+T(v)$ 且 $T(cu)=cT(u)$。标准基下，矩阵 A 的第 j 列是 $T(e_j)$；矩阵乘法使用列向量。",
+    "definition": "定义（线性映射）。设 $V,W$ 是实向量空间。映射 $T:V\\to W$ 称为线性的，若\n\n$$\\forall u,v\\in V,\\ \\forall a,b\\in\\mathbb R,\\quad T(au+bv)=aT(u)+bT(v).$$\n\n当 $V=\\mathbb R^n,W=\\mathbb R^m$ 并取标准基时，$T$ 的矩阵 $A\\in M_{m\\times n}(\\mathbb R)$ 的第 $j$ 列为 $T(e_j)$，且 $T(x)=Ax$（列向量约定）。",
     "intuition": "线性规则允许把一般输入拆为基方向，再把各方向的输出按相同系数组合。这不保证维数不变，也不保证不同输入有不同输出。",
     "example": "本例 $T(x,y,z)=(x+z,y+z)$，因此 $T(e_1)=(1,0)$、$T(e_2)=(0,1)$、$T(e_3)=(1,1)$。例如 $T(2,-1,3)=(5,2)$。",
     "proof_idea": "把 T(u+v) 的每个坐标展开，可逐项得到 T(u)+T(v)；数乘同理。一个矩阵定义的映射满足这两个恒等式，因而是线性的。",
@@ -229,7 +229,7 @@
   "rn_basis_dimension": {
     "node_id": "rn_basis_dimension",
     "title": "基为什么能计数维数",
-    "definition": "向量组是基，当且仅当它张成空间且线性无关。有限维空间的任意两组基有相同向量个数，该个数称维数；零空间的基是空组，其维数满足 $\\dim\\{0\\}=0$。",
+    "definition": "定义与命题（基与维数）。设 $V$ 是实向量空间。向量组 $(v_1,\\ldots,v_n)$ 是 $V$ 的一组基，若每个 $v\\in V$ 均有唯一表示\n\n$$v=\\sum_{i=1}^n a_iv_i,\\qquad a_i\\in\\mathbb R.$$\n\n有限维空间任意两组基的向量个数相同；该数定义为 $\\dim V$。零空间以空组为基，$\\dim\\{0\\}=0$。",
     "intuition": "张成保证每个向量有坐标，独立保证坐标唯一。冗余向量可以增加一份列表，却不能增加空间的维数。",
     "example": "$\\mathbb R^3$ 的标准基 $e_1,e_2,e_3$ 有三项。$\\mathbb R^3$ 中直线 $\\operatorname{span}\\{(-1,-1,1)\\}$ 的一组基只有一个非零向量，故直线维数1。",
     "proof_idea": "若一个向量有两组坐标，减去两次展开得到零线性组合；独立性强迫坐标差全为零。相反，一份非平凡零组合会给出同一向量的不同表示。维数良定义还依赖有限维基的等长定理。",
@@ -456,7 +456,7 @@
   "rn_kernel": {
     "node_id": "rn_kernel",
     "title": "核：所有消失的输入",
-    "definition": "$\\ker T=\\{v\\in V:T(v)=0\\}$ 是定义域的子空间。$\\operatorname{nullity}T=\\dim\\ker T$。核含零向量，但核可以还含许多非零向量；零度是核的维数而非元素个数。",
+    "definition": "定义（核与零度）。设 $T:V\\to W$ 是实向量空间之间的线性映射。定义\n\n$$\\ker T=\\{v\\in V:T(v)=0_W\\}.$$\n\n$\\ker T$ 是 $V$ 的子空间。若 $V$ 有限维，定义 $\\operatorname{nullity}T=\\dim\\ker T$。这里的零度是维数，不是核中元素的个数。",
     "intuition": "核记录哪些输入方向无法从输出区分。若两输入之差属于核，它们有同一个输出；本例沿 k=(-1,-1,1) 移动不会改变输出。",
     "example": "$T(x,y,z)=0$ 等价于 $x+z=0$、$y+z=0$。写 $z=t$ 可得 $(x,y,z)=t(-1,-1,1)$，所以核基为$\\{k\\}$，零度1；例如 $T(-2,-2,2)=0$。",
     "proof_idea": "若 u,v∈ker T，则 T(u+v)=0；实数 c 满足 T(cu)=0，故核是子空间。核方程的所有解已由 t 参数化，且 k 非零，所以{k}张成核并独立。",
@@ -683,7 +683,7 @@
   "rn_image_rank": {
     "node_id": "rn_image_rank",
     "title": "像与秩：输出能到哪里",
-    "definition": "$\\operatorname{im}T=\\{T(v):v\\in V\\}$ 是陪域的子空间，$\\operatorname{rank}T=\\dim\\operatorname{im}T$。矩阵列张成像空间，但相关列不能重复计入秩；陪域维数不必等于秩。",
+    "definition": "定义（像与秩）。设 $T:V\\to W$ 是实向量空间之间的线性映射。定义\n\n$$\\operatorname{im}T=T(V)=\\{T(v):v\\in V\\}\\le W.$$\n\n若 $V$ 有限维，定义 $\\operatorname{rank}T=\\dim\\operatorname{im}T$。像空间可能是 $W$ 的真子空间，因此秩不一定等于 $\\dim W$。",
     "intuition": "像空间描述可达到的输出。核的维数来自输入中消失的方向，秩来自输出中保留的独立方向；二者位于不同空间。",
     "example": "本例的三列为$(1,0)$、$(0,1)$、$(1,1)$。前两列独立且张成 $\\mathbb R^2$，第三列是它们的和，故 $\\operatorname{im}T=\\mathbb R^2$、$\\operatorname{rank}T=2$。任意 $(a,b)$的原像可以取$(a,b,0)$。",
     "proof_idea": "任意输入按标准基展开，再由线性性推出它的像由各列张成。前两列是 R² 的标准基，已覆盖整个陪域；因此这两列构成像基。",
@@ -910,7 +910,7 @@
   "rn_basis_extension": {
     "node_id": "rn_basis_extension",
     "title": "从核基扩充到定义域基",
-    "definition": "有限维空间中的任何线性无关组都能扩充为该空间的一组基。设核基有 k 项，定义域维数 n，则可加入 $n-k$ 个向量得到整个定义域的基。扩充并不要求正交。",
+    "definition": "定理（基扩充定理）。设 $V$ 是 $n$ 维实向量空间，$(v_1,\\ldots,v_k)$ 是 $V$ 中的线性无关组。则 $k\\le n$，且存在 $v_{k+1},\\ldots,v_n\\in V$，使 $(v_1,\\ldots,v_n)$ 为 $V$ 的一组基。\n\n特别地，线性映射 $T:V\\to W$ 的任意一组核基均可扩充为 $V$ 的基。扩充无需正交性。",
     "intuition": "先保留已经在核中的方向，再补足描述任意输入所需的方向。新增方向的像会负责描述全部输出，但还需要证明这些像张成且独立。",
     "example": "本例核基 $k=(-1,-1,1)$。加入 $e_1=(1,0,0)$、$e_2=(0,1,0)$。若 $ak+be_1+ce_2=0$，第三坐标给 $a=0$，前两个坐标再给 $b=c=0$；三项是 $\\mathbb R^3$ 的基。",
     "proof_idea": "扩充的一般过程：若当前独立组未张成 V，选一个不在其张成空间内的向量加入，独立性保留。有限维限制保证最终停止于一组基。本例也可直接给出任意(x,y,z)=zk+(x+z)e₁+(y+z)e₂。",
@@ -1137,7 +1137,7 @@
   "rn_rank_nullity": {
     "node_id": "rn_rank_nullity",
     "title": "秩—零度定理与证明",
-    "definition": "若 $T:V\\to W$ 线性且 V 为有限维实向量空间，则 $\\dim V=\\dim\\ker T+\\dim\\operatorname{im}T$，即定义域维数=零度+秩。这里的像是 $\\operatorname{im}T$，不能直接替换为整个陪域 W。",
+    "definition": "定理（秩—零度定理）。设 $V,W$ 是实向量空间，$V$ 有限维，$T:V\\to W$ 为线性映射。则\n\n$$\\dim V=\\dim\\ker T+\\dim\\operatorname{im}T.$$\n\n等价地，$\\operatorname{nullity}T+\\operatorname{rank}T=\\dim V$。不要求 $T$ 满射，故不能将 $\\operatorname{im}T$ 替换为整个 $W$。参见[核](#node:rn_kernel)、[像与秩](#node:rn_image_rank)。",
     "intuition": "取核基并扩充为 V 的基：核基项映成零，剩余项的像恰构成像基。因此输入基的项数可分为核基项数和像基项数；不是把不同空间的核与像直接相加。",
     "example": "本例 $\\ker T=\\operatorname{span}\\{k\\}$ 维数1，$\\operatorname{im}T=\\mathbb R^2$ 维数2，所以$3=1+2$。在扩充基$\\{k,e_1,e_2\\}$下，$T(k)=0$，$T(e_1)=(1,0)$，$T(e_2)=(0,1)$。",
     "proof_idea": "一般证明：设核基 u₁,…,uₖ 扩充为 V 的基，再记新增项 v₁,…,vₙ₋ₖ。任意输入的展开经 T 后只留下 T(vⱼ)，证明张成。若ΣbⱼT(vⱼ)=0，则Σbⱼvⱼ∈ker T；写成核基组合并移项，整个扩充基的独立性迫使所有 bⱼ=0。所以这些像独立，数目 n−k 就是秩。",

@@ -420,6 +420,33 @@ async function checkDefaultDeepseekPreset() {
   assert.equal(testRequests(prior).length, 0); assert.equal(statusRequests(prior).length, 0); assert.equal(loginRequests(prior).length, 0);
 }
 
+async function checkFreeQuestions() {
+  const env = makeEnvironment(); const store = backend(); await settle(env, store);
+  env.get('chat-launcher').click();
+  env.get('chat-question').value='Current course draft';
+  env.get('chat-mode-free').click();
+  assert.equal(env.get('chat-question').value,'');
+  assert.equal(env.evaluate('chatFreeMode'),true);
+  const scopes=env.requests.filter(r=>r.url==='/study/scope').length;
+  const record=env.evaluate('currentHistory.id');
+  env.get('chat-question').value='How do I prepare a travel checklist?';
+  await operation(env,store,'sendChatQuestion()');
+  let payload=JSON.parse(env.requests.filter(r=>r.url==='/study/chat').at(-1).options.body);
+  assert.equal(payload.context_mode,'free');
+  for(const field of ['graph','history_id','node_id','lesson'])assert.equal(payload[field],null);
+  assert.deepEqual(payload.turns,[]);
+  assert.equal(env.requests.filter(r=>r.url==='/study/scope').length,scopes,'free questions skip math-topic narrowing');
+  assert.equal(env.evaluate('studyState.chat_turns.length'),0);
+  assert.equal(store.histories.get(record).state.chat_turns.length,0,'free question does not enter the course history');
+  env.get('chat-question').value='Can you give a shorter checklist?';
+  await operation(env,store,'sendChatQuestion()');
+  payload=JSON.parse(env.requests.filter(r=>r.url==='/study/chat').at(-1).options.body);
+  assert.equal(payload.turns.length,1);assert.match(payload.turns[0].question,/travel checklist/);
+  env.get('chat-mode-current').click();assert.equal(env.get('chat-question').value,'Current course draft');
+  assert.equal(env.evaluate('chatTurns().length'),0);
+  env.get('chat-mode-free').click();assert.equal(env.evaluate('chatTurns().length'),2);
+}
+
 async function main() {
   await checkDefaultDeepseekPreset();
   await checkFullBackupAndExamples();
@@ -602,6 +629,7 @@ async function main() {
   assert.equal(env.evaluate("chatgptPollTimer"), null);
   env.get("library-close").click();
 
+  await checkFreeQuestions();
   await checkFloatingChat();
   await checkV042GuidanceAndProblems();
 

@@ -16,7 +16,7 @@ import sys
 import tempfile
 
 PAYLOAD = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "payload"
-VERSION = "0.6.4"
+VERSION = "0.6.16"
 EXECUTABLE = f"MathPath-desktop-{VERSION}-windows-x64.exe"
 FORBIDDEN = re.compile(r"(^|/)(\.mathpath|\.venv|EBWebView|WebView2UserData)(/|$)|chatgpt_session\.dpapi|api_settings\.dpapi|host_id\.json|\.(sqlite3?|db)(?:[-.]|$)|(^|/)(desktop|state|workspace|progress)\.json$", re.IGNORECASE)
 
@@ -31,7 +31,7 @@ def hash_file(path: Path) -> str:
 
 def create_shortcuts(executable: Path, test_directory: Path | None = None) -> list[Path]:
     # Paths are structured subprocess arguments, never shell-built commands.
-    script = r"""param([string]$Executable, [string]$TestDirectory)
+    script = r"""param([string]$Executable, [string]$IconFile, [string]$TestDirectory)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $shell = New-Object -ComObject WScript.Shell
@@ -49,10 +49,11 @@ foreach ($shortcutFile in $shortcutFiles) {
     $shortcut = $shell.CreateShortcut($shortcutFile)
     $shortcut.TargetPath = $Executable
     $shortcut.WorkingDirectory = [System.IO.Path]::GetDirectoryName($Executable)
-    $shortcut.IconLocation = $Executable + ',0'
+    $shortcut.IconLocation = $IconFile + ',0'
     $shortcut.Description = 'MathPath 数学学习路径'
     $shortcut.Save()
     if ($shell.CreateShortcut($shortcutFile).TargetPath -ne $Executable) { throw 'shortcut-verification-failed' }
+    if ($shell.CreateShortcut($shortcutFile).IconLocation -ne ($IconFile + ',0')) { throw 'shortcut-icon-verification-failed' }
 }
 ConvertTo-Json -InputObject $shortcutFiles -Compress
 """
@@ -61,7 +62,8 @@ ConvertTo-Json -InputObject $shortcutFiles -Compress
         script_path.write_text(script, encoding="utf-8-sig")
         powershell = Path(os.environ["SystemRoot"]) / "System32" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
         args = [str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
-                "-File", str(script_path), "-Executable", str(executable)]
+                "-File", str(script_path), "-Executable", str(executable),
+                "-IconFile", str(executable.parent / f'MathPath-{VERSION}.ico')]
         if test_directory:
             args += ["-TestDirectory", str(test_directory)]
         result = subprocess.run(args, check=True, capture_output=True, encoding="utf-8",
@@ -74,7 +76,7 @@ def install(destination: Path, test_shortcuts: Path | None = None) -> dict:
     if manifest.get("version") != VERSION:
         raise RuntimeError("payload-version-mismatch")
     release_files = manifest.get("release_files")
-    required = {EXECUTABLE, "README-中文.txt", "manifest.json", "self-test.json", "window-test.json"}
+    required = {EXECUTABLE, "README-中文.txt", "manifest.json", "self-test.json", "window-test.json", "MathPath.ico"}
     if (not isinstance(release_files, list) or not all(isinstance(path, str) for path in release_files)
             or len(set(release_files)) != len(release_files) or not required.issubset(release_files)):
         raise RuntimeError("payload-allowlist-missing")
@@ -108,12 +110,20 @@ def install(destination: Path, test_shortcuts: Path | None = None) -> dict:
             shutil.copy2(PAYLOAD / relative, installed_file)
     if hash_file(target) != manifest["executable_sha256"]:
         raise RuntimeError("installed-file-verification-failed")
+    icon_source=PAYLOAD/'MathPath.ico'
+    if hash_file(icon_source)!=manifest.get('icon_sha256'):raise RuntimeError('shortcut-icon-payload-verification-failed')
+    icon_target=destination/f'MathPath-{VERSION}.ico'
+    shutil.copy2(icon_source,icon_target)
     shortcuts = create_shortcuts(target, test_shortcuts)
+    if not test_shortcuts:
+        # Refresh Explorer's association/icon cache after changing the .lnk target icon.
+        ctypes.windll.shell32.SHChangeNotify(0x08000000,0,None,None)
     if not all(path.is_file() for path in shortcuts):
         raise RuntimeError("shortcut-missing")
     return {"status": "ok", "version": VERSION, "installed_executable": str(target),
             "shortcuts": [str(path) for path in shortcuts], "sha256": manifest["executable_sha256"],
-            "administrator_required": False, "user_data_modified": False}
+            "administrator_required": False, "user_data_modified": False,
+            "shortcut_icon":str(icon_target),"shortcut_icon_sha256":hash_file(icon_target)}
 
 
 def main() -> int:

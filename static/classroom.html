@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MathPath · 课堂解析</title>
-  <link rel="stylesheet" href="/static/classroom.css">
+  <link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/classroom.css">
   <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
-  <script src="/static/vendor/katex/katex.min.js" defer></script>
+  <script src="/static/math_document.js" defer></script><script src="/static/vendor/katex/katex.min.js" defer></script>
   <script src="/static/classroom.js" defer></script>
   <script src="/static/classroom_notes.js" defer></script>
   <script src="/static/classroom_local.js" defer></script>
   <script src="/static/classroom_tutor.js" defer></script>
+  <script src="/static/classroom_sequences.js" defer></script>
   <script src="/static/note_features.js" defer></script>
-</head>
+<link rel="stylesheet" href="/static/appearance.css"><script src="/static/interface_text.js" defer></script><script src="/static/accent.js" defer></script><script src="/static/appearance.js" defer></script><script src="/static/desktop_shell.js" defer></script><script src="/static/sidebar_tree.js" defer></script></head>
 <body>
   <main class="classroom-page">
     <header class="classroom-header">
@@ -20,8 +21,7 @@
       <a href="/" class="back-link">← 返回学习地图</a>
     </header>
     <section class="classroom-intro" aria-labelledby="classroom-heading">
-      <div><p class="eyebrow">从一堂课，走向真正理解</p><h1 id="classroom-heading">把课堂展开来学</h1><p class="intro-text">上传视频，沿时间线梳理定义、板书公式、证明与例题。遇到卡点，回到原片段核对，再带着具体问题继续学习。</p></div>
-      <div class="intro-mark" aria-hidden="true"><span>看见推导</span><span>听懂来由</span><span>逐段回看</span></div>
+      <div><h1 id="classroom-heading">课堂笔记</h1><p class="intro-text">课堂页按 W 摘下板书，按 Q 提问。整理后的内容和问答可以一起保存。</p><a href="/notes/library">打开我的笔记</a></div>
     </section>
     <div class="classroom-layout">
       <aside class="lecture-library" aria-labelledby="lecture-history-heading">
@@ -32,7 +32,7 @@
         <div class="library-footnote"><span class="small-label">留住学习过程</span><p>课堂视频和解析独立保存；现有“完整备份学习库”不包含这些文件。请单独导出解析，并保留原视频。</p></div>
       </aside>
       <div class="classroom-main">
-        <section class="upload-card" aria-labelledby="upload-heading">
+        <details><summary>导入本地录像</summary><section class="upload-card" aria-labelledby="upload-heading">
           <div class="section-heading"><div><span class="step-label">01 · 选择课堂</span><h2 id="upload-heading">上传一段课堂视频</h2></div><span class="local-badge">先存到本机</span></div>
           <label id="video-dropzone" class="video-dropzone" for="lecture-video-file" role="button" tabindex="0" aria-controls="lecture-video-file" aria-describedby="video-file-note"><span class="upload-icon" aria-hidden="true">＋</span><span><strong>选择视频文件</strong><small>也可以把文件拖到这里 · MP4 / WebM / MOV / AVI · 不超过 2 GiB</small></span></label>
           <input id="lecture-video-file" class="visually-hidden" type="file" tabindex="-1" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo,.mp4,.webm,.mov,.m4v,.avi" aria-describedby="video-file-note">
@@ -40,7 +40,7 @@
           <div class="upload-action-row"><p id="selected-video" class="selected-video">还没有选择文件</p><button id="lecture-upload" class="primary-button" type="button" disabled>保存视频到课堂</button><button id="lecture-upload-cancel" class="text-button" type="button" hidden>取消上传</button></div>
           <progress id="lecture-upload-progress" max="100" value="0" aria-label="本机视频上传进度" hidden></progress>
           <p id="lecture-upload-status" class="status-line" role="status" aria-live="polite"></p>
-        </section>
+        </section></details>
         <p id="classroom-error" class="error-banner" role="alert" hidden></p>
         <section id="lecture-workspace" class="lecture-workspace" aria-labelledby="current-lecture-heading" hidden>
           <div class="lecture-heading"><div><span class="step-label">02 · 回看与理解</span><h2 id="current-lecture-heading" tabindex="-1"></h2><p id="lecture-meta" class="small-note"></p></div><span id="lecture-status-badge" class="status-badge"></span></div>
@@ -51,7 +51,7 @@
                 <div class="watch-toolbar"><button id="watch-fullscreen" class="secondary-button" type="button">伴学全屏 · 视频 + 笔记</button><span class="small-note">使用此按钮，全屏时保留右栏</span></div>
                 <p id="watch-fullscreen-status" class="small-note" role="status"></p>
                 <p id="lecture-player-note" class="small-note">播放时右栏自动显示对应笔记；点击笔记时间可回到原片段。</p>
-                <section class="video-model-settings"><h3>整课解析 · 本机识别</h3><p class="small-note">本机转写声音、识别抽样画面的文字，沿用当前数学模型整理笔记。无需 Gemini 账号或视频密钥。首次自动下载约 238 MB 组件；识别文字会发送到所选数学模型，原视频与截图留在本机。</p><button id="local-generate" class="primary-button" type="button">生成解析</button><button id="local-cancel" class="secondary-button" type="button" hidden>停止生成</button><p id="local-status" class="status-line" role="status"></p><a href="/video-settings">本机识别与数学模型 →</a></section>
+                <section class="video-model-settings"><h3>整课解析 · 本机识别</h3><p class="small-note">本机转写声音、识别抽样画面的文字，沿用当前数学模型整理笔记。无需 Gemini 账号或视频密钥。首次自动下载约 238 MB 组件；识别文字会发送到所选数学模型，原视频与截图留在本机。</p><label>本次解析模型<select id="local-model-profile"><option value="">默认连接</option></select></label><p class="small-note">继续解析时可换模型；已完成的笔记保留，新模型只处理后续片段。</p><button id="local-generate" class="primary-button" type="button">生成解析</button><button id="local-cancel" class="secondary-button" type="button" hidden>停止生成</button><p id="local-status" class="status-line" role="status"></p><a href="/video-settings">本机识别与数学模型 →</a></section>
                 <details id="lecture-model-settings" class="video-model-settings" hidden>
                   <summary>视频解析设置</summary>
                   <p class="small-note">使用 Google 官方 Gemini 视频服务，同时读取声音与画面。这里单独填写视频 API 密钥，不沿用 DeepSeek 问答密钥。</p>
@@ -106,7 +106,7 @@
           </div>
           <section id="lecture-delete-confirm" class="delete-confirm" role="alertdialog" aria-labelledby="lecture-delete-title" aria-describedby="lecture-delete-description" hidden><h3 id="lecture-delete-title">删除这条课堂记录？</h3><p id="lecture-delete-description"></p><div><button id="lecture-delete-no" class="secondary-button" type="button">保留课堂</button><button id="lecture-delete-yes" class="danger-button" type="button">确认删除</button></div></section>
         </section>
-        <section id="classroom-welcome" class="classroom-welcome"><span class="welcome-line" aria-hidden="true"></span><h2>让每一段推导都有来处</h2><p>先上传视频，再点击生成解析；无需视频 API 密钥。声音听不清、板书被遮挡、证明有跳步的地方，会作为待核对内容保留下来。</p><div><span>定义与符号</span><span>公式与证明</span><span>例题与习题</span><span>原片段定位</span></div></section>
+        <section id="classroom-welcome" class="classroom-welcome"><span class="welcome-line" aria-hidden="true"></span><h2>让每一段推导都有来处</h2><p>选择已有课堂可回看过去保存的解析。声音听不清、板书被遮挡、证明有跳步的地方，会作为待核对内容保留下来。</p><div><span>定义与符号</span><span>公式与证明</span><span>例题与习题</span><span>原片段定位</span></div></section>
       </div>
     </div>
     <footer class="classroom-footer">MathPath · 课堂解析是学习辅助，解析内容与补充说明均需核查。</footer>

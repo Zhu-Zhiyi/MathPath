@@ -1,0 +1,32 @@
+/* Sequential lectures share one group; opening it is passive. */
+(() => {
+  'use strict';
+  const create=(tag,text,parent)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e;};
+  const layout=document.querySelector('.classroom-layout');if(!layout)return;
+  const panel=create('section');panel.className='sequence-panel';panel.hidden=true;layout.before(panel);
+  const heading=create('h2','连续课堂',panel),status=create('p','',panel);status.setAttribute('role','status');
+  const entries=create('div',undefined,panel);entries.className='sequence-entries';
+  const modelLabel=create('label','本组解析模型',panel),model=create('select',undefined,modelLabel);model.id='sequence-model-profile';
+  const noteLabel=create('label',undefined,panel);noteLabel.className='sequence-note-choice';const save=create('input',undefined,noteLabel);save.type='checkbox';create('span','完成每节后保存本地笔记（可选）',noteLabel);
+  const type=create('select',undefined,noteLabel);for(const value of ['A','B','C']){const o=create('option','Type '+value,type);o.value=value;}
+  const go=create('button','开始连续解析',panel),stop=create('button','停止本组',panel),refresh=create('button','刷新本组',panel),exporter=create('a','导出本组笔记',panel);stop.type=refresh.type=go.type='button';
+  let group=null,busy=false,timer=null,selected=null;
+  window.MathPathClassSequence={activeFor:id=>group?.status==='analyzing'&&group.entries.some(e=>e.job_id===id)};
+  async function models(){const data=await requestJSON('/settings/model/profiles');const old=model.value;model.replaceChildren();for(const p of [{id:'',name:'默认连接',model:data.default?.model},...data.profiles]){const o=create('option',p.name+' · '+p.model,model);o.value=p.id;}model.value=data.profiles.some(p=>p.id===old)?old:'';}
+  const labels={ready:'待开始',analyzing:'按顺序解析中',completed:'已完成',failed:'已暂停，前面完成的笔记保留',cancelled:'已停止',interrupted:'上次已中断'};
+  function openEntry(entry){selected=entry.job_id;const url=new URL(location.href);url.searchParams.set('sequence',group.id);url.searchParams.set('lecture',entry.job_id);history.replaceState(null,'',url.pathname+url.search);return selectLecture(entry.job_id);}
+  function render(value){group=value;panel.hidden=false;heading.textContent=value.title;const done=value.entries.filter(e=>e.status==='completed').length;status.textContent=`${labels[value.status]||value.status} · ${done}/${value.entries.length} 节`+(value.error?' · '+value.error:'');entries.replaceChildren();
+    value.entries.forEach((entry,i)=>{const b=create('button',`${i+1}. ${entry.title} · ${STATUS_LABELS[entry.status]||entry.status}`,entries);b.type='button';b.setAttribute('data-original-content','');b.setAttribute('aria-current',String(selected===entry.job_id));b.onclick=async()=>{await openEntry(entry);render(group);};});
+    const active=value.status==='analyzing';go.disabled=busy||active||value.status==='completed';go.textContent=value.status==='ready'?'开始连续解析':'继续本组解析';stop.hidden=!active;stop.disabled=busy;model.disabled=save.disabled=type.disabled=busy||active;exporter.href='/lectures/sequences/'+value.id+'/export';window.MathPathLocalVideo?.onLecture();clearTimeout(timer);if(active)timer=setTimeout(()=>load(value.id,false),2000);
+  }
+  async function load(id,open=true){try{const value=await requestJSON('/lectures/sequences/'+id);render(value);if(open){await models();const wanted=new URL(location.href).searchParams.get('lecture');const entry=value.entries.find(e=>e.job_id===wanted)||value.entries[value.active_index||0];if(entry)await openEntry(entry);render(value);window.MathPathTree?.refresh();}}catch(error){panel.hidden=false;status.textContent=error.message;}}
+  refresh.onclick=()=>group&&load(group.id,false);
+  stop.onclick=async()=>{if(!group)return;try{render(await requestJSON('/lectures/sequences/'+group.id+'/cancel',{method:'POST'}));}catch(error){status.textContent=error.message;}};
+  go.onclick=async()=>{if(!group||busy)return;busy=true;const profile=model.value;render(group);try{const options={save_notes:save.checked,note_type:type.value,content_date:new Date().toLocaleDateString('sv-SE'),notes_revision:null};if(save.checked)options.notes_revision=(await requestJSON('/notes/settings')).revision;render(await requestJSON('/lectures/sequences/'+group.id+'/analyze',{method:'POST',body:options,headers:profile?{'X-MathPath-Model-Profile':profile}:{}}));}catch(error){status.textContent=error.message;}finally{busy=false;if(group){go.disabled=group.status==='analyzing'||group.status==='completed';model.disabled=save.disabled=type.disabled=group.status==='analyzing';}}};
+  const library=document.querySelector('.lecture-library');
+  if(library){const builder=create('details',undefined,library);create('summary','把两节或三节课连续解读',builder);create('p','按上课顺序勾选已保存的视频。准备就绪后，再点击本组的开始按钮。',builder).className='small-note';const choices=create('div',undefined,builder),nameLabel=create('label','组名（可选）',builder),name=create('input',undefined,nameLabel);name.maxLength=180;const make=create('button','组成连续课堂',builder);make.type='button';const message=create('p','',builder),picked=new Map();
+    builder.addEventListener('toggle',async()=>{if(!builder.open)return;try{const jobs=await requestJSON('/lectures');choices.replaceChildren();for(const job of jobs){if(!job.video_available && job.mime_type!=='application/x-mathpath-snapshots')continue;const label=create('label',undefined,choices);label.className='sequence-note-choice';const check=create('input',undefined,label);check.type='checkbox';check.checked=picked.has(job.id);create('span',job.filename,label).setAttribute('data-original-content','');check.onchange=()=>{if(check.checked)picked.set(job.id,job);else picked.delete(job.id);message.textContent=[...picked.values()].map((j,i)=>`${i+1}. ${j.filename}`).join(' → ');};}}catch(error){message.textContent=error.message;}});
+    make.onclick=async()=>{if(picked.size<2||picked.size>3){message.textContent='请选择两节或三节不同的视频。';return;}make.disabled=true;try{const jobs=[...picked.values()];const value=await requestJSON('/lectures/sequences',{method:'POST',body:{title:name.value.trim()||jobs[0].filename.replace(/\.[^.]+$/,'')+' · 连续课堂',course:'',entries:jobs.map(j=>({job_id:j.id,title:j.filename}))}});await load(value.id,true);}catch(error){message.textContent=error.message;}finally{make.disabled=false;}};
+  }
+  const id=new URL(location.href).searchParams.get('sequence');if(id&&ID_PATTERN.test(id))load(id);
+})();

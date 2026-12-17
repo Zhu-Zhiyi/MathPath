@@ -174,7 +174,8 @@ class LessonTests(unittest.TestCase):
 
     def test_card_fields_have_required_content_and_bounds(self):
         for field in ("title", "definition", "intuition", "example", "proof_idea"):
-            for value in (" ", "x" * 1201):
+            limit = Lesson.model_fields[field].metadata[-1].max_length
+            for value in (" ", "x" * (limit + 1)):
                 with self.subTest(field=field, length=len(value)):
                     with self.assertRaises(ValidationError):
                         Lesson.model_validate({**generated_card(), field: value})

@@ -108,6 +108,7 @@ function bytesLabel(bytes) {
 }
 
 function mathText(element, text) {
+  if(window.MathPathDocument){window.MathPathDocument.render(element,text);return element;}
   // Only KaTeX receives TeX. All ordinary model text remains literal DOM text.
   const pattern = /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\s)[^$\n]+?\$)/g;
   let position = 0;
@@ -129,7 +130,7 @@ function mathText(element, text) {
   return element;
 }
 
-async function requestJSON(url, { method = "GET", body, signal, timeoutMs = 30000 } = {}) {
+async function requestJSON(url, { method = "GET", body, signal, timeoutMs = 30000, headers = {} } = {}) {
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal?.addEventListener("abort", abort, { once: true });
@@ -137,7 +138,8 @@ async function requestJSON(url, { method = "GET", body, signal, timeoutMs = 3000
   const timer = setTimeout(abort, timeoutMs);
   try {
     const response = await fetch(url, { method, cache: "no-store", credentials: "same-origin", signal: controller.signal,
-      ...(body === undefined ? {} : { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }) });
+      headers:{...(body === undefined ? {} : {"Content-Type":"application/json"}),...headers},
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     const value = await response.json().catch(() => null);
     if (!response.ok) throw new Error(value && cleanText(value.detail, 2000) ? value.detail : "课堂请求未完成，请稍后重试。");
     return value;
@@ -231,6 +233,7 @@ function addList(parent, heading, values, uncertain = false) {
 function renderClip(clip) {
   const analysis = clip.analysis;
   const card = node("details", "lecture-clip");
+  if(clip.model)card.append(node('small','small-note','本段整理模型：'+clip.model));
   card.setAttribute("data-clip-index", String(clip.index));
   card.open = clip.index === 0;
   const summary = node("summary");
@@ -320,11 +323,11 @@ function renderLecture(lecture) {
     if (videoSource) classroom.lecturePlayer.src = videoSource;
     else { classroom.lecturePlayer.pause(); classroom.lecturePlayer.removeAttribute("src"); classroom.lecturePlayer.load(); }
     renderedVideoSource = videoSource;
-    classroom.lecturePlayerNote.textContent = videoSource ? "点击解析旁的时间，回到视频中的对应位置。" : "这条记录的完整原视频不可用，请重新上传视频。已有的解析仍可查看和导出。";
+    classroom.lecturePlayerNote.textContent = videoSource ? "点击解析旁的时间，回到视频中的对应位置。" : (lecture.mime_type==="application/x-mathpath-snapshots" ? "这节课保存了板书与字幕。可在笔记中查看截图，在原回放中按时间定位。" : "这条记录的完整原视频不可用，请重新上传视频。已有的解析仍可查看和导出。");
   }
   if (changed) {
     renderedClips.clear(); classroom.lectureClips.replaceChildren();
-    if (!videoSource) classroom.lecturePlayerNote.textContent = "这条记录的完整原视频不可用，请重新上传视频。已有的解析仍可查看和导出。";
+    if (!videoSource) classroom.lecturePlayerNote.textContent = (lecture.mime_type==="application/x-mathpath-snapshots" ? "这节课保存了板书与字幕。可在笔记中查看截图，在原回放中按时间定位。" : "这条记录的完整原视频不可用，请重新上传视频。已有的解析仍可查看和导出。");
     classroom.lectureDeleteConfirm.hidden = true;
     if (lecture.model) classroom.lectureVideoModel.value = lecture.model;
     if (lecture.chunk_seconds) classroom.lectureChunkSeconds.value = String(lecture.chunk_seconds);

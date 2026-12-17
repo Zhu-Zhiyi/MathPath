@@ -92,13 +92,19 @@ async function opened(record = job()) {
 
 async function main(){
  const e=await opened(job());e.evaluate(fs.readFileSync(path.join(project,'static/classroom_local.js'),'utf8'));
+ assert.equal(e.evaluate(`(() => {window.MathPathDocument={render(e,text){e.textContent=text;}};const e=document.createElement('p');return mathText(e,'saved theorem')===e&&e.textContent==='saved theorem';})()`),true,'document renderer preserves the element return value for the reading panel');
+ e.respond('/settings/model/profiles',{default:{model:'default-model'},profiles:[{id:'a'.repeat(32),name:'GPT',model:'chosen-gpt'}]});await flush();
+ e.get('local-model-profile').value='a'.repeat(32);
  assert.equal(e.get('local-generate').disabled,false);assert.equal(e.requests.filter(r=>r.url.includes('analyze')).length,0);
  const pending=e.get('local-generate').onclick();await flush();
  const req=e.requests.find(r=>r.url.endsWith('/analyze-local'));assert(req);assert(!JSON.stringify(req).includes('api_key'));
+ assert.equal(req.options.headers['X-MathPath-Model-Profile'],'a'.repeat(32));assert.equal(e.get('local-model-profile').disabled,true);
  const active=job({status:'queued',model:'synthetic',local_processing:{message:'正在本机识别'}});e.respond(`/lectures/${firstId}/analyze-local`,active);await pending;
  assert.equal(e.get('local-generate').disabled,true);assert.equal(e.get('local-cancel').hidden,false);assert(e.get('local-status').textContent.includes('本机识别'));
  e.evaluate(`renderLecture(${JSON.stringify(job({status:'failed',error:'合成模型额度不足'}))})`);assert.equal(e.get('local-generate').disabled,false);
+ assert.equal(e.get('local-model-profile').disabled,false);e.get('local-model-profile').value='';
  const failed=e.get('local-generate').onclick();await flush();e.respond(`/lectures/${firstId}/analyze-local`,{detail:'请连接数学模型'},409);await failed;assert(e.get('local-status').textContent.includes('请连接'));
+ assert(!e.requests.filter(r=>r.url.endsWith('/analyze-local')).at(-1).options.headers['X-MathPath-Model-Profile']);
  e.evaluate('window.MathPathLocalVideo.onPending(true)');assert.equal(e.get('local-generate').disabled,true);
  console.log('PASS local classroom primary flow: passive opening, no video key, click-only generation, active guard, progress, model error and pending selection.');
 }

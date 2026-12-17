@@ -76,6 +76,8 @@ class LocalVideoTests(unittest.TestCase):
         self.assertEqual(done['processed_seconds'],601.25);self.assertEqual(done['coverage_ratio'],1.)
         for call in mocks['text'].call_args_list:
             self.assertIs(call.kwargs['configuration'],CONFIG)
+            self.assertEqual(call.kwargs['timeout_seconds'],600)
+            self.assertTrue(call.kwargs['stream_chat']);self.assertEqual(call.kwargs['max_output_tokens'],8000)
             payload=json.loads(call.args[0]);self.assertNotIn('frames',payload)
             self.assertNotIn('synthetic-local-secret',call.args[0]);self.assertNotIn('file',payload['ocr'][0])
             self.assertIn('没有观看',call.kwargs['instructions'])
@@ -83,6 +85,33 @@ class LocalVideoTests(unittest.TestCase):
         self.assertTrue(done['review_required']);self.assertIn('手写公式需核对。',done['clips'][0]['analysis']['uncertainties'])
         self.assertEqual(mocks['memory'].call_count,3)
         local.start(job['id']);self.assertEqual(mocks['text'].call_count,3,'completed record must never rebill')
+
+    def test_snapshot_import_analyzes_without_audio_runtime_or_video(self):
+        import base64
+        import canvas_snapshots as samples
+        image=bytes.fromhex('ffd8ff00ffd9')
+        body=samples.Samples(source_key='a'*64,title='板书',duration=303,
+                frames=[samples.Frame(time=15,jpeg=base64.b64encode(image).decode())],
+                captions=[samples.Caption(start=299,end=302,text='跨越片段的字幕')])
+        job=samples.import_samples(body)
+        self.assertEqual(job['id'],samples.import_samples(body)['id'])
+        self.assertFalse(job['video_available'])
+        mocks=self.run_patches()
+        with patch.object(local,'ocr',return_value=[{'text':'x + y', 'status':'ok'}]):
+            local.start(job['id'])
+            done=self.wait(job)
+        self.assertEqual(done['status'],'completed',done.get('error'))
+        self.assertEqual(done['completed_chunks'],2)
+        mocks['ensure'].assert_not_called()
+        mocks['duration'].assert_not_called()
+        self.assertEqual(local.frame_path(job['id'],0).read_bytes(),image)
+        self.assertEqual(done['clips'][0]['frames'],[{'index':0,'time_seconds':15}])
+        self.assertEqual(done['clips'][1]['frames'],[])
+        prompts=[json.loads(c.args[0]) for c in mocks['text'].call_args_list]
+        self.assertEqual(prompts[0]['transcript'][0]['end_seconds'],300)
+        self.assertEqual(prompts[1]['transcript'][0]['start_seconds'],300)
+        self.assertNotIn('jpeg',json.dumps(prompts))
+        self.assertEqual(len(local.frame_list(job['id'],15)),1)
 
     def test_failed_segment_resume_keeps_completed_notes(self):
         n=0
@@ -110,12 +139,53 @@ class LocalVideoTests(unittest.TestCase):
         mocks=self.run_patches(text=patch.object(local,'generate_text',return_value=json.dumps(analysis(900.,950.))))
         job=self.job();local.start(job['id']);done=self.wait(job)
         self.assertEqual(done['status'],'failed');self.assertEqual(done['completed_chunks'],0)
+        self.assertTrue((store.job_directory(job['id'])/'recognition/0/model-answer.json').exists(),'invalid complete result is retained for diagnosis')
 
-    def test_changing_connection_cannot_mix_existing_notes(self):
+    def test_complete_result_survives_cancel_and_resume_without_duplicate_model_call(self):
+        job=self.job();directory=store.job_directory(job['id']);cancel=threading.Event();payload={'start_seconds':0.,'end_seconds':300.}
+        raw='```json\n'+json.dumps(analysis(0.,300.))+'\n```'
+        with patch.object(local,'generate_text',return_value=raw) as model:
+            first=local.organize(directory,0,0.,300.,payload,CONFIG,cancel,2)
+            second=local.organize(directory,0,0.,300.,payload,CONFIG,cancel,2)
+        self.assertEqual(first,second);model.assert_called_once()
+        self.assertNotIn(CONFIG.api_key,(directory/'recognition/0/model-answer.json').read_text(encoding='utf-8'))
+
+    def test_point_ocr_timestamps_preserve_supported_anchor_without_rebilling(self):
+        value=analysis(300.,599.85);value['items'][0].update(start_seconds=425.,end_seconds=425.)
+        payload={'ocr':[{'time_seconds':425.},{'time_seconds':485.}],'transcript':[]}
+        raw=json.dumps(value);job=self.job();directory=store.job_directory(job['id'])
+        with patch.object(local,'generate_text',return_value=raw) as model:
+            first=local.organize(directory,1,300.,599.85,payload,CONFIG,threading.Event(),2)
+            second=local.organize(directory,1,300.,599.85,payload,CONFIG,threading.Event(),2)
+        model.assert_called_once();self.assertEqual(first,second)
+        item=first['items'][0];self.assertEqual((item['start_seconds'],item['end_seconds']),(425.,485.))
+        self.assertEqual(item['source_summary'],value['items'][0]['source_summary'])
+        self.assertTrue(any('并非已确认' in u for u in item['uncertainties']))
+        value['items'][0].update(start_seconds=430.,end_seconds=430.)
+        with self.assertRaises(ValueError):local.parse_answer(json.dumps(value),payload,300.,599.85)
+        value['items'][0].update(start_seconds=425.,end_seconds=420.)
+        with self.assertRaises(ValueError):local.parse_answer(json.dumps(value),payload,300.,599.85)
+
+    def test_new_model_continues_only_missing_segments_with_provenance(self):
+        calls=0
+        def text(prompt,**kwargs):
+            nonlocal calls
+            calls+=1
+            if calls==2:raise local.ModelError('synthetic stop')
+            value=json.loads(prompt);return json.dumps(analysis(value['start_seconds'],value['end_seconds']))
+        mocks=self.run_patches(text=patch.object(local,'generate_text',side_effect=text));job=self.job();local.start(job['id']);first=self.wait(job)
+        original=first['clips'][0]['analysis'];self.assertEqual(first['completed_chunks'],1)
+        changed=GenerationConfig(**{**CONFIG.__dict__,'model':'new-model','revision':'changed'})
+        with patch.object(local,'preflight',return_value=changed):local.start(job['id']);done=self.wait(job)
+        self.assertEqual(done['status'],'completed');self.assertEqual(done['clips'][0]['analysis'],original)
+        self.assertEqual([c['model'] for c in done['clips']],[CONFIG.model,'new-model','new-model'])
+        self.assertEqual(done['analysis_config']['model_runs'][-1]['from_clip'],1)
+        self.assertEqual(mocks['text'].call_count,4)
+
+    def test_resume_rejects_changing_existing_segment_boundaries(self):
         self.run_patches();job=self.job();local.start(job['id']);done=self.wait(job)
-        d=store.job_directory(job['id']);done['status']='failed';store._save(d,done)
-        with patch.object(local,'preflight',return_value=GenerationConfig(**{**CONFIG.__dict__,'revision':'changed'})):
-            with self.assertRaisesRegex(store.LectureError,'原数学模型'):local.start(job['id'])
+        done['status']='failed';store._save(store.job_directory(job['id']),done)
+        with self.assertRaisesRegex(store.LectureError,'分段长度'):local.start(job['id'],180)
 
     def test_transcript_offsets_are_absolute_and_bounded(self):
         result=local.parse_transcript({'transcription':[{'offsets':{'from':0,'to':2500},'text':'核'}]},300.,301.)

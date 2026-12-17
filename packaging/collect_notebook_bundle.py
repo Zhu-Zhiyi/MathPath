@@ -70,6 +70,7 @@ def main():
         target.write_text(value,encoding="utf-8-sig" if p.suffix==".txt" else "utf-8");included.add(str(p))
 
     copy_file(portable/manifest["executable"],manifest["executable"])
+    copy_file(portable/'MathPath.ico','MathPath.ico')
     copy_file(setup,setup.name)
     copy_file(portable/"README-中文.txt","说明/桌面版使用说明.txt")
     for relative in files:
@@ -86,10 +87,12 @@ def main():
         copy_file(source,"验证报告/"+target)
     for filename,target in [("docs/canvas-companion.md","Canvas伴学与科研记忆.md"),("docs/classroom.md","课堂解析.md"),("docs/notes-and-memory.md","自动记忆与ABC笔记.md")]:
         copy_file(PROJECT/filename,"说明/"+target)
+    copy_file(PROJECT/"docs/设计灵感与来源.txt","说明/设计灵感与来源.txt")
     playback_check=load(release_dir/"playback-notes-check.json")
     if playback_check["status"]!="ok" or not playback_check["real_media_clock_updates_notes"] or not playback_check["export_remains_opt_in"]:
         raise RuntimeError("Playback sidebar verification is incomplete")
     copy_file(release_dir/"playback-notes-check.json","验证报告/视频右栏笔记检查.json")
+    copy_file(release_dir/'ui-check.json','验证报告/界面与科研检查.json')
     direct_check=load(release_dir/'direct-video-check.json')
     if direct_check.get('status')!='ok' or not direct_check.get('one_click_full_video') or not direct_check.get('autobound_notes'):
         raise RuntimeError('One-click whole-video verification is incomplete')
@@ -103,7 +106,7 @@ def main():
     sources.update({"README.md",".gitignore",".gitattributes","requirements.txt","desktop-requirements.txt","launch.py","start.cmd",
                     "packaging/build.py","packaging/build_setup.py","packaging/build_companion.py","packaging/collect_notebook_bundle.py","packaging/installer.py",
                     "packaging/licenses/proxy_tools-LICENSE.txt","docs/canvas-companion.md","docs/classroom.md","docs/notes-and-memory.md",
-                    "docs/images/rank-nullity.png","docs/images/epsilon-delta.png","tests/run_offline.py"})
+                    "docs/设计灵感与来源.txt","docs/research/research-question-workflow-2026-11-15.md","docs/images/rank-nullity.png","docs/images/epsilon-delta.png","tests/run_offline.py"})
     sources.update("browser-extension/mathpath-canvas/"+s for s in extension_check["files"])
     sources.update(p.relative_to(PROJECT).as_posix() for pattern in ("*.py","*.cjs") for p in (PROJECT/"tests").glob(pattern))
     source_zip=destination/f"MathPath-v{VERSION}-源码.zip"
@@ -125,6 +128,17 @@ def main():
 两种运行方式任选一种；无需安装 Python。Windows 10/11 64 位，需有 WebView2。
 本包未作 Windows 代码签名。不要在 ZIP 压缩包内部直接启动 EXE。
 
+v0.6.11 更新：
+设置新增独立“Chrome 插件连接”，直接查看安装和配对步骤、复制连接页地址；配对后步骤仍保持展开。
+模型编辑、保存结果和实际选择分别显示；保存并切换后立即更新新学习及随时提问。新增自由提问，与课程上下文隔离，仅在当前窗口暂存。桌面快捷方式改用紫色书本图标，移除重复菜单栏。
+左栏只有新学习、最近学习、科研、搜索。最近学习/科研可逐层展开记录和索引，点击知识点、定理或文献会切换中央正文；记录右侧 · Note 可导出对应笔记。
+复习、未解决问题、学习路线和进度操作放在当前内容内。科研项目主体右侧也有 · Note。
+设置 → 工作区，选择本地文件夹，创建 notes 与 memory；笔记按课程归档，记忆不分学习或研究。本地 Search 搜索学习正文、笔记/对话、定理及研究材料。
+学习卡在中央打开，使用教材式的定义/定理、公式分段和可点击先修链接；已有历史保留原文。
+设置 → 模型/API 设置 → 编辑配置 → ＋ 新增配置，填写名称和参数，点击“保存并切换”；仅保存可点“保存到配置列表”。
+New study、随时提问及视频侧栏的解析/提问可以分别选择模型；保存和切换本身不调用模型。GPT 登录区可刷新账号模型列表并选择。设置提供强调色，应用于加粗界面文字和 Note 背景。
+密钥加密保存在使用者本机，分享包没有配置；正在执行的请求保留原选择，已有笔记不自动重算。
+
 打开课堂视频并阅读：
 主界面进入“课堂解析”，从“我的课堂”打开已有解析的视频。
 右侧直接显示笔记，随播放进度切换；可选 Type A/B/C，取消“跟随播放”可固定阅读。
@@ -134,7 +148,7 @@ def main():
 Canvas 伴学扩展：
 1. Chrome 打开 chrome://extensions 或 Edge 打开 edge://extensions。
 2. 开启开发者模式，点击“加载已解压的扩展程序”，选择本文件夹中的“Canvas伴学扩展”。
-3. 主程序保持运行，菜单“Canvas 伴学设置（在浏览器打开）”打开本机设置页。
+3. 主程序保持运行，在设置 → Chrome 插件连接里打开连接指引。
 4. 在这个浏览器的扩展图标中填写页面地址栏里的 http://127.0.0.1:端口，点击连接，再在本机页面允许连接。
 5. 沿用首页当前数学模型，侧栏直接点“生成解析”；无需 Gemini 或视频 API 密钥。首次自动下载约 238 MB 识别组件。
 默认当前主画面的完整视频（00:00 到结尾），自动读取、保存、解析并关联笔记，无需手动上传或选择时间。

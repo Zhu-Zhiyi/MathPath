@@ -1,1 +1,4 @@
-body{width:310px;padding:20px;font:14px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color:#203f34;background:#f5f8f2}h1{font-size:24px;margin:4px 0}.eyebrow{letter-spacing:2px;text-transform:uppercase;color:#537965;font-size:11px}input,button{box-sizing:border-box;width:100%;font:inherit;border:1px solid #c3d5c7;border-radius:8px;padding:9px;margin:6px 0}button{background:#24654f;color:white;cursor:pointer}button:disabled{opacity:.5}small{color:#5b6e63}#status{white-space:pre-wrap;overflow-wrap:anywhere}
+body{width:310px;padding:20px;font:14px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color:#344e76;background:#f5f2ec}h1{font-size:24px;margin:4px 0}.eyebrow{letter-spacing:2px;text-transform:uppercase;color:#344e76;font-size:11px}input,button{box-sizing:border-box;width:100%;font:inherit;border:1px solid #c6cedb;border-radius:8px;padding:9px;margin:6px 0}button{background:#344e76;color:white;cursor:pointer}button:disabled{opacity:.5}small{color:#344e76}#status{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Ink blue and warm paper, independent of the host website. */
+body{background:#f8f5ef;color:#29374b}button{background:#304b78;color:#fff}

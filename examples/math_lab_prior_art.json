@@ -1,0 +1,667 @@
+{
+  "revision": "7a8e964372aa41a133dfa4168cb1f68787d0fdb2",
+  "license": "MIT License\n\nCopyright (c) 2026 Joe Walker\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+  "problems": {
+    "billiards-triangles": [
+      {
+        "status": "EVIDENCE",
+        "summary": "Canonical word census to length 26 with 376 exact certificates: coverage staircase stalls at 135 deg, blind rediscovery of the ~112.5 deg frontier, and a hyperbolic certificate-length growth law along the W(a,b) family (checked to length 66).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/001-word-census-coverage-map.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "From-scratch re-implementation of every layer confirms 001 (36/36 sampled certificates at 180 exact apexes, 17,527-word universe reproduced word-for-word, death law survives two out-of-sample prediction rows); certified-area figure corrected to ~4.3e-6.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/002-skeptic-review-of-001.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "The W(a,b) death-angle laws of 001 survive both out-of-sample tests (W(10,9) -> 162.90, W(12,12) -> 2160/13, to ~1e-12), and are then derived: exact division-free unfolding gives closed-form binding functions, a general law gamma_d = 180 - 90(a+b)/(a(b+1)) (confirmed out-of-sample on W(5,3) -> 144 and W(4,2) -> 135), and a machine-certified necessity theorem: the corridor is empty at every gamma >= gamma_d, for 15 verified members.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/003-death-angle-laws.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "From-scratch re-verification confirms 003 end to end: glide reduction and mod-360 case tree re-derived by hand (1.9M-point adversarial sign search, zero dropped-branch hits), I1-I3 re-proven in an independent ring plus an off-torus grid-interpolation proof for W(2,1), Lemma C re-certified with an independent interval stack (4 members), all 8 exact alive certificates match digit-for-digit, four out-of-sample deaths re-measured to about 1e-12, mirror-half windows confirmed; two wording-level corrections, nothing load-bearing refuted.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/004-skeptic-review-of-003.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Death law completed on both sides: the half word composes to R_0 Rot_A(2a.alpha) Rot_B(-2b.beta), so I1-I4 and the glide facts become one exact 4-variable Laurent check valid for ALL (a,b); Lemmas C and D fall to an elementary c.cot(cs) monotonicity; the case tree is closed for all a >= b >= 1, a >= 2 (the a <= 2b+3 restriction removed); and certified alive segments into the death corner give death(W(a,b)) = gamma_d(a,b) EXACTLY (sup not attained) for 20 members including the newly measured W(6,3), W(6,1), W(8,2), W(8,1), W(7,1).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/005-complete-death-law-theorem.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "The 135 deg stall dissolves: 001 pinch gap was a sampler artifact (W(4,3) certified alive at gamma in (135.0000001, 135.048)), births obey a closed form gamma_birth = 180 - 90(a+b+1)/(a(b+1)) making staircase windows touch, the never-measured W(5,2) and a genuinely new four-block word are certified alive at gamma EXACTLY 135 (rational apexes on the arc, exact orbits), and the W family covers all 157 sampled obtuse arcs - while the design screens (3000+ canonical doubled words to length 50) find nothing of length <= 26 alive past 135 and show clean angle laws are confined to W's two-fan factorization.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/006-design-family-past-135.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "From-scratch re-verification confirms 006 everywhere it is exact: all five certificates re-established by a third corridor implementation (digit-for-digit widths) plus an own exact simulator, the exactly-135 on-arc identity re-derived by hand, 001's pinch-gap birth value regenerated from a replica of its own sampler (mechanism: the alive window is a corner sliver inside the grid's terminal 6e-4 clearance), the birth law survives three genuinely out-of-sample members to ~3e-11 (= sampler floor, including a > 2b+3), and the (5,2)/(6,2) theorem extension re-proves in an independent ring; four corrections, none load-bearing.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/007-skeptic-review-of-006.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Adversarial re-verification confirms 005 end to end: the closed-form bridge u = R_0 Rot_A(2a.alpha) Rot_B(-2b.beta) recomposed exactly at off-torus rational points (40 members to a = 40), I1-I4 and glide facts re-proven in an independent 4-variable ring with u re-derived by symbolic map composition, Lemmas L1/C/D re-derived by hand and stressed to a = 10^6, the extended case tree re-derived branch by branch (threshold identity exact; 447k-point scan on 10 a > 2b+3 members, zero hits), the sufficiency segments independently certified alive by full-corridor interval unfolding down to gamma_d - 9.3e-10, and all five new deaths re-measured on the mirror half; one numeric correction, nothing load-bearing refuted.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/008-skeptic-review-of-005.md"
+      },
+      {
+        "status": "FORMALIZED",
+        "summary": "First Lean 4 certificate in the lab: Lemma L1 of 005 (c.cot(cs) strictly decreasing on (0,1] for fixed s in (0, pi/2]) proved in mathlib with zero sorries and only the three standard axioms, statement matching 005 hypothesis-by-hypothesis with no narrowing; independent statement review and independent rebuild still pending.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/009-lean-pilot-cot-lemma.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Independent completion of the FORMALIZE.md pass on 009: non-formalizer statement review finds cot_lemma_L1 matches 005's Lemma L1 hypothesis-for-hypothesis with no narrowing (StrictAntiOn/Ioc/Real.cot read from vendored mathlib source, no junk-value reliance, cheat scan clean), own fresh lake build after deleting the project build output is green with axioms exactly [propext, Classical.choice, Quot.sound], and all three of 005's L1 use sites instantiate inside the formalized hypotheses; zero corrections, two cosmetic nits.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/010-statement-review-of-009.md"
+      },
+      {
+        "status": "FORMALIZED",
+        "summary": "Second Lean 4 certificate: the full Laurent-identity block of 005 - closed-form half-word composition R0.RotA(2a alpha).RotB(-2b beta), I1-I4, D1, D2 and the glide facts - kernel-checked with (a,b) as formal exponent variables (23 theorems, zero sorries, standard three axioms only), tiers A+B+C green plus the letter-word iterate version for all natural (a,b); the block turns out homogeneous in i (no i^2 = -1 needed); geometry bridge out of scope per the lane, statement review pending.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/011-lean-laurent-block.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Independent completion of the FORMALIZE.md pass on 011: non-formalizer statement review confirms all 23 Lean theorems say what 005's Laurent block says (definitions, angle dictionary, signs, conj-as-substitution = 008's star involution, pair encoding assumption-free, i-drop safe, no nat-vs-int narrowing, v2's Q genuinely absent in 005 too); every theorem re-proven in an own 7-variable symbolic ring with i formal (31/31 exact zero polynomials, independently confirming the i-homogeneity), D1 additionally re-derived by hand, statements matched to 005's prose at 200 random points to ~4e-15; own fresh lake build green, own axiom audit of all 23 theorems exactly the standard three; zero corrections, three cosmetic nits.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/012-statement-review-of-011.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "The coverage Diophantine sublemma of 006 is closed: every t in (0,1) admits integers a,b >= 1 with a+b < t.a(b+1) < a+b+1, by an elementary overlapping-interval-chain proof (no continued fractions needed) with constructive witness q = floor(1/t)+1, a = floor((q-1)/(qt-1))+1, b = q-1 - so, conditional SOLELY on the SPECULATION birth/window law of 006, every obtuse angle lies strictly inside some W(a,b) window; the load-bearing open problem for coverage is now entirely the birth theorem (queue 11).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/013-coverage-diophantine-lemma.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Skeptic pass on 013 (confirmed with corrections): the coverage Diophantine lemma, its proof, its constructive witness, and the committed checker all survive - every step re-derived by hand incl. the strictness edge cases and a cleaner minimal-a0 closure of the union-endpoint worry, a from-scratch implementation written from the record's formulas alone reproduces every count (27,397 Farey witnesses, 21,539 overlap pairs, x15.33/x1.88 overshoot) and diffs witness-for-witness with zero mismatches, the novelty label holds after two fresh searches - but two prose errors are corrected: the gamma=144 spot-check names W(4,3), which is not a witness there (the checker itself says W(11,2); W(4,3) is never the constructive witness for any t), and the Step 2 parenthetical's inclusion I(q-1,q) in (1/q,2/q) is false (the interval is disjoint from it, lower endpoint exactly 2/q). Neither is load-bearing; queue 12's Diophantine side is closed for real.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/014-skeptic-review-of-013.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Queue 11 broken open: every W(a,b) gate margin has a closed form (pivot +/- sidelength*sin(linear form); ring-verified bijectively, 25 members), the birth edge is the N2/PB double wall at (90/a, 90/(b+1)) so 006's birth law gamma_birth = 180 - 90(a+b+1)/(a(b+1)) is the second corner of a two-wall system - and birth-side NECESSITY (alive => theta < theta_birth) is PROVEN for all a >= b >= 1, a >= 2 by a five-step sign-constant-progression pigeonhole (worker-drafted, director re-derived with one repair); with 005's death necessity the window is contained in the law for every member. Sufficiency: two canonical segments (death rho=2, birth diagonal) jointly realize every theta in the window; certified in exact interval arithmetic for ALL 104 members a <= 14 - the full window law EXACT for that range - float-verified to a = 60 (1,829 members, zero failures) with the sharp wall t* = 45/(a(b+1)) explaining 005's rho=2 uniformity. Remaining for ALL (a,b): seven elementary fan-margin lemmas, each with a swarm-drafted proof (SPECULATION until re-derived; N1 - the hardest - and four more ARE director-verified). Coverage of (90,180) via 013 is now a theorem for every gamma whose witness has a ",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/015-window-law-margin-system.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Skeptic pass on 015 (confirmed with corrections) AND the queued main task done: all seven S-lemmas plus the tau row are re-derived from scratch (drafts never read - they are not in the repo) and PROVEN for all a >= b >= 1, a >= 2 at k = 1/2, so the window law window(W(a,b)) = (gamma_birth, gamma_d) and, via 013/014, coverage of (90,180) hold for ALL members - closing queue 11. T2 confirmed (with a one-line simplification of the a.alpha >= 90 branch: n = a gives sin(z_a) = -sin((b+1)beta) > 0 directly); N1 confirmed by a new derivative-free proof ((2b+1)cos(at)cos((2b+1)t) > ab.sin(90/a) via tan u >= u and sin(nx) <= n sin x); tau collapses to the closed form R = -4 sin(th) sin(a.al) sin((b+1)be), so tau != 0 is automatic at every alive point. Two record errors found, neither load-bearing: 015 SS1's s=0 C-image identity is -N1 not -N1-N2, and 015 SS4 overclaims - the death-segment BC0 (= N4) row is never evaluated by wmargins_certify.py (loop starts at j=1, no N4 leg); the row is true via 005's I4 and is certified exactly here (n4leg) for all 104 members a <= 14, and 015 SS5's reduction table is missing that N4-death family. Margin system independently validated: 1200/1200 sign agre",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/billiards-triangles/attempts/016-skeptic-review-of-015.md"
+      }
+    ],
+    "central-configurations-8": [
+      {
+        "status": "VERIFIED",
+        "summary": "Twenty known shapes certified; full eight-body classification remains open.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/central-configurations-8/attempts/001-three-route-certified-pilot.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Independent polynomial audit accepts 39 certificates and separates 190 catalogue pairs.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/central-configurations-8/attempts/002-independent-certificate-audit.md"
+      }
+    ],
+    "collatz": [
+      {
+        "status": "MAP",
+        "summary": "Swarm sweep (11 lenses x 2 stances, 22 gpt-5.6-luna workers, $0.084): 17/22 routes collapse to two classical families — residue-Lyapunov certificates KILLED at every finite memory (-1 tower, re-derived exact to L=200), cycle-equation sieve no purchase; parity-uniformity entropy barrier certified k<=16 after correcting a false worker claim; 3 leads, best: dominator/treewidth census of truncated Collatz digraphs.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/collatz/attempts/001-ideation-sweep-fields.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Queue item 21 CLOSED: all three unlabelled invariants on the truncated Collatz digraph are degenerate because the map is a function -- dominator tree IS the orbit tree (idom(v)=T(v), checked to B=2^18), treewidth is exactly 2 for every B, and the min cut is |S_k| = (2^{k-1}-(-1)^{k-1})/3 = J_{k-1} ~ 2^k/6, decided by the one-step inequality 3r+1>2^{k+1} with no dynamics in it; B drops out of the cut entirely. Closed form proved, machine-checked k<=22, max-flow k<=12, and reproduced by 3 independent gemini-3.7-flash implementations (one of which supplied a cleaner proof).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/collatz/attempts/002-graph-structure-census.md"
+      }
+    ],
+    "conway-99": [
+      {
+        "status": "MAP",
+        "summary": "Reduces SRG(99,14,1,2) to 3486 binary variables via a validated bijection between distance-2 vertices and non-partner pairs, splits on partner-regularity, and shows the residual instance is nearly propagation-free -- while flagging that PROBLEM.md's multiplicities are wrong.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/conway-99/attempts/001-forced-pair-model-and-partner-regular-split.md"
+      },
+      {
+        "status": "MAP",
+        "summary": "Continues 001 by pushing at construction instead of stopping: rules out a semiregular order-33 automorphism outright via a forced-autocorrelation argument on the unique orbit matrix, proves (unreviewed) that an order-3 automorphism has 0 or 3 fixed points, and measures the calibration ceiling of four construction engines -- all of which turn out to sit far below n=99.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/conway-99/attempts/002-assumed-symmetry-construction.md"
+      },
+      {
+        "status": "LIVE",
+        "summary": "No orbit matrix for the order-7 profile, none for order 11, exactly one for order 9. Following lead 3 of 002, an orbit-matrix enumerator with row-inner-product pruning and a correct lex-leader symmetry break finishes the order-7 profile (one fixed vertex, fourteen 7-orbits, N(v0) forced) exhaustively in 26 s and the fixed-point-free order-11 profile (nine orbits) in 0.2 s, each with ZERO orbit matrices -- so, resting on 001's L3 and L2, no SRG(99,14,1,2) has an automorphism of order 7 or 11 (LIVE: calibrated, five prune sets agree, not yet re-run by an independent implementation on these instances); order 9 has exactly one orbit matrix, R = 3I + J. A character-block multiplicity lemma (mult = a + (p-1) r, verified exactly on four real graphs) constrains the orbit matrix's trace, and an eigenvalue-projector argument forces a zero diagonal at order 7. A local Qwen3.8-27B swarm was calibrated as a third worker family.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/conway-99/attempts/003-order-7-swarm.md"
+      }
+    ],
+    "crouzeix": [
+      {
+        "status": "EVIDENCE",
+        "summary": "286-start local-maxima census of the Crouzeix ratio at n=3, deg p<=3 from 7 structured start families: every probe-surviving local maximum is known structure (13 ice-cream-cone points at ratio 1, 97 Jordan-type endpoints near ratio 2); all 4 intermediate candidates were optimizer stalls; all 286 endpoints certified below 2, top 8 verified by the independent harness route.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/crouzeix/attempts/001-blind-dim3-local-maxima-census.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Independent re-implementation (Sylvester-minor bisection + Rayleigh + Bernstein segment bounds, nothing shared with the harness) confirms 001's census evidence: 30/30 stratified re-certifications consistent, both anchors reproduced to the digit, all 4 stall verdicts confirmed under a fair 512-vs-512 protocol, both attacked ratio-1 maxima survive with zero ascent; corrections: near-2 class is 94 not 97, the index's 'all 286 certified below 2' overstates 0-refutations (182/286 upper ends exceed 2), Calcolo 2021 is Overton solo, and the deep-probe protocol compared mismatched boundary resolutions (quantified harmless).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/crouzeix/attempts/002-skeptic-review-of-001.md"
+      }
+    ],
+    "erdos-gyarfas": [
+      {
+        "status": "VERIFIED",
+        "summary": "All 556,471 connected cubic graphs on 4-20 vertices contain a C4, C8 or C16; counts match OEIS A002851; bridged counterexamples need >=38 vertices.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/erdos-gyarfas/attempts/001-cycle-spectrum-baseline.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "All 90,938 girth->=5 cubics at n=22 and all 1,620,479 at n=24 contain a C8; totals match OEIS A014372; zero C8-free graphs.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/erdos-gyarfas/attempts/002-c4free-search-n22plus.md"
+      }
+    ],
+    "erdos-straus": [
+      {
+        "status": "VERIFIED",
+        "summary": "Twelve machine-verified identity families cover 834/840 classes mod 840; the uncovered six are exactly the squares of units, reproducing Mordell's bound.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/erdos-straus/attempts/001-identity-coverage-map.md"
+      },
+      {
+        "status": "REFUTED_PRIOR_OBSERVATION",
+        "summary": "The class-601 anomaly from 001 is small-sample noise; the real signal is QR-class identity-poverty, with class mean f monotone in covering-family count (r=0.92).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/erdos-straus/attempts/002-class-601-anomaly.md"
+      }
+    ],
+    "giuga": [
+      {
+        "status": "EVIDENCE",
+        "summary": "Relaxing the counterexample conditions to 'odd primes, none dividing another minus one, reciprocals summing above 1' yields a searchable bound of more than 3355 prime factors and 10^10395, plus an explicit 8135-prime set proving the relaxation can never exceed 8135.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/giuga/attempts/001-reciprocal-sum-relaxation.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "A Giuga counterexample is object-shaped but provably enormous, so this went after the nearby objects that are not: no odd Giuga number below 12 prime factors, its factor count must be even, Giuga sequences complete to length 6, and a closed form (ap-N)(aq-N) = N^2-a that replaces the last-two-primes scan.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/giuga/attempts/002-odd-giuga-construction.md"
+      }
+    ],
+    "graceful-trees": [
+      {
+        "status": "VERIFIED",
+        "summary": "Exact essential graceful counts for all trees to n=14; minimizers are always stars and lie in proven-graceful classes, while non-caterpillar (~1.18^n) and non-lobster (~1.64^n) minima grow geometrically.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/graceful-trees/attempts/001-labeling-count-statistics.md"
+      }
+    ],
+    "hadwiger-nelson": [
+      {
+        "status": "VERIFIED",
+        "summary": "Proved that the entire ring generated by the triangular lattice and the Moser spindle rotation is exactly 4-chromatic, by an explicit colouring, so no construction inside it can ever witness five colours -- which retro-explains a census, four kinds of search and Cayley balls to 10315 vertices that all returned 4.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/hadwiger-nelson/attempts/001-lattice-rotation-census.md"
+      }
+    ],
+    "lonely-runner": [
+      {
+        "status": "VERIFIED",
+        "summary": "Among 1.47e9 tuples, exactly 3 primitives have ML < 13/100 and all equal 1/8 exactly; no tuple below 1/8, and an empirical spectrum gap above it.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/lonely-runner/attempts/001-k8-near-tight-scan.md"
+      }
+    ],
+    "mahler-4d": [
+      {
+        "status": "EVIDENCE",
+        "summary": "Exhaustive census of centrally symmetric conv(+-S), S <= 11 antipodal pairs in {0,+-1}^4, up to B4: minimum volume product exactly 32/3, all 1113 attainers GL-equivalent to Hanner polytopes, nearest non-attainer at +4535/31104.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/mahler-4d/attempts/001-zero-pm-one-vertex-census.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Independent Burnside recount, from-scratch exact recomputation of all 1176 near-bound bodies, verification of all 1113 Hanner certificates, and 240-body float-vs-exact audit (max deviation 8.9e-15) confirm every headline number of 001.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/mahler-4d/attempts/002-skeptic-review-of-001.md"
+      }
+    ],
+    "maxwell-equilibria": [
+      {
+        "status": "VERIFIED",
+        "summary": "Five rational charges (units at e1,e2,e3; 4367/1000000 at centroid +- (17/200)(1,1,1)) certified to have exactly 24 nondegenerate equilibria - explicit refutation instance of Maxwell (n-1)^2 at n=5, both engines PASS, index sum -4.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/maxwell-equilibria/attempts/001-abk-explicit-witness.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Skeptic pass on 001: the 24-count survives a driver audit, fresh exact structural checks, and four re-censuses over different subdivision trees (also certifying the 12/16 window brackets and the exact centroid Hessian) - but the checker's Kraft+prefix tiling test is proven non-sound (a tampered mixed-axis certificate hiding a real zero PASSes), so coverage independence dates from this review's axis-consistency check.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/maxwell-equilibria/attempts/002-skeptic-review-of-001.md"
+      }
+    ],
+    "mub-six": [
+      {
+        "status": "EVIDENCE",
+        "summary": "No four MU bases in C^6 across 22,000 random starts; the dominant endpoint (70.7%) reproduces the published four-basis optimum ASD 0.99829, with every residual defect between the three Hadamard bases.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/mub-six/attempts/001-multistart-defect-landscape.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Independent exponential-map L-BFGS code reproduces 001's floor L = 0.0512492189962838 (71.6% of starts), its structure and its controls, with no corrections; the same value is also a 3-basis local minimum.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/mub-six/attempts/002-skeptic-reimplementation-of-001.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The four-basis floor is a nondegenerate local minimum modulo 23 gauge directions; its overlaps are 4c^2/3, (2c-1)^2, c(3-4c)/3 with c the root of 112c^3-144c^2+63c-9 (RLE's cubic, rediscovered blind); with three bases the same floor is a one-parameter valley.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/mub-six/attempts/003-floor-hessian-and-closed-form.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Independent exact-AD Hessian confirms 003's signature (23 gauge zeros, 85 positive) and overlap values; corrects 003's eigenvalue magnitudes as dependent on generator normalisation and which basis is fixed.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/mub-six/attempts/004-skeptic-hessian-review-of-003.md"
+      }
+    ],
+    "singmaster": [
+      {
+        "status": "VERIFIED",
+        "summary": "Complete census of multiplicities >=5 to 2.5e29 via canonical-cell enumeration with a completeness argument; agrees with de Weger's coincidence list.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/singmaster/attempts/001-collision-search.md"
+      }
+    ],
+    "three-phase-conductivity": [
+      {
+        "status": "EVIDENCE",
+        "summary": "Exact two-phase HS attainment and the Milton (1981) three-phase attainability rule rediscovered and certified in Q; in the region where the assemblage fails and Cherkaev's bound is plain HS, an exhaustive rank-3/rank-4 laminate screen gets within 5.5e-4 of HS_lo, with every winner certified exactly and verified by the second implementation.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/001-coated-laminate-census.md"
+      },
+      {
+        "status": "MAP",
+        "summary": "Attaining the HS lower bound forces uniform target fields in every phase of nonvanishing polarization and a precisely determined NONZERO field variance in the comparison-medium phase, Var1=(c^2 S2-1)/f1; the gap then decomposes exactly into mean and variance defects, which kills two natural obstruction conjectures and shows rank 5 is parameter-starved rather than floored.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/002-hs-attainment-field-mechanism.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Coating an HS-optimal structure with extra comparison-medium phase preserves HS-optimality exactly (proved, 12 instances), so attainability is upward closed in f1 along fixed f2:f3 and the construction problem collapses to the bottom of each ray; 001's rank-3 feasibility floor is explained as a phase-1 leaf-volume degeneration against a diverging required variance; and the literature (Cherkaev 2009 Thm 8.1) claims HS IS attained on the whole open interval.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/003-coating-monotonicity-and-variance-floor.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "An explicit closed-form rank-5 laminate that attains the 2D three-phase Hashin-Shtrikman LOWER bound exactly in Q at f1 = m11 = 2*Theta*sqrt(m2)(1-sqrt(m2)), strictly below Milton's threshold 2*Theta*(1-m2) at every m2, with a3 a genuinely free parameter; with 003's coating lemma it gives attainment for all f1 >= m11.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/004-closed-form-attainment-at-m11.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Skeptic pass on 004: a third independent implementation agrees on 590+ instances with zero mismatches and an adversarial sweep of 3575+ finds no failure, so the attaining construction is VERIFIED; three corrections follow -- a5 = 1 - Theta is an exact identity, the object is really RANK 4 (two consecutive same-normal laminations collapse, which is why a3 was free), and sigma1<sigma2<sigma3 is an unchecked precondition.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/005-skeptic-pass-on-004.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Laminates from 004's family with f1 just below m11 sit STRICTLY BELOW Cherkaev's B2 lower bound, systematically across four conductivity triples (ratio (B2-HS)/(ours-HS) near 1.89); the transcription was checked against the primary PDF and is correct, the theorem's hypotheses are satisfied, the closed form matches the paper's own variational statement, and the one field condition we could identify does not exclude us -- reported as REQUIRING ESCALATION, not as a refutation.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/006-below-m11-bound-discrepancy.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "A rank-6 coated T-squared laminate attains the HS lower bound EXACTLY at the original target point sigma=(1,2,5), f=(1/8,1/8,3/4) where every earlier search stalled at 5.46e-4; the construction lives in Q(sqrt(105)) with irrational node fractions but exactly rational volume fractions and value 37/11, and it works by building the inner structure at ITS OWN threshold and then applying 003's coating lemma.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/007-coated-t2-attainment-at-target.md"
+      },
+      {
+        "status": "MAP",
+        "summary": "Localizes 006's escalation to a single named condition: Cherkaev's (4.25), which requires the field in the MOST conducting phase to be constant and isotropic. Our attaining structure satisfies it exactly, corroborating the framework; our below-m11 candidate violates it, its phase-3 field taking two distinct anisotropic values. The conflict now rests entirely on whether (4.25) is necessary at the optimum.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/008-localizing-the-b2-discrepancy.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Resolves the escalation: Cherkaev's B2 separates EXACTLY on his constraint (4.26). Every structure we find below B2 violates it, every structure respecting it lies above B2, and the attaining structure makes it exactly active with slack 0. So B2 is a correct bound over the class its derivation constrains, and Theorem 7.1's statement is broader than that class.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/009-b2-is-conditional-on-4-26.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "The attainment field pattern is FORCED by interface continuity: phases 2 and 3 isotropic at rho_i, and phase 1 carrying the mirror pair with y = s3*rho_3/s1, with 2*rho_1 - y = rho_3 an identity. That pattern makes Cherkaev's constraint (4.26) exactly active by two-line algebra, so 009's slack-of-zero is an identity rather than a coincidence, and 004's parameters were never magic numbers.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/010-attainment-fields-forced.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Closes the item three records carried open: given 010's forced field pattern, both non-trivial parameters of the attaining construction follow from tangential continuity at two interfaces -- a5 = (y - rho_2)/(y - rho_3), which reduces algebraically to 1 - Theta, and a1 = (1 - rho_3)/(y - rho_3), which equals r*Theta. No fitting, no search.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/011-parameters-derived.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Closes the last reduction by hand: (s3+s1)/c = 1 + r*K at the attaining fractions, in four lines, giving a1 = r*Theta. With 010 and 011 the attaining construction of 004 is now DERIVED END TO END rather than fitted -- fields forced by attainment plus interface continuity, a5 = 1-Theta and a1 = r*Theta following, a3 a redundant encoding.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/012-a1-reduction-closed.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Tried hard to falsify 009's separation and failed: across three searches totalling over 22000 structures -- exhaustive axis-normal rank 3 and rank 4, plus dense sweeps of the 006 family at three grid points -- not one structure both respects Cherkaev's (4.26) and lies below B2, while all 274 below-B2 structures found violate it.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/013-separation-survives-wider-search.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The (4.26) separation reproduces at a second conductivity triple sigma=(1,3,7): 248 structures below B2, every one violating the constraint, 945 respecting structures, every one above B2, zero exceptions -- so it is not an artefact of sigma=(1,2,5), and the remaining disagreement is entirely about Cherkaev's structural-variation argument.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/014-separation-at-a-second-triple.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Below m11 the 006 family's minimum sits at a nearly m1-independent fraction of the way from HS_lo to B2, approaching a sigma-dependent limit c(sigma) measured between 0.532 and 0.690 on five conductivity triples -- so the structures realise only about half to two thirds of B2's claimed improvement, which turns the escalation from a qualitative oddity into a quantitative one.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/015-family-minimum-ratio.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Breaking the C/B collapse -- giving node B the orthogonal normal, which turns 005's redundant a3 into a genuine degree of freedom -- makes the structure dramatically WORSE, landing far above B2 (ratio 66 and 6.7 versus 0.53 for the original family). The collapse is the right structure, not wasted freedom, so 015's curve survives its first enrichment.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/016-enrichment-dead-end.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "015's constant is a ratio of curvatures at m11: B2 and the family both meet HS_lo there to FIRST order, so c = gamma/beta is exactly rational at every rational (sigma, m2), given here in closed form and verified as an identity at 2610 instances -- and c depends on m2 as much as on sigma, is strictly inside (0,1) at 76038 admissible points, and approaches 1 only as sigma3/sigma1 -> infinity, the case Cherkaev treats separately.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/017-curvature-ratio-closed-form.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Tilting every internal normal -- the largest fixed-topology enrichment of the 006 family -- cannot move the below-m11 curve: the gap's Hessian at 004's attaining point block-diagonalises, every tilt direction has exactly ZERO coupling to m1, so the six-parameter Schur complement equals the one-parameter gamma on all five triples; and 016's altered class does not lose by two orders of magnitude but TIES, its infimum sitting at a3 -> 1 where node B's normal stops mattering.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/three-phase-conductivity/attempts/018-enrichment-cannot-move-gamma.md"
+      }
+    ],
+    "union-closed": [
+      {
+        "status": "MAP",
+        "summary": "Mapped the entropy-method frontier and the (3-sqrt5)/2 barrier; established the n<=4 exhaustive baseline; produced candidate ideas A-D.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/001-entropy-barrier-map.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "The weighted-KL ladder is dead for every c >= 0, killed by Sawin geometric mixtures; generalizes to a no-go covering all smoothing-insensitive functionals.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/002-weighted-kl-ladder.md"
+      },
+      {
+        "status": "LIVE",
+        "summary": "Overlap-biased couplings separate every adversary that killed the KL ladder; evades the 002 no-go by being smoothing-sensitive. No bound claimed.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/003-dependent-couplings.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Independent re-implementation confirms 003's interface and separations are real; corrects the recipe ceiling to 0.431496 and refutes 003's mini-theorem (e) as stated.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/004-skeptic-review-of-003.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "The Gap-1 pointwise odds-ratio control [1, 2^lambda] is false both ways: Cauchy-Schwarz forces OR >= 2^lambda on diagonal histories, and an explicit 4-atom family crashes OR to 2^{lambda(3-n)}; sharp range and MTP2 one-sided partial result proved. Route stays LIVE with Gap 1 restated.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/005-odds-ratio-control-refuted.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Independent re-implementation and hand re-derivation confirm all six propositions of 005 including the crash identity at lambdas 005 never ran; the Karlin-Rinott step is checked against the literature and re-proved via Ahlswede-Daykin; corrections are minor (Prop 2 equality-iff needs lambda > 0, two part-B reporting slips, docstring bugs); the restated averaged-control gap survives its own first falsifiable test.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/006-skeptic-review-of-005.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "The restated Gap-1 averaged control M_i >= lambda is made well-posed (forced degeneracy bookkeeping), proved for four structured subclasses, then refuted in the record-relevant regime by an explicit perturbation-stable 10-atom mu (marginals <= 0.318) with M_5 = lambda - 0.122; the i-aggregated form survives and becomes the new gap.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/007-averaged-or-control.md"
+      },
+      {
+        "status": "LIVE",
+        "summary": "Closes the missing smoothness step in 005 Prop 6 (quantitative IFT, explicit fixed-n budget 924*min(p,1-p)^{-3n}*delta^2), runs the perturbative assembly end-to-end (positive on every marginal-capped instance to delta=0.2, n<=9), and shows the pointwise delta^2 OR budget is NOT n-uniform (deviation grows ~0.3 bits/coordinate at fixed delta) while the coordinate-averaged downward budget flattens; conditional n-uniform assembly theorem with every budget labelled by its gap.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/008-perturbative-assembly.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Gap 2 made precise as a chain-rule assembly statement (TAX at p) and probed: it survives all four adversary genres, is smoothing-sensitive on 002's own certificates, the pure slice tilt is provably tax-free, the half-mixing coupling provably loses nothing to chain-rule certification, and a previously unnamed second tax (measured ~0.40 log2 n on slices) is identified as the binding loss channel.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/009-mutual-information-tax.md"
+      },
+      {
+        "status": "MAP",
+        "summary": "First ideation sweep (6 field lenses): 3 queue-worthy routes (pairwise-closure LP certification, union-transfer-operator eigenvalue field, bipartite MIS decomposition), 6 secondary, 5 no-purchase verdicts incl. a proven product-weight no-go killing the multiplicative toolbox.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/010-ideation-sweep-fields.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Independent re-implementation (recursion engine, natural-log Sinkhorn, direct-MI cross-checks) confirms 009 in full: mini-lemmas SL and HM re-derived by hand and now VERIFIED, all headline numbers reproduce to <= 1.4e-10, the crash lambda-window sharpens to the law lam_max*(n-3) -> 4.8475, the ST ~ 0.40 log2 n fit survives extension to n = 240 and two new p, and the untested tilt-on-Sawin cell closes positive at n <= 300; corrections are reporting-level (grid-edge suprema quoted as suprema, mixed-p 'increasing margin', slice-ratio scope, a measured 1e-5 lgamma floor behind part D's 'exactly', and an unstated m_k = 1/2 legality hypothesis p_k >= 1-1/sqrt(2) in the block bound, verified to hold on every instance used).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/011-skeptic-review-of-009.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Line-by-line re-derivation and two independent engines (incl. an orbit-symmetrized census that reaches n = 32) confirm 008's Theorem P6' closure of the Prop-6 smoothness gap, the 78-run assembly table, the calibration block, and the centered-kernel closed form; but the conditional theorem's constants fail (box-uniform tau_half is analytically false at 008's own s0 = 0.10, ceiling s0 <= 0.0843; delta_0 = 0.022 should be <= 0.0079 by 008's own formula, ~0.004 corrected), and the extended census reverses the flattening reading: the averaged downward OR budget's increments stop shrinking and start growing past n ~ 22 (claimed limits 0.07/0.3 passed by n = 16/10, delta^2-coefficient verified stable in delta at n = 32), killing budget (B1) as stated at evidence level by 008's own lead-1 criterion, while the tax budget (B2) is first-order in delta, not quadratic, in every observable window.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/012-skeptic-review-of-008.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Exact rational arithmetic (Fraction end-to-end, certified log2 enclosures) confirms 007 in full: the 10-atom witness's violation is certified float-free at rational tilts spanning lambda ~ 0.0144..5 including exactly rational lambda = 2, 3, 4 (positive at small t exactly where Theorem C forces it), both invariances hold as exact rational identities, the aggregate is certified positive (+1.844669) and survives witness-seeded two-coordinate attacks, all four partial theorems re-derive by hand, and the refutation even survives the conjecture-friendliest alternative bookkeeping (degenerate histories scored at lambda: still -0.067); no corrections, one cosmetic runtime discrepancy.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/013-skeptic-review-of-007.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The queue-mandated large-n probe of the restated gap: the i-aggregated OR control survives to n = 32 certified (15 exact-rational certificates, tightest +5.99e-7) and to n = 64 on float trends -- 0 violations in ~1780 instances spanning every known adversary genre plus aggregate-objective hill-climbs; product measures are its exact equality set, all perturbative departures are quadratically upward, the minimum margin GROWS with n on every structured family (no 012-style reversal), and the one decaying direction dips to +1.4e-7 at n ~ 48 then recovers.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/014-aggregated-or-probe-large-n.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Independent re-implementation (digit-extraction log2 bracket instead of the atanh kit, integer-scaled exact rows, own orbit derivation and Sinkhorn) confirms 014 in full: five certificates incl. the softest +5.99e-7 and the fully rational t = 4 point re-certified on identical exact inputs with no disagreement, kit sound by hand and by 437-case cross-bracketing, orbit formulas cross-checked at n = 8-9 with exactly zero within-class OR spread, the n ~ 48 dip reproduced digit-for-digit and shown robust off-grid, and ~116 new adversary instances (witness-direction off the product boundary, marginals pushed to 0.3827, lambda below the grid floor) all positive; corrections are reporting-level (part-P order range is d^1.39-d^2.06 on its own checkpoint, not d^1.85-d^2.06; 'products are the exact equality set' claims an unproven converse that is false at lambda = 0; stale docstring runtimes; 1820 not ~1780 instances).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/015-skeptic-review-of-014.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Large-n probe of the restated Gap 1 kills it: unit-replicating the 10-atom witness genre (r crash units sharing one block marker) with re-optimized shared weights drives the i-aggregated control negative past n ~ 90, certified float-free at t = 4 (n = 96 and 160, marginals <= 0.309); the n <= 32 space stays positive everywhere searched.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/016-aggregated-control-probe-large-n.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "From-scratch third implementation of the aggregate (scaled-integer census plus an interval-squaring log2 enclosure, nothing shared with the probe engines) confirms 014's kill: all three certificates re-derive with matching digits (n=96 in [-0.000759865185844166092, -0.000759865185844166079], n=128 -0.0154057269, n=160 -0.0242259093, all t=4, marginals certified below 0.38271, dichotomy exact), the anchors and positive controls re-certify (+1.844669005 witness; raw-weight ladder at n=96 upgraded to certified +0.157131854664), and the convention-robustness proof re-derives; corrections: the n=128 instance has 252 atoms not 253, and P4's claim that the violating lambda-window sits where 009/011's lambda-window law puts the workable range is wrong (at n=96 the law gives lambda_max ~ 0.052 vs the violation at lambda in [2, 2.5]), so the lambda-restricted restatement joins the margin-modulated control as a live Gap-1 candidate.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/017-skeptic-review-of-016.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Triage of the two post-016 Gap-1 candidates against the ladder adversary: the margin-modulated OR control is REFUTED in both signed readings already at n = 7 by 007's own witness (secant form certified -0.0222546582 at t = 181/16, in-regime -- the h-sensitivity weight is signed and kills the surplus histories, not the hidden deficit), while the unsigned |sigma|-weighted variant and the lambda-window-restricted control survive theta-re-optimized ladders, free-support climbs and joint (theta, lambda) attacks, with the window margin's first-order coefficient a1(n)*n GROWING in n.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/018-surviving-controls-vs-ladder.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "From-scratch re-certification confirms 018's headline: an independent exact kit (scaled-integer census from 007 section 1's prose, exact-rational Newton with sign-checked bracket for the Plackett root, own interval-squaring log2 enclosures) re-derives MM_sec in [-0.022254658205655785176146, -0.022254658205655785176145] on the witness at t = 181/16 -- negative, in-regime, dichotomy exact, strictly inside 018's enclosure -- with the secant identity, product-measure zero and degenerate-contribution-0 re-derived by hand and the tidy 2-digit witness newly certified (-0.02227); the realized-OR sensitivity variants 018 skipped were built and tested (signed dies on the witness at -1.458, unsigned survives), so no signed reading of 007 lead 2 survives; corrections are prose-level only.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/019-skeptic-review-of-018.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Both surviving Gap-1 candidates die certified: the unsigned |sigma|-weighted control fails at n=4-5 via non-PSD sensitivity-kernel design (healthy margins, in-window), the lambda-window aggregated control fails at n=4 via a1-cancellation measures with negative a2 (marginals <= 0.2575), the assembly's aggregate secant requirement is violated in-window, and certified R+-pure witnesses rule out every chain-rule-compatible per-history weighting; attack directions drafted by a dual-family LLM swarm, all verification by the director.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/020-gap1-closed-swarm-guided.md"
+      },
+      {
+        "status": "MAP",
+        "summary": "Second ideation sweep, seven lenses x two model families (14 workers): union-transfer-operator lead sharpened by an exact eigenfunction identity (coordinate frequencies are eigenvalues), Mobius/zeta LP statistics and a strong-Rayleigh feasibility question queued, number theory no-purchase by cross-family agreement, and two idea-shapes killed inline by the explicit family 2^{1,2} u {[6]}.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/021-ideation-sweep-dual-provider.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "Cross-family skeptic pass on 020: a gemini-3.7-flash-drafted verifier (own digit-extraction log2 with directed dyadic rounding, own bisection, own census, zero shared code, audited then run unmodified) reproduces all 12 certificates digit-for-digit including the three R+-purity legs; the weight identity and R+ reduction re-derived by hand; the window kill extended to a certified n=8 in-window tensor instance; and Gap 2's CR > 0 candidate SURVIVES both kill geometries with margins 0.40-0.80.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/022-skeptic-review-of-020.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "First adversarial pass on Gap 2: free-support anneals seeded at the exact geometries that killed Gap 1 grind sup_lambda CR from +0.40/+0.80 to floors +0.074..+0.22 but find NO in-regime violation (the only negative is the degenerate H->0 corner where CR->0 correctly, so any quantitative TAX statement must scale with H(mu)); side result: the signed sensitivity form -- the lambda-integrated condition's integrand -- is certified negative at t in {6/5, 3/2} on all three 020 witnesses, closing 020's last float-level piece.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/023-gap2-first-adversarial-pass.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Fresh-session reviewer pass on the Gap-1 closure batch: all 12 certificates reproduce byte-for-byte and land inside a third from-spec-only reimplementation, the verifier audit and both hand re-derivations (weight identity, R+ reduction) check out, and Gap 2's survival is confirmed on three fresh adversarial trajectories -- discharging 022's reviewer-independence residual; one reporting-level correction: 023's CR engine is NOT deterministic (string-hash seeding), its checkpoint is not regenerable, and the +0.0742 floor is trajectory-specific (this pass saw +0.0697).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/024-fresh-session-reviewer-pass.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Both non-Sinkhorn branches of the 009 recipe fail as stated, in-regime: half-mixing (q = P1/2) has CR < 0 instances at every n (ph -> 1 sliver, margins ~1.5e-2, two independent implementations agree to 4e-15), and the iid-given-k block coupling is Theta(n)-negative on any mixture with a component above psi = (3-sqrt5)/2 (a component-wise threshold; adaptive variant flatlines at CR = 0 exactly on all-above-half mixtures); one repair covers both -- the extended mixing lemma (ST = 0 for arbitrary eps-joints and arbitrary s-laws) plus concavity gives sup_q CR > 0 on the whole in-regime {0}u[1/2,1) genre (proved except two float-level 1-D sweeps at n = 1, 2), and empty-mixing also rescues every constructed block failure; floor pre-work: 023's in-regime endpoints have CR/H in [0.0387, 0.0834].",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/025-gap2-branch-no-gos.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Dual-kit exact-rational certification of the 025 branch kills and repairs: CR_halfmix certified negative at in-regime sliver instances n = 2, 6, 16 (P1 = 16/25, ph = 1987/2000, 1997/2000, 19993/20000; H(mu) certified > 0.968), block iid-given-k Gain certified negative at n = 8 on the 2block/3block mixtures (CR < 0 via 009 fact (i)), and both repairs certified positive (q = 1/2 sliver rescues +0.067..0.073; 3block empty-mixing rescue +0.693 modulo Lemma EM); every log2 evaluated by BOTH audited kits (022 digit-extraction and 016 atanh-series) with enclosures intersected -- zero disagreements over 98 calls, widths <= 2.5e-32.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/026-gap2-branch-kills-certified.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The last uncharted branch cell (adaptive block on in-regime lo/hi product mixtures) survives a 510-instance deterministic kill scan -- its degenerate limit is comonotone (CR = 0), approached from above, so the 025 fixed-cost sliver mechanism cannot bite -- but CR/H(mu) -> 0 as p_lo -> 0 at bounded H (measured to CR/H = 1e-5), so the adaptive assignment cannot carry any H-scaled floor there; a new latent-mixing family (component labels coupled with free both-lo probability q, generalizing 025's empty-mixing) holds CR >= +0.22..+1.19 across the same instances and converges to the EM closed-form limit (delta <= 3e-4 at p_lo = 1e-5).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/027-adaptive-cell-attack.md"
+      },
+      {
+        "status": "LIVE",
+        "summary": "Recipe v2 stated and battery-tested: the whole mixture side collapses to one q-parametrized latent-mixing family (q = P_light recovers adaptive-block, a delta_0 light component recovers 025's empty-mixing with its EM lemma and coverage proof, optimized q dominates half-mixing), generic/slice measures keep the lambda-swept Sinkhorn branch; (TAX at p) v2 re-posed against it survives the full 19-instance hard-instance battery of record (020 kill geometries, 023 floors, 025/026 sliver and block kills, 027 lo/hi probes) with margins >= +0.068; new battery numbers independently re-evaluated (cr_chain, ST ~ 1e-15).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/028-recipe-v2.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Reviewer pass on 025-028 (fresh-context subagent, no shared conversation state, spawned from the author session -- independence level stated in the record): Lemmas EM and EM-coverage re-derive by hand in full with every constant confirmed, all 38 independently re-implemented values agree (exact-Fraction couplings, own evaluator, own IPF Sinkhorn), all six scripts reproduce byte-identically with skeptics at exit 0, and each certification kit ALONE certifies all twelve 026 statements; corrections: 026's 'certified under either kit's audit' is invalid for intersected enclosures (sound only under BOTH audits -- repaired here by single-kit certification), 027's claimed n <= 8 refinement never ran (dead code path; true range n <= 6, 029's own n = 8 spot check stays positive), 025 quotes skeptic agreement 4e-15 where its own log shows 6.4e-13 at n = 16, and 028's cr_chain cross-checks shipped without code (now committed).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/029-reviewer-pass-025-028.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "K-component latent-mixing defined (label-coupling matrix Q, diagonal = adaptive products, off-diagonal independent; symmetric-transfer parametrization, deterministic ascent) and positive on all 15 in-regime K=3 battery rows with CR*/H in [0.043, 0.395]; anchors to 027's K=2 values exactly; strictly beats the fused-s-law EM construction on the degeneration probe (+0.404 vs +0.352); and the near-psi rows expose a proved mini-theorem (HU-mix): for mixtures with every component in [1/4, 1/2], CR = n - H(mu) exactly, giving the first proved H-scaled floor CR >= (1-h(pbar))/h(pbar) * H(mu) = 0.0417*H at the working cap.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/030-latent-k-mixing.md"
+      },
+      {
+        "status": "LIVE",
+        "summary": "The half-union coupling -- per history cell push the conditional union marginal to 1/2 within Frechet bounds; total, closed-form, lambda-free; the per-history totalization of Sawin's max-entropy-coupling ingredient -- beats the lambda-swept Sinkhorn branch on every G-gen hard instance of record (sharpest floor 0.0742 -> 0.0822, mmabskill_n6 0.101 -> 0.301), reads the crash family as a flat n-independent +0.199, stays positive on all fixed-seed scans and descents at marginal caps up to 0.49 and on slices to n = 300 at w0/n up to 0.48, with the attacked floor tracking the product-extremal constant (1-h(pbar))/h(pbar) from above at every cap -- writing down conjecture (HU-TAX): CR_HU >= (1-h(pbar))/h(pbar) * H(mu), equality at products (SPECULATION); optimized K-mixing still beats HU on 3/5 structured mixtures, and order-min stayed positive with a 4x order spread at mmabskill.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/031-half-union-coupling.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "The order quantifier in (HU-TAX) breaks: a joint (mu, coordinate-order) adversarial campaign against the half-union coupling finds a CERTIFIED order-dependent violation at marginal cap 9/20 -- a 6-atom n=4 witness (max marginal 0.44990, H = 2.527) where exactly 1 of 24 orders gives CR_HU certified in [., -8.048e-3] while identity (+0.0148) and best order (+0.257) stay positive -- with the full-order-min floor crossing zero in (0.44, 0.45] on the attack family; at the working cap 0.38271 the same campaign finds nothing (17 starts, global floor +0.04198 tracking the product extremal +0.04174), and the two sharpest G-gen floors are now certified single-kit (both kits alone): CR_HU > 0 and CR_HU >= H/25 at the rationalized windowkill/mmabskill instances. (HU-TAX) must be re-posed with an order convention; for-all-orders is dead above ~0.44, identity/best-order forms unrefuted everywhere tested.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/033-hu-attack-and-certify.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Reviewer pass on 030/031/033 (fresh-context subagent, no shared conversation state, spawned from the author session -- independence level stated in the record): HU-mix and HU-notax re-derive by hand and hold (including the z = x+y-1 branch of the sign analysis and the tightness of the [1/4,1/2] hypothesis), all six scripts reproduce byte-identically with both skeptics at exit 0, all 43 independently re-implemented values agree (third-path HU builder, own evaluator/DP/optimizer, own 60-digit recomputation of all three certificates), the order-kill is confirmed exactly (1 of 24 orders, (0,1,3,2), CR = -0.00804843, max marginal 0.449899) and a strictly stronger all-orders adversary still finds nothing at the working cap (floor +0.043284); but (HU-TAX at pbar) as stated is REFUTED for every pbar < 1/4 by its own claimed equality case Bern(pbar)^n, where the Frechet floor forces z = 1-2p and the sharp constant is (h(2p)-h(p))/h(p) < (1-h(p))/h(p) -- deficit exactly n(1-h(2pbar)) bits, order-independent, verified at 60 digits.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/034-reviewer-pass-030-031-033.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Canonical-order HU (greedy most-predictable-first; a function of mu and the revealed SET only, so still a genuine total closed-form coupling) does exactly what 033's dissection predicted -- it scores the 033 order-kill witness at +0.1014, rank 23/24, certified positive, and its weight-descent floor stays positive at cap 0.38271 (+0.041983) and 0.45 (+0.001703) where the for-all-orders form died -- but it is itself REFUTED at cap 49/100: two witnesses with CR_HU certified negative under each kit alone (n=4, 6 atoms, max marginal 0.48990, CR in [., -3.795e-2], TIE-FREE hence labelling-independent; n=5, CR in [., -2.889e-2], where the canonical rule picks the WORST of 120 orders). Since 0.49 < 1/2, HU with canonical order cannot by itself deliver Frankl. Skeptic caught a real defect en route: float tie-breaking made the 'canonical' order implementation-dependent (exactly equal conditional entropies do occur); fixed with a tolerance tie-break, with the residual non-equivariance stated.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/035-canonical-order-hu.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Fresh-session reviewer pass on 035 (genuinely fresh session, not spawned from the author's -- the 029/034 caveat does not apply): everything load-bearing survives -- own from-prose HU/CR/greedy-rule implementation (exact Fraction cells, 60-digit Decimal entropies, 1e-40 tie detection) reproduces all 51 descent endpoints' orders and floors, both order enumerations, and all three certificates inside both kits' exact enclosures, with all three 035 scripts re-running byte-identically at skeptic exit 0; the certify scripts' float-derived canonical orders are confirmed to be canonical for the rationalized measures too; corrections are reporting-level and one is favorable: the n=5 kill's step-0 tie is between two exactly-deterministic coordinates, so it is labelling-INDEPENDENT in fact (CR identical across all 120 relabels at 60 digits) and the cap-0.49 refutation carries no labelling caveat, while part D's order-enumeration numbers (16/24, 60/120, both best-order values) were transcript-only and are now backed by committed code.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/036-reviewer-pass-035.md"
+      },
+      {
+        "status": "LIVE",
+        "summary": "The ROLLOUT order rule (pick the coordinate maximising full CR with canonical completion -- the surplus/deficit ledger scored to the end; still a function of (mu, revealed set), so a genuine total coupling) passes 035's discriminating test exactly as the mechanism claim predicts: greedy-surplus dies where canonical died (worst of 120 orders on the n=5 kill, fresh descents kill it at caps 0.49/0.497), while rollout lands on the best order of all three record witnesses, is positive on all 51 canonical-descent endpoints, survives fresh and hostile-seeded descents at caps 0.49/0.497/0.499 with zero violations and floors tracking the product extremal from above (+0.000679/+0.000037/+0.0000030), and the best-order oracle ceiling stays positive too (n <= 5); five instances certified positive under each kit alone -- both 035 kill measures rescued and all three cap floors -- with a new 60-digit rollout fixed-point check on the rationalized measure that caught roll(mu_Q) != roll(mu_float) at the 0.499 floor (rationalization makes the four step-0 scores exactly equal) before it shipped.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/037-rollout-order-hu.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Census of the rollout rule (300 random in-regime instances per block at n in {4,5}, caps 0.45/0.49, full order enumeration alongside): rollout is NOT a best-order proxy (exactly best only 39-60%, worst rank 7/24, worst gap 0.207*H -- 037's witnesses were descent products, not typical), but it never went negative (0 of 1200, including 5 instances where some order IS negative) and canonical strictly beats it on 0 of 1200 -- the latter now PROVED as mini-theorem (ROLL-DOM): CR_roll >= CR_canon for every mu, a transcription of the classical rollout improvement property needing only that the completion policy is a deterministic set-function, so every canonical positive of record transfers to rollout wholesale; n=6 descents (caps 0.49/0.497) and n=7 spot descents (0.49) find zero violations, with the honest caveat that the descent visibly stalls above n=5 (floors 40x the n<=5 values -- 'no kill found', not 'sharp floor').",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/038-roll-census-and-n6.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Reviewer pass on the rollout batch (037, 038; 036's script audited as a load-bearing dependency of 037's certify): everything load-bearing survives -- all five committed pipelines re-run byte-identically at skeptic exit 0; a fourth independent HU/CR implementation (memoized history-tree recursion, nats, 60-digit Decimal/Fraction certificate leg) reproduces the full witness table, every C/C2/D/B-endpoint and P2/P3 row, all five certificates inside both kits' exact enclosures with the rationalized-measure rollout orders re-derived under fully-rationalized 60-digit scoring (stronger than the committed fixed-point check, whose completions are float-derived), 48 of 1200 census rows fully re-scored and all summaries recomputed, and (ROLL-DOM) re-derived by hand with its recursion hinges verified on the committed code (canon_rank <= roll_rank on all 1200 rows); corrections are reporting-level: the roll-skipped starts are two n=6 plus one n=8 (crash8 -- never roll-descended, contra 038's 'the three starts 037 skipped'), and 037 lead 4's 0.499 endpoint is NOT exactly-exchangeable -- rationalization zeroes the 8.1e-11 atom, leaving a two-atom maximally-correlated measure (stabilizer 6 of 24)",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/039-reviewer-pass-036-037-038.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "A genuinely stronger adversary against rollout-HU (simulated annealing with atom add/drop/transfer moves plus embedded 035-kill seeds, then descent polish) finds ZERO violations at n=6 (caps 0.49/0.497) and n=7 (0.49), landing ~60x below 038's stalled descent floors -- and the attractor it converges onto is identified and closed-form: the two-point diagonal measure (1-p)delta_empty + p delta_S, whose DIAG identity (proved, elementary, order-free: CR_HU = h(max(1/2,1-2p)) - h(p), H = h(p), any order, any n; floor matched to 2e-13) makes CR/H equal 034's corrected product constant c*(pbar) on both branches -- so (HU-TAX) has a SECOND equality family at the opposite correlation extreme from products, and NO order rule (best-order oracle included) can guarantee more than c*(pbar)*H at cap pbar, closing 037 lead 3 analytically.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/040-roll-anneal-n6.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Falsification sweep between the two (HU-TAX) equality families finds NO dip: along both interpolation paths -- the convex mixture product->diagonal and the two-component product-mixture path that stays inside the recipe's latent-mixing genre -- the margin CR_HU/H - c*(p) is zero exactly at the endpoints (the proved equality cases, matched at every n up to 64 via an exact count-pair DP for exchangeable product mixtures) and strictly positive in the interior, GROWING with n (interior min at p=0.49: +2.2e-4 -> +9.1e-3 on the convex path, +1.4e-7 -> +8.7e-6 on the product-mixture path, n=2 -> 64), over 1968 grid points spanning n in {2..64} and caps up to 0.49 with zero negatives; on this evidence products and diagonals are locally rigid, isolated equality cases, not edges of a flat region.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/041-interp-paths.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The equality set of (HU-TAX) is a whole combinatorial family, and it resists attack at its own boundary: CR_HU is additive over independent blocks for EVERY revelation order (short proof recorded -- per-coordinate conditionals depend only on own-block prefixes, so the joint cell process is the product of block processes), hence every tensor of diagonal blocks and Bern(p) factors at common p has CR/H = c*(p) exactly -- verified to 4.4e-16 over eight partition cases x five orders each including non-contiguous interleavings and the p < 1/4 clamp branch; anneal+polish attacks seeded AT equality points (caps 0.49/0.497, n = 4/6) find zero violations and only slide along the family toward the cap; close-outs: crash8 -- the one start never rollout-descended (039's correction) -- is positive at both caps (+0.000952/+0.000310), and the 0.497 anneal re-seeded at the diagonal saturates that cap's floor at c*(0.494) to 1e-12 (040 lead 3), so every attacked cap's floor now sits on the diagonal family.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/042-block-tensor-equality.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Reviewer pass on the interpolation/block-tensor batch (041, 042): everything load-bearing survives -- 041's count-pair-DP collapse and 042's every-order block additivity (plus 040's DIAG identity) re-derived by hand and both correct as recorded, a fifth independent HU/CR implementation (posterior-pair state, own no-pruning count DP) reproduces 132 sampled interp rows to 1e-9 at n up to 64, all of 042 part A through non-contiguous interleavings and the clamp branch to 1e-12, and every B/C endpoint to 1e-8 with all four pipelines re-running byte-identically at skeptic exit 0; corrections land on 042's part-B narrative: the two POLISHED attack endpoints (floors +0.000364 and +0.0000610) are NOT single diagonals and NOT on the equality family -- they are 8-atom equal-marginal measures with pairwise-CORRELATED blocks sitting +1.4e-5 ABOVE c*(own marginal), the '+0.000364 = c*(0.4887)' match is spurious (c*(0.4887) = 3.686e-4), and 'every endpoint ON the family' holds only for the three unpolished rows (one of which is a diagonal padded by two marginal-0 coordinates, so the equality set also extends beyond the common-p family as stated).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/043-reviewer-pass-041-042.md"
+      },
+      {
+        "status": "REFUTED",
+        "summary": "Executing the 043 audit caveat window-wide finds the kill the weaker violation flag hid for four records: re-scoring all 212 stored endpoints against c*(own max marginal) under rollout exposes ONE violation -- the D_bestorder_cap_0.497 endpoint bred against the BEST-ORDER oracle and never before scored under rollout -- a 9-atom n=4 measure at max marginal exactly 0.49500 with CR_roll certified negative (-9.597e-4, each kit alone, 60-digit rollout fixed point confirmed, 18 of 24 orders negative, rollout ranking 13/24 on its own kill) while the best order is certified positive (+1.610e-2): rollout-order HU positivity is REFUTED above cap ~0.495, so HU with the rollout order cannot by itself deliver Frankl -- canonical rescued 0.45 and died at 0.49 (035), rollout rescued 0.49 and dies at 0.495, and best-order positivity (which survives this witness and every endpoint of record; census min own-margin +4.5e-2 over 1200 instances) is now the only unrefuted for-all-mu positivity statement on the HU line, exactly as 038's sandwich framing anticipated.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/044-ownconst-audit.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The direct attack on best-order HU -- the line's last unrefuted positivity statement -- at the caps where both fixed rules died: 67 weight-descents on the max-over-all-orders CR/H at caps 0.495/0.497/0.499 (n <= 5, full enumeration inside the objective, hostile-seeded with the 044 kill witness, the sharpest 037 D endpoints, and equality-family members perturbed off-family, every endpoint flagged against c*(own fmax) per the 044 lesson) find ZERO kills and ZERO sharp violations; the binding endpoints saturate their own constant to 3e-9 -- the 042 equality family is the oracle adversary's attractor (off-family perturbations descend BACK onto it, own-margin exactly 0), which is precisely the (HU-TAX, best-order) shape; the 044 rollout-kill witness is comfortably positive under best-order (+3.07e-3); 038 lead 2 is promoted to the line's main conjecture (SPECULATION): max-order CR_HU >= c*(pbar) H(mu) with equality exactly on the block-tensor family.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/045-bestorder-attack.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The n = 2 case of the promoted best-order conjecture, taken as far as it goes: the closed form reproduces the general evaluator to 2.4e-15, the ORDER QUANTIFIER IS VACUOUS at n = 2 (the identity order alone meets the bound everywhere, worst margin 0 over a 1.38M-point grid, attained at products -- in contrast to n >= 4 where the order choice is decisive), the equality set is exactly products + diagonals + the n = 1 degenerations (each a hand identity, re-checked under both kits alone), and exact-rational branch-and-bound certifies 88.4% of the in-regime volume with ZERO residue (nothing resisted refinement; the rest is unfinished budget). Two lemmas are proved by hand -- N2-ONE-BAD (at most one conditional can be out of regime, so deficit cells contribute exactly 0) and N2-CONC (concavity of psi(t) = h(min(1/2,t)) gives the sharp cell-wise bound, tight iff the two conditionals agree) -- and together they reduce the theorem to a scalar inequality that is FALSE on 21.3% of the region while the original margin is positive there: an exact decomposition identity (verified to 2.6e-15) shows the discarded pair-interaction term t*Delta, t = min(x-1/2, 1-x), is load-bearing, so no argument ",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/046-n2-proof-probe.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The n = 2 target of 046, written as A + B + C >= 0 (A = first-coordinate slack, B = diagonal ledger, C = pair interaction; A, C >= 0 by proved sign lemmas so only B can be negative) exposes a DICHOTOMY: over 42,575 deficit cases every single one is covered by A alone or by C alone, none needs both and none fails, so the n = 2 Case-A theorem is exactly 'B < 0 implies max(A, C) >= -B'; the split is by which coordinate carries the maximum marginal -- when q = f0 the slack A vanishes identically and the pair interaction alone covers on all 7,435 cases, giving branch L1 as the smallest unproved statement on the HU line, stated in two variables. A third structural lemma falls by hand (N2-ONE-ABOVE: at most one conditional marginal can exceed q, since their x-weighted mean is f1 <= q), completing the deficit structure begun by 046's N2-ONE-BAD; the decomposition itself is verified to 2.9e-15 against an independent history-recursion evaluator, and a skeptic descent that actively maximises the shortfall bottoms out at +4.3e-07.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/047-n2-dichotomy.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Branch L1 of 047, taken into scale-free form: the ratio C/(-B) has no tight interior point (sampled floor 1.1492 over 600,000 branch samples; a skeptic descent that actively minimises it bottoms at 1.0881), the boundary configuration (p0,p1) = (0,1/2) evaluates to EXACTLY 1/c*(q) (verified to 2.2e-16), so the branch infimum is exactly 1 and is approached only as q -> 0 and only LOGARITHMICALLY -- there is no polynomial corner to expand, which corrects 047 lead 1. Two further structure results: at every tight configuration t = 1-x = q (375 versus 0 among ratio < 1.5 cases), so L1 reads q*Delta >= -B; and the natural c*-free simplification is useless -- t*Delta dominates the c*-free bound on 0 of 600,000 samples, so c* is essential. Along the extremal the whole statement collapses to h(2q) <= 2h(q).",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/048-l1-ratio-form.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The size this route had never examined: n = 3, judged against c*(own max marginal) per the 044 standard. Best-order positivity SURVIVES (0 violations across 4,500 census instances with full order enumeration and 16 descents at caps 0.45/0.49, the descents saturating the equality bound at +0.000000 rather than crossing it), and so does rollout (2000/2000) -- so the promoted conjecture now has support at every size the line has examined, n = 2 through 7. But the order quantifier is NOT vacuous here: the identity order fails the own-constant bound at n = 3 (2 of 3000 at cap 0.49, min margin -0.00696), and at the sharpest witness -- a 4-atom measure with max marginal exactly 0.485 -- its CR is certified NEGATIVE (-1.005300143e-2) under each kit alone while the best order is certified positive (+2.775518457e-1). So the vacuity 046 proved is special to n = 2, and n = 3 already behaves like n >= 4.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/050-n3-census.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Same-day self-correction to 050 part D: its best-order descents at n = 3 reached min own-constant margin +0.000000 not by finding an n = 3 extremal but by DEGENERATING -- both sharpest endpoints have an atom driven to weight 0 and at most two coordinates carrying mass, i.e. they are n = 1 instances embedded in n = 3 where equality is automatic. Re-running under an essentiality constraint (every coordinate marginal >= 0.05, at least 4 atoms above 1e-3; not vacuous, it rejects 659 of 3000 random draws) gives the honest n = 3 best-order floor: +0.000018 at cap 0.45 and +0.000249 at cap 0.49 over 20 descents, three orders of magnitude above the degenerate 2.6e-09, still strictly positive, and the sharpest endpoint certified > 0 under each kit alone (CR_HU in [+3.691112270e-05, .]). 050's census, order-quantifier finding and certified negative witness are untouched -- they do not involve the part-D descents.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/051-n3-essential.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Effective-dimension audit of every descent endpoint the route has recorded, prompted by 051: of 328 stored endpoints, 96 (29.3%) have a coordinate with marginal exactly 0 and so live at a smaller n than their label, and of the 27 HEADLINE floors that the records actually quote, 11 are quoted at a higher n than the instance uses -- most severely the n = 7 anneal floor of 040, which is a TWO-dimensional instance (and which explains why that run reported exactly the same +0.000488 as its n = 6 counterpart: it was the same instance). Positivity and kill claims are untouched, since every endpoint is still a valid in-regime instance and a certified negative CR at effective n is still certified; what is affected is dimension labelling, so the claims to have probed n = 6 and n = 7 rest on fewer genuinely high-dimensional endpoints than the records imply. Atom count is explicitly NOT used as a criterion -- a diagonal has two atoms and is genuinely n-dimensional -- a mistake this audit made on its first pass and corrected before recording.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/052-effdim-audit.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Reviewer batch 5 over 044-048, default stance refute: all six committed checkpoints re-run BYTE-IDENTICALLY and all four skeptics exit 0; the 044 kill is recomputed at 50+ digits by an independent exact evaluator (CR_roll = -0.0009596936656816684080411, inside both kits' enclosures), its rollout order re-derived from the 035/037 rules, its witness confirmed already present in 037's committed checkpoint, and all 120 hu_order2 endpoints re-audited to 6.4e-16 finding the same single violation; 045's 67 endpoints, 046's B&B accounting and part-E/G numbers, 047's dichotomy census (needing both = 0) and 048's minimiser table all reproduce through independently written code -- but eight corrections follow, two of them mathematical: 046's Lemma N2-CONC is tight not only at p_a = p_b but on the whole region min(p_a,p_b) >= 1/4 where psi is constant (worked instance (0.30, 0.40)), and 048's boundary identity ratio(q,0,1/2) = 1/c*(q) holds only for q <= 1/4, since ratio = min(1/2-q, q)/(q c*(q)) (4.94930 vs 7.42395 at q = 0.3), a gap that survived its skeptic because engine and skeptic both sampled only q <= 0.2.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/053-reviewer-pass-044-048.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The falsifiable question 052 posed, answered in the safe direction: re-running the high-n campaigns under 051's essentiality constraint (every coordinate keeps marginal >= 0.03, so the adversary cannot leave the dimension it was launched in) leaves every floor positive and RAISES all of them -- rollout at n = 6 goes +0.030430 -> +0.091924 (cap 0.49) and +0.053740 -> +0.079948 (cap 0.497), rollout at n = 7 goes +0.099692 -> +0.135386, and a best-order spot check at n = 6 gives +0.074824 -- with zero violations and zero endpoints losing a coordinate. So the previously-degenerate high-n claims were not hiding a violation, and the four cheap escapes this window catalogued were all making the conjecture look HARDER to defend than it is, never easier. Also re-checks 053's correction (ii) independently: with t = min(1/2-q, q) the boundary ratio is t/(q c*(q)), which grows above q = 1/4 (4.95 at 0.3, 70.7 at 0.49), so the L1 infimum is still approached only as q -> 0.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/054-essential-highn.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Re-running the 040 anneal with essentiality enforced inside move acceptance (2,933 moves rejected for it, so the constraint was actively binding) gives floors +6.26e-13 at n = 6 cap 0.49, +2.079e-04 at 0.497 and +2.484e-04 at n = 7 -- zero violations, zero endpoints losing a coordinate -- and the sharpest endpoint converges to a DIAGONAL {empty: 0.6174, full: 0.3826} with every marginal 0.3826, i.e. a genuinely 6-dimensional member of the 042 equality family, so margin 0 there is expected rather than a violation. That corrects 054: its constrained figures (+0.091924, +0.079948, +0.135386) are descent STALL POINTS, not floors -- the anneal reaches five orders of magnitude lower under the same constraint. Fifth instance this window of one lesson in a new dress: a weak adversary's stall is not a floor, and where degeneracy made floors look too small, stalling makes them look too large.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/055-anneal-essential.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "The n = 6 endpoint reached by the constrained anneal of 055 is certified an EXACT equality instance under each kit alone: rationalized to p = 2047143/5349940, all six coordinate marginals equal p exactly (so it is genuinely 6-dimensional, not a smaller instance embedded in six coordinates -- the failure mode 052 found across the route), CR_HU - c*(p)H is enclosed in [-4.930e-32, +4.930e-32] under kit A and [-5.047e-19, +5.047e-19] under kit B (both containing 0), and CR_HU is certified positive at +0.040109336 with H > 0.9599. So 042's diagonal identity is attained in ESSENTIAL form at n = 6, 055's float +6.26e-13 is exact equality rather than a small gap, and the essential floor at n = 6 is exactly 0 -- meaning any future floor claim above 0 at that size describes the search, not the problem.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/056-diag-certify.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "A seeded control settles what the n = 7 gap of 055 meant: placed ON the equality family, the constrained anneal STAYS there at n = 7 (margins -2.1e-15 and -2.7e-15 after 900 steps, float noise on a quantity certified exactly 0 at n = 6 in 056) exactly as it does at n = 6, so the family is a stable attractor at that size and the essential floor at n = 7 is 0. Unseeded and given 3x the budget (2,700 steps, three runs) the anneal still does not find it, improving only from +2.484e-04 to +1.840e-04. So the n = 7 gap is search convergence, not structure -- reading (i) of the two 056 posed -- and the positive n = 7 numbers on record describe the search rather than the problem. Technique worth keeping: when an adversary fails to reach a known target, seeding it at the target separates cannot-get-there from did-not-get-there, and those have opposite consequences.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/057-n7-equality.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "One added move settles the question 057 posed and refutes its volume reading: the anneal move set never proposes a diagonal directly (reaching {empty, full} from a ten-atom support needs eight coordinated drops), so adding a single collapse-toward-a-diagonal move and re-running the same campaign with a same-code same-seed control gives -- WITH the move, all 3 runs at n = 7 reach the equality family (floor -1.227e-14, 3 of 3 endpoints are diagonals); WITHOUT it, none do (+2.300e-05, 0 of 3), at identical budget. The move also works at n = 6 without breaking what already worked. So the n = 7 difficulty was the move set, not the doubling volume, and one move closes a gap that tripling the budget did not.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/058-collapse-move.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The promoted conjecture put to the strongest adversary this route has built -- the essentiality-constrained anneal with the 058 collapse move, against the best-order objective with full order enumeration per candidate -- at the caps closest to 1/2 that 045 could only reach with descents: ZERO violations in 15 anneals across caps 0.495/0.497/0.499 at n = 4 and 0.495/0.499 at n = 5, and at the hardest cap tested (0.499, within 0.001 of the boundary) the anneal lands exactly on the equality family (-3.220e-15, float noise around the value certified exactly 0 in 056). Across this window the adversary was strengthened four times and each time the floors moved downward onto the family and never through it -- the signature a true conjecture with a known extremal family should produce.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/059-bestorder-anneal.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Same-day correction to 059, found while certifying its endpoint: the campaign caps constrain only the instances a run STARTS from -- admissibility is max marginal < 1/2 -- so the adversary is free to wander to small marginals, and the equality endpoint 059 reports at cap 0.499 has its own max marginal at 0.0360, not 0.499. Four of five sharpest endpoints had drifted off their caps, while those that stayed have floors three orders of magnitude larger. Re-running with a marginal FLOOR (max marginal >= cap - 0.005) gives the route's first genuinely near-boundary best-order numbers: zero violations with marginals pinned in [0.492, 0.500], and at cap 0.495 the adversary reaches the equality family INSIDE the band (floor exactly 0, at the diagonal {empty: 0.5082, full: 0.4918}); the positive floors at 0.497/0.499 are budget artifacts since diagonals exist at every p.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/060-nearboundary.md"
+      },
+      {
+        "status": "VERIFIED",
+        "summary": "One committed check for all three constraints that leaked on this route (dimension in 052, essentiality in 051, the cap in 060), run over every stored endpoint: of 393 endpoints, 135 (34.4%) leave the region their own campaign declared -- 96 with an absent coordinate, 31 below the essentiality bar, 8 drifted off their cap. The decisive detail is which rule NEVER fires: R3, max marginal < 1/2, has zero violations, and it is the only one the engines enforce inside their objective functions rather than at the seed. So the principle is evidenced, not just asserted -- a constraint checked when a run starts will leak, a constraint checked inside the objective does not -- and the post-051 checkpoints, which were built that way, are clean while the pre-051 campaigns carry all 135 flags.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/061-region-audit.md"
+      },
+      {
+        "status": "VERIFIED_WITH_CORRECTIONS",
+        "summary": "Discharging 061 lead 2 -- the two flagged blocks that still feed live claims (hu_order2 D_bestorder at caps 0.49 and 0.497, which supply the best-order floors of 037 and 045) recomputed over clean endpoints only: at cap 0.49 the recorded floor +6.942017e-04 already comes from a clean endpoint (product4, all marginals 0.4888) and is sound, while at cap 0.497 the recorded +2.190730e-04 comes from a FLAGGED endpoint whose min marginal is exactly 0, and the honest clean floor is +2.632841e-04. Both are positive and both exceed c*(0.497) = 2.6e-05, so no qualitative claim moves -- the recorded number was 20% sharper than its claimed region could justify. Useful calibration: after seven measurement-discipline findings the live headline numbers are off by 20% in one place and correct in the other, because the conclusions never rested on a single sharpest number.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/062-bestorder-clean-floors.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Best-order at n = 6 -- the size that previously had a single spot check -- made affordable by one observation: rollout LOWER-BOUNDS best-order, so whenever the rollout margin is already non-negative the best-order bound holds with no enumeration at all. Across 6,000 essential in-regime instances at caps 0.49 and 0.497 the lower bound sufficed on 100% of them, the 720-order enumeration was never needed, there are zero violations, and the min own-constant margins are +0.014946 and +0.037327; an n = 5 control that enumerates all 120 orders regardless confirms the shortcut never disagrees (1,000 of 1,000). So the expensive objective was never the obstacle, and the route now has census evidence with no violation at every size from n = 2 to 7.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/063-n6-bestorder.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "The first ADVERSARIAL best-order result at n = 6, made affordable by annealing on the rollout margin (one order per candidate rather than 720) and enumerating all 720 orders only at the endpoint -- valid because best-order dominates rollout pointwise, so a non-negative rollout floor already proves the best-order floor non-negative. Four anneals x 1,200 steps per cap: at 0.49 the campaign REACHES the equality family (floor -3.031e-14 at a diagonal with marginal 0.0403, float noise around the value certified exactly 0 in 056) and at 0.497 it stalls at +3.203e-03, with zero violations at both. The endpoint gaps between best-order and rollout are exactly 0 at the sharpest endpoints, so the cheap surrogate loses nothing where it binds -- which is what makes n >= 6 tractable at all.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/064-n6-campaign.md"
+      },
+      {
+        "status": "EVIDENCE",
+        "summary": "Best-order campaigns at n = 7 and n = 8, where domination removes the enumeration entirely: since the best-order margin dominates the rollout margin pointwise, a non-negative ROLLOUT floor is already a proof that the best-order floor is non-negative, so no order enumeration is needed at any point and it is performed only to measure the surrogate slack. At cap 0.49 the n = 7 campaign REACHES the equality family (rollout floor -4.485301e-14, with the 5,040-order endpoint enumeration confirming the gap is exactly 0 at all three endpoints, as at n = 6) and n = 8 stalls at +5.996704e-02 on half the budget with no enumeration performed. Zero violations at both. The cost of testing the promoted conjecture is now independent of the order count, so the barrier that confined this statement to n <= 5 is gone.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/union-closed/attempts/065-n78-campaign.md"
+      }
+    ],
+    "zaremba": [
+      {
+        "status": "VERIFIED",
+        "summary": "z(n) <= 5 holds to 10^8; exactly 38 n <= 10^5 need 4 or 5, none past 6234, and first witnesses concentrate at the left edge of the bounded-quotient Cantor set.",
+        "url": "https://github.com/Joe975/math-lab/blob/7a8e964372aa41a133dfa4168cb1f68787d0fdb2/problems/zaremba/attempts/001-baseline-z-census.md"
+      }
+    ]
+  }
+}

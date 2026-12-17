@@ -28,6 +28,13 @@ async function main(){
   assert.equal((await message({kind:"bridge",action:"https://evil.invalid"})).ok,false);assert.equal(requests.length,1);
   assert.equal((await message({kind:"bridge",action:"ask",body:{question:"x".repeat(60001)}})).ok,false);assert.equal(requests.length,1);
   for(const url of ["https://evil.invalid","http://127.0.0.1:8000/settings/model","https://v.sjtu.edu.cn.evil.invalid/"]){assert.equal((await message({kind:"bridge",action:"lectures"},{...page,url})).ok,false);}
+  assert.equal((await message({kind:'bridge',action:'modelProfiles'})).ok,true);
+  assert(requests.at(-1).url.endsWith('/model-profiles'));
+  assert.equal((await message({kind:'bridge',action:'ask',profile:'b'.repeat(32),body:{question:'synthetic'}})).ok,true);
+  assert.equal(requests.at(-1).options.headers['X-MathPath-Model-Profile'],'b'.repeat(32));
+  const beforeInvalid=requests.length;
+  assert.equal((await message({kind:'bridge',action:'ask',profile:'../../secret',body:{question:'x'}})).ok,false);
+  assert.equal(requests.length,beforeInvalid);
   const clock={video_id:"11111111-1111-4111-8111-111111111111",time:15,area:100,playing:true,caption:"合成字幕"};
   nextResponse={offset:4};
   assert.equal((await message({kind:'bridge',action:'videoChunk',body:{import_id:clock.video_id,offset:0,data:Buffer.from('test').toString('base64')}})).ok,true);
@@ -36,15 +43,21 @@ async function main(){
   assert.equal((await message({kind:'bridge',action:'videoAnalyze',body:{job_id:'../../settings/model'}})).ok,false);
   assert.equal((await message({kind:'bridge',action:'videoBinding',body:{source_key:'b'.repeat(64)}})).ok,true);
   assert(requests.at(-1).url.endsWith('/video-bindings/'+'b'.repeat(64)));
+  assert.equal((await message({kind:'bridge',action:'sequenceAnalyze',profile:'b'.repeat(32),body:{group_id:clock.video_id,save_notes:false,note_type:'A'}})).ok,true);
+  assert(requests.at(-1).url.endsWith('/sequence-groups/'+clock.video_id+'/analyze'));assert.equal(requests.at(-1).options.headers['X-MathPath-Model-Profile'],'b'.repeat(32));assert.deepEqual(JSON.parse(requests.at(-1).options.body),{save_notes:false,note_type:'A'});
+  assert.equal((await message({kind:'bridge',action:'videoRename',body:{job_id:clock.video_id,filename:'2026-11-11_代数.mp4'}})).ok,true);assert.deepEqual(JSON.parse(requests.at(-1).options.body),{filename:'2026-11-11_代数.mp4'});
+  const sequenceRequests=requests.length;assert.equal((await message({kind:'bridge',action:'sequenceGet',body:{group_id:'../../settings'}})).ok,false);assert.equal(requests.length,sequenceRequests);
+  assert.equal((await message({kind:'openSequence',group_id:clock.video_id})).ok,true);assert.equal(opened.at(-1).url,'http://127.0.0.1:8000/classroom?sequence='+clock.video_id);
   assert.equal((await message({kind:"clock",clock})).primary.video_id,clock.video_id);
   const child={...page,frameId:4},clock2={...clock,video_id:"22222222-2222-4222-8222-222222222222",area:400};
   assert.equal((await message({kind:"clock",clock:clock2},child)).primary.video_id,clock2.video_id);assert(sent.length>=2);
   assert.equal((await message({kind:"clock",clock:{...clock,time:-1}})).ok,false);
   assert.equal((await message({kind:"forget"},popup)).ok,true);assert.equal((await message({kind:"bridge",action:"lectures"})).ok,false);
-  const manifest=JSON.parse(fs.readFileSync(path.join(directory,"manifest.json")));assert.deepEqual(manifest.permissions,["storage"]);assert(!manifest.externally_connectable.ids);assert(!JSON.stringify(manifest).includes("<all_urls>"));
-  const content=fs.readFileSync(path.join(directory,"content.js"),"utf8");
+  const manifest=JSON.parse(fs.readFileSync(path.join(directory,"manifest.json")));assert.deepEqual(manifest.permissions,["storage","activeTab"]);assert(!manifest.externally_connectable.ids);assert(!JSON.stringify(manifest).includes("<all_urls>"));
+  const loaded=manifest.content_scripts.flatMap(s=>s.js);assert(loaded.includes("board.js")&&loaded.includes("board_map.js"));assert(!loaded.includes("snapshots.js")&&!loaded.includes("direct_video.js"));
+  const content=fs.readFileSync(path.join(directory,"board.js"),"utf8");
   for(const forbidden of [/document\.cookie/,/\.currentSrc\b/,/video\.src\b/,/localStorage/,/postMessage\(/])assert(!forbidden.test(content),"unexpected sensitive access: "+forbidden);
-  assert(content.includes('mode:"closed"'));assert(content.includes("trust:false"));assert(content.includes('removeEventListener("seeked"'));
+  assert(content.includes("mode:'closed'"));assert(content.includes("trust:false"));assert(!content.includes('videoAnalyze'));
   console.log("PASS companion worker: scoped pairing/nonces/expiry, no token exposure to content, fixed local routes, sender checks, bounded clock election and public asset permissions. DOM/fullscreen acceptance is separate.");
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

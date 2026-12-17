@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的笔记 · MathPath</title>
+<link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/research.css"><link rel="stylesheet" href="/static/vendor/katex/katex.min.css"><link rel="stylesheet" href="/static/existing_notes.css">
+<script defer src="/static/vendor/katex/katex.min.js"></script><script defer src="/static/vendor/katex/auto-render.min.js"></script><script defer src="/static/existing_notes.js"></script></head>
+<body><main class="shelf"><a class="back" href="/">← MathPath</a><header><h1>我的笔记</h1><label class="file-button">加入笔记<input id="files" type="file" multiple accept=".md,.tex,.txt,.docx,.pdf"></label></header>
+<p id="source"></p><details id="folders"><summary>关联已有文件夹</summary><div id="linked"></div><form id="folder-form"><label>文件夹<input name="directory" id="directory" required placeholder="本机笔记文件夹路径"></label><button type="button" id="pick" hidden>选择文件夹</button><button>关联文件夹</button></form></details>
+<div class="shelf-grid"><section><input id="filter" type="search" aria-label="查找笔记或课程" placeholder="查找笔记或课程"><div id="list"></div></section><article id="reader" hidden><h2 id="title"></h2><p id="course"></p><div id="actions"></div><p id="body"></p>
+<form id="ask"><label>问这篇笔记<input id="question" maxlength="2000" required placeholder="这一步用了什么条件？"></label><button>提问</button></form><small>提问时会向当前模型发送问题和笔记开头最多两万字。</small><div id="answer"></div></article></div>
+<p id="message" role="status"></p></main></body></html>

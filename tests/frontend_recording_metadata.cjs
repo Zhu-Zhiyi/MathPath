@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const ctx=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(__dirname,'../browser-extension/mathpath-canvas/recording_metadata.js'),'utf8'),ctx);const h=ctx.MathPathRecording;
+const value=h.parse('算法设计与分析\n2026-11-11 17:55~18:50\n问题反馈','课堂实录');
+assert.equal(value.label,'2026-11-11_17-55_18-50_算法设计与分析');assert(value.named);
+assert.equal(h.parse('','课堂实录').named,false,'missing recording labels are never guessed');assert.equal(h.parse('','代数').label,'代数');
+assert.equal(h.parse('代数/几何\n2026年9月2日 8:00—8:50').label,'2026-09-02_08-00_08-50_代数_几何');
+const header={innerText:'算法设计与分析\n2026-11-11 17:55~18:50',querySelectorAll:()=>[]};
+const entry=(text,visible=true)=>({textContent:text,children:[],getBoundingClientRect:()=>({width:visible?120:0,height:visible?40:0})});
+const first=entry('第10周 第1节\n2026-11-11 17:55~18:50'),second=entry('第10周 第2节\n2026-11-11 19:00~19:45');
+const container=entry(first.textContent+second.textContent);container.children=[first,second];
+const doc={title:'课堂实录',querySelector:()=>header,querySelectorAll:()=>[container,second,first,entry(first.textContent),entry('第9周 第1节\n2026-11-10 17:55~18:50'),entry('第10周 第3节\n2026-11-11 20:00~20:45',false)]};
+const rows=h.candidates(doc);assert.equal(rows.length,2);assert.equal(rows[0].element,first);assert.equal(rows[1].element,second);assert.equal(rows[1].label,'2026-11-11_19-00_19-45_算法设计与分析');
+console.log('PASS recording labels: source date/course names, safe fallback, visible same-day deduplicated entries and chronological order.');

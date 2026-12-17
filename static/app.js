@@ -144,6 +144,7 @@ const ui = {
   message: document.getElementById("plan-message"),
   count: document.getElementById("known-count"),
   ready: document.getElementById("ready-list"),
+  routeExplanation: document.getElementById("route-explanation"),
   empty: document.getElementById("empty-message"),
   neutralLegend: document.getElementById("neutral-legend"),
   routeLegend: document.getElementById("route-legend"),
@@ -166,6 +167,8 @@ const ui = {
   lessonPrevious: document.getElementById("lesson-previous"),
   lessonNext: document.getElementById("lesson-next"),
   lessonSource: document.getElementById("lesson-source"),
+  lessonContext: document.getElementById("lesson-context"),
+  lessonContextText: document.getElementById("lesson-context-text"),
   lessonStatus: document.getElementById("lesson-status"),
   lessonError: document.getElementById("lesson-error"),
   lessonErrorText: document.getElementById("lesson-error-text"),
@@ -235,6 +238,9 @@ let chatSending = false;
 let chatController = null;
 let chatRequestVersion = 0;
 let chatEphemeralTurns = [];
+let chatFreeMode = false;
+let chatFreeTurns = [];
+const chatModeDrafts={context:"",free:""};
 let chatContextChosen = false;
 let chatPendingQuestion = null;
 let chatUnresolvedCandidate = null;
@@ -397,7 +403,15 @@ function uuid() {
 
 function validateChatTurn(value, ids = new Set(graph?.nodes.map(node => node.id) || [])) {
   const candidate = value && value.answer_status === undefined ? { ...value, answer_status: "answered" } : value;
-  requireExactFields(candidate, ["id", "node_id", "question", "response", "source", "review_required", "created_at", "answer_status"]);
+  const correction = candidate?.correction;
+  if (correction != null) {
+    requireExactFields(correction, ["kind", "quote", "reason", "repair"]);
+    if (!["invalid", "gap", "imprecise"].includes(correction.kind) || candidate.source !== "model_candidate" ||
+        !["quote", "reason", "repair"].every(key => typeof correction[key] === "string" && correction[key].trim() && correction[key].length <= (key === "quote" ? 500 : 900)) ||
+        !candidate.question?.includes(correction.quote)) throw new Error("invalid-correction");
+  }
+  requireExactFields(candidate, ["id", "node_id", "question", "response", "source", "review_required", "created_at", "answer_status",
+    ...("correction" in (candidate || {}) ? ["correction"] : [])]);
   value = candidate;
   if (typeof value.id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value.id) ||
     (value.node_id !== null && !ids.has(value.node_id)) ||
@@ -406,7 +420,7 @@ function validateChatTurn(value, ids = new Set(graph?.nodes.map(node => node.id)
     !["local_reference", "model_candidate"].includes(value.source) || value.review_required !== true || !["answered", "uncertain", "unanswered"].includes(value.answer_status) ||
     typeof value.created_at !== "string" || !/(?:Z|[+-]\d{2}:\d{2})$/.test(value.created_at) || !Number.isFinite(Date.parse(value.created_at))) throw new Error("invalid-workspace");
   return { id: value.id, node_id: value.node_id, question: value.question, response: value.response,
-    source: value.source, review_required: true, answer_status: value.answer_status, created_at: value.created_at };
+    source: value.source, review_required: true, answer_status: value.answer_status, created_at: value.created_at, ...(correction ? {correction} : {}) };
 }
 
 function chatViewport() {
@@ -454,7 +468,7 @@ function syncChatVisibility() {
   if (chatOpened && !suspended) positionChatWindow();
 }
 
-function chatTurns() { return currentHistory ? studyState.chat_turns : chatEphemeralTurns; }
+function chatTurns() { if(chatFreeMode)return chatFreeTurns;return currentHistory ? studyState.chat_turns : chatEphemeralTurns; }
 
 function chatRecentTurns(turns = chatTurns()) {
   const recent = []; let size = 0;
@@ -467,6 +481,10 @@ function chatRecentTurns(turns = chatTurns()) {
 }
 
 function renderChatContext() {
+  document.getElementById('chat-mode-current')?.setAttribute('aria-pressed',String(!chatFreeMode));document.getElementById('chat-mode-free')?.setAttribute('aria-pressed',String(chatFreeMode));
+  if(ui.chatContext.parentElement)ui.chatContext.parentElement.hidden=chatFreeMode;
+  if(chatFreeMode){ui.chatContextNote.textContent='自由提问：不附带当前课程、知识点或学习记录；仅使用本次自由对话。';return;}
+
   const previous = ui.chatContext.value;
   ui.chatContext.replaceChildren();
   const goal = document.createElement("option"); goal.value = ""; goal.textContent = graph ? "当前学习目标" : "自由提问（未关联学习图）"; ui.chatContext.append(goal);
@@ -477,6 +495,8 @@ function renderChatContext() {
 }
 
 function renderChatMode() {
+  if(chatFreeMode){ui.chatModeNote.textContent=ui.chatUseModel.checked?'发送问题和本次自由对话的最近 10 轮给所选模型；不发送学习图或课程历史。自由对话在当前窗口暂存。':'自由提问需要模型生成新回答；本地参考模式不会调用模型。';return;}
+
   ui.chatModeNote.textContent = ui.chatUseModel.checked
     ? "发送后使用当前模型，消耗相应额度。发送问题、当前图、所选已载入卡片，以及最多最近 10 轮对话；较长对话会减少上下文。不会发送其他项目。"
     : "本地参考模式：只对照当前已有内容，不生成针对新问题的模型回答；不会调用模型。";
@@ -488,7 +508,7 @@ function renderChatMessages() {
   if (!turns.length && !chatPendingQuestion) {
     const empty = document.createElement("div"); empty.className = "chat-empty";
     const heading = document.createElement("strong"); heading.textContent = "问题可以从一句困惑开始";
-    const p = document.createElement("p"); p.textContent = "写下不懂的符号、缺少理由的一步，或请我用更简单的例子解释。也可以切到本地参考模式。";
+    const p = document.createElement("p"); p.textContent = chatFreeMode ? "可以聊新的数学问题，也可以询问其他话题。选择模型后发送，不限于当前学习内容。" : "写下不懂的符号、缺少理由的一步，或请我用更简单的例子解释。也可以切到本地参考模式。";
     empty.append(heading, p); ui.chatMessages.append(empty);
   }
   for (const turn of turns) {
@@ -515,6 +535,7 @@ function renderChatMessages() {
 }
 
 function renderChatControls() {
+  for(const id of ['chat-mode-current','chat-mode-free'])if(document.getElementById(id))document.getElementById(id).disabled=chatSending;
   const limit = chatTurns().length >= 100;
   ui.chatSend.disabled = chatSending || historySwitching || limit;
   ui.chatSend.textContent = chatSending ? "等待回复…" : "发送问题";
@@ -544,6 +565,7 @@ function cancelChatQuestion(message = "已停止等待。问题保留，可明�
 }
 
 function resetChatForHistory() {
+  if(chatFreeMode){renderChatContext();return;}
   cancelChatQuestion("已切换学习记录，没有自动发送问题。");
   ui.chatQuestion.value = ""; ui.chatContext.value = ""; chatContextChosen = false; chatEphemeralTurns = []; chatUnresolvedCandidate = null; ui.chatKeepProblem.hidden = true;
   clearChatScope();
@@ -597,25 +619,26 @@ function renderChatScope(value) {
 }
 
 async function sendChatQuestion() {
+  const selectedModelHeaders=window.MathPathModels?.headers("chat")||{};
   if (chatSending || historySwitching) return;
   const question = ui.chatQuestion.value.trim();
   if (!question || question.length > 6000) { ui.chatStatus.textContent = "请写下 1 至 6000 字符的问题。"; ui.chatQuestion.focus(); return; }
   if (chatTurns().length >= 100) { renderChatControls(); return; }
-  const nodeId = graph && nodeById.has(ui.chatContext.value) ? ui.chatContext.value : null;
-  const submittedGraph = graph; const recordId = currentHistory?.id || null; const epoch = historyEpoch;
+  const free=chatFreeMode;const nodeId = !free && graph && nodeById.has(ui.chatContext.value) ? ui.chatContext.value : null;
+  const submittedGraph = free?null:graph; const recordId = free?null:currentHistory?.id || null; const epoch = historyEpoch;
   const version = ++chatRequestVersion; const useModel = ui.chatUseModel.checked;
   const turns = chatRecentTurns().map(turn => ({ ...turn }));
   const cachedLesson = nodeId ? lessonCache.get(nodeId)?.lesson || studyState.lessons[nodeId] || null : null;
   const controller = new AbortController(); chatController = controller; let timedOut = false;
   const timer = setTimeout(() => { timedOut = true; controller.abort(); }, useModel ? 150000 : 20000);
-  const current = () => version === chatRequestVersion && epoch === historyEpoch && submittedGraph === graph && recordId === (currentHistory?.id || null);
+  const current = () => version === chatRequestVersion && free===chatFreeMode && (free || epoch === historyEpoch && submittedGraph === graph && recordId === (currentHistory?.id || null));
   const unresolvedSnapshot = problemSnapshot(question, "", nodeId);
   chatUnresolvedCandidate = null; ui.chatKeepProblem.hidden = true;
   chatSending = true; chatPendingQuestion = { question, node_id: nodeId }; renderChatControls(); renderChatMessages();
   ui.chatStatus.textContent = useModel ? "正在请求当前模型。关闭或折叠窗口不会自动重试。" : "正在读取本地已有参考…";
   let scopePhase = false;
   try {
-    if (question.length <= 5000 && question !== chatScopeApproved) {
+    if (!free && question.length <= 5000 && question !== chatScopeApproved) {
       scopePhase = true; ui.chatStatus.textContent = "先检查问题范围，这一步不调用模型。";
       const scoped = await fetch("/study/scope", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text: question, mode: studyModeForModel() }) });
       if (!scoped.ok) throw new Error("scope-unavailable"); const choices = validateScope(await scoped.json(), question);
@@ -625,8 +648,8 @@ async function sendChatQuestion() {
       scopePhase = false;
     }
     clearChatScope(); ui.chatStatus.textContent = useModel ? "正在请求当前模型。关闭或折叠窗口不会自动重试。" : "正在读取本地已有参考…";
-    const response = await fetch("/study/chat", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
-      body: JSON.stringify({ graph: submittedGraph, history_id: recordId, node_id: nodeId, question, lesson: cachedLesson, turns, use_model: useModel }) });
+    const response = await fetch("/study/chat", { method: "POST", headers: { "Content-Type": "application/json", ...(useModel?selectedModelHeaders:{}) }, signal: controller.signal,
+      body: JSON.stringify({ graph: submittedGraph, history_id: recordId, node_id: nodeId, question, lesson: cachedLesson, turns, use_model: useModel, ...(free?{context_mode:"free"}:{}) }) });
     if (!response.ok) {
       const error = new Error("chat-unavailable");
       try { const payload = await response.json(); if (typeof payload.problem_id === "string" && isLibraryId(payload.problem_id)) error.problemSaved = true; error.problemSaveFailed = payload.problem_save_failed === true; } catch { /* Network/old-host failures can still be manually recorded. */ }
@@ -634,12 +657,17 @@ async function sendChatQuestion() {
     }
     const result = await response.json();
     if (!current()) return;
-    requireExactFields(result, ["response", "source", "review_required", "answer_status", "problem_id", "problem_save_failed"]);
+    requireExactFields(result, ["response", "source", "review_required", "answer_status", "problem_id", "problem_save_failed", ...("correction" in result ? ["correction"] : [])]);
     if ((result.problem_id !== null && !isLibraryId(result.problem_id)) || typeof result.problem_save_failed !== "boolean") throw new Error("invalid-chat");
-    const turn = validateChatTurn({ response: result.response, source: result.source, review_required: result.review_required, answer_status: result.answer_status, id: uuid(), node_id: nodeId, question, created_at: new Date().toISOString() }, new Set(submittedGraph?.nodes.map(node => node.id) || []));
+    const turn = validateChatTurn({ correction: result.correction, response: result.response, source: result.source, review_required: result.review_required, answer_status: result.answer_status, id: uuid(), node_id: nodeId, question, created_at: new Date().toISOString() }, new Set(submittedGraph?.nodes.map(node => node.id) || []));
     const queueNotice = result.problem_id ? " 问题已记入“未解决问题”，需你手动确认解决。" : result.answer_status !== "answered" || result.problem_save_failed ? " 问题未能自动记入未解决列表，可点下方按钮保存。" : "";
     if (!result.problem_id && (result.answer_status !== "answered" || result.problem_save_failed)) { chatUnresolvedCandidate = { ...unresolvedSnapshot, response: turn.response }; ui.chatKeepProblem.hidden = false; }
     chatTurns().push(turn); chatPendingQuestion = null;
+    if (recordId && turn.correction) {
+      renderReviews();
+      if (activeLessonId) renderEvidence();
+      if (viewMode === "graph") renderGraph();
+    }
     if (ui.chatQuestion.value.trim() === question) ui.chatQuestion.value = "";
     renderChatMessages();
     if (recordId) {
@@ -687,6 +715,7 @@ function validateHistoryRecord(value) {
 function isLibraryId(value) { return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value); }
 
 function problemSnapshot(question, response, nodeId) {
+  if(chatFreeMode)return {history_id:null,node_id:null,goal:"自由提问",node_label:"",question,response,reason:"user_marked"};
   return { history_id: currentHistory?.id || null, node_id: nodeId, goal: (currentHistory?.goal || graph?.study_plan?.objective || nodeById.get(graph?.target_id)?.label || "自由提问").slice(0, 5000),
     node_label: (nodeById.get(nodeId)?.label || "").slice(0, 300), question, response, reason: "user_marked" };
 }
@@ -863,7 +892,7 @@ async function flushHistory() {
 }
 
 function invalidateHistoryWork() {
-  if (chatSending) cancelChatQuestion("正在切换学习内容。问题保留；已发出的模型请求可能仍消耗额度。");
+  if (chatSending && !chatFreeMode) cancelChatQuestion("正在切换学习内容。问题保留；已发出的模型请求可能仍消耗额度。");
   ++historyEpoch;
   ++studyTaskVersion;
   ++learningFeedbackVersion;
@@ -902,7 +931,7 @@ function installHistory(record, restored = true) {
 
 async function openHistory(id, bypassConflict = false) {
   if (historySwitching || libraryActionBusy) return;
-  if (chatSending) cancelChatQuestion("正在切换学习记录。问题保留；没有自动重发。");
+  if (chatSending && !chatFreeMode) cancelChatQuestion("正在切换学习记录。问题保留；没有自动重发。");
   historySwitching = true;
   try {
     if (!bypassConflict) await flushHistory();
@@ -922,7 +951,7 @@ async function createHistoryForGraph(value, states, source, goal, restoredState 
   const payload = { title: (goal.trim() || checkedGraph.nodes.find(node => node.id === checkedGraph.target_id).label).slice(0, 100),
     goal: goal.slice(0, 5000), graph: checkedGraph, state: validateStudyState(state, checkedGraph), project_id: projectFilter === "all" || projectFilter === "unclassified" ? null : projectFilter };
   if (migrationKey) payload.migration_key = migrationKey;
-  if (chatSending) cancelChatQuestion("正在创建学习记录。问题保留；没有自动重发。");
+  if (chatSending && !chatFreeMode) cancelChatQuestion("正在创建学习记录。问题保留；没有自动重发。");
   historySwitching = true;
   const previousInert = ui.workspace.inert;
   ui.workspace.inert = true;
@@ -1266,6 +1295,7 @@ function validateFeedback(value) {
 }
 
 function mathText(element, value) {
+  if(window.MathPathDocument){window.MathPathDocument.render(element,plainText(value,24000));return;}
   element.textContent = plainText(value, 12000);
   if (!window.katex || typeof window.katex.render !== "function") return;
   const source = element.textContent;
@@ -1336,7 +1366,7 @@ function recordAttempt(task, answer, hintLevel, feedback = null, outcome = null)
     studyState.reviews[task.node_id] = { due_at: new Date(Date.now() + (finalOutcome === "incorrect" ? 600000 : interval * 86400000)).toISOString(), interval_days: interval,
       last_attempt_at: attempt.created_at, streak };
   }
-  saveWorkspace(); renderEvidence(); renderReviews();
+  saveWorkspace(); renderEvidence(); renderReviews(); if (viewMode === "graph") renderGraph();
   return attempt;
 }
 
@@ -1347,6 +1377,13 @@ function renderEvidence() {
   const hinted = attempts.filter(item => item.outcome === "hinted").length;
   const unresolved = attempts.filter(item => ["incorrect", "ungraded"].includes(item.outcome)).length;
   ui.learningEvidence.textContent = attempts.length ? `保存 ${attempts.length} 次记录：独立完成 ${independent} 次；借助提示 ${hinted} 次；尚需自检或继续练习 ${unresolved} 次。` : "还没有保存的作答记录。";
+  const related = reasoningRecords().filter(entry => entry.node === activeLessonId);
+  const reminder = document.getElementById("lesson-correction");
+  if (reminder) {
+    reminder.hidden = !related.length;
+    if (related.length) mathText(document.getElementById("lesson-correction-text"),
+      related[0].answer + "\n\n" + related[0].reason + "\n\n" + related[0].repair);
+  }
   ui.attemptHistory.replaceChildren();
   for (const attempt of [...attempts].reverse()) {
     const details = document.createElement("details"); details.className = "attempt-history-item";
@@ -1366,7 +1403,55 @@ function renderEvidence() {
   }
 }
 
+function reasoningRecords() {
+  const entries = [];
+  for (const turn of studyState.chat_turns) {
+    const item = turn.correction;
+    if (!item) continue;
+    const kinds = {invalid: "推理不成立", gap: "论证缺步", imprecise: "表述需澄清"};
+    entries.push({node: turn.node_id, date: turn.created_at, kind: kinds[item.kind], tentative: true,
+      question: turn.question, answer: item.quote, reason: item.reason, repair: item.repair});
+  }
+  for (const attempt of studyState.attempts) {
+    const fb = attempt.feedback;
+    if (!fb || !["incorrect", "partial"].includes(fb.outcome) || fb.source === "local_reference") continue;
+    const task = attempt.task;
+    const answer = task?.format === "choice" ? task.options[Number(attempt.answer)] : attempt.answer;
+    entries.push({node: attempt.node_id, date: attempt.created_at, kind: fb.outcome === "partial" ? "论证待补" : "作答需订正",
+      tentative: fb.review_required, question: task?.question || "旧练习", answer: answer || attempt.answer,
+      reason: [fb.summary, ...fb.steps.filter(s => s.status === "missing").map(s => s.comment)].join("\n"),
+      repair: fb.next_hint || fb.reference_answer});
+  }
+  return entries.sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
+function renderCorrections() {
+  const panel = document.getElementById("correction-archive");
+  const list = document.getElementById("correction-list");
+  if (!panel || !list) return;
+  list.replaceChildren();
+  const entries = graph ? reasoningRecords() : [];
+  panel.hidden = entries.length === 0;
+  document.getElementById("correction-count").textContent = "错在哪里 · " + entries.length + " 条";
+  for (const entry of entries) {
+    const row = document.createElement("details");
+    const head = document.createElement("summary");
+    const label = nodeById.get(entry.node)?.label || "当前学习目标";
+    head.textContent = label + " · " + entry.kind + (entry.tentative ? "（待核对）" : "");
+    row.append(head);
+    for (const [prefix, text] of [["当时的问题", entry.question], ["我的原话", entry.answer], ["依据", entry.reason], ["可以这样修正", entry.repair]]) {
+      const p = document.createElement("p"); mathText(p, prefix + "：" + text); row.append(p);
+    }
+    if (entry.node) {
+      const back = document.createElement("button"); back.type = "button"; back.className = "text-button";
+      back.textContent = "回到这个知识点"; back.onclick = () => openLesson(entry.node, back); row.append(back);
+    }
+    list.append(row);
+  }
+}
+
 function renderReviews() {
+  renderCorrections();
   ui.reviewList.replaceChildren();
   if (!graph) return;
   const reviews = Object.entries(studyState.reviews).filter(([id]) => nodeById.has(id)).sort((a, b) => Date.parse(a[1].due_at) - Date.parse(b[1].due_at));
@@ -1497,7 +1582,7 @@ function renderTasks(container, tasks) {
       if (!answer) { feedbackElement.textContent = "请先写下回答或选择答案，可以写“不确定”。"; return; }
       view.busy = true; submit.disabled = true; feedbackElement.textContent = useModel.checked ? "正在请求模型检查，请稍候…" : "正在保存并获取本地参考…";
       try {
-        const response = await fetch("/study/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+        const response = await fetch("/study/feedback", { method: "POST", headers: { "Content-Type": "application/json", ...(window.MathPathModels?.headers("study")||{}) },
           body: JSON.stringify({ graph: view.graph, node_id: task.node_id, task_id: task.id, answer, hint_level: view.hintLevel, lesson: lessonCache.get(task.node_id)?.lesson || null, use_model: useModel.checked }) });
         if (!response.ok) throw new Error("feedback-unavailable");
         const feedback = validateFeedback(await response.json());
@@ -1524,7 +1609,7 @@ async function loadStudyTasks(container, kind, id = null) {
   const token = uuid(); container.setAttribute("data-task-request", token);
   container.hidden = false; container.textContent = "正在准备本地练习，无需调用模型…";
   try {
-    const response = await fetch("/study/tasks", { method: "POST", headers: { "Content-Type": "application/json" },
+    const response = await fetch("/study/tasks", { method: "POST", headers: { "Content-Type": "application/json", ...(window.MathPathModels?.headers("study")||{}) },
       body: JSON.stringify({ graph: submittedGraph, node_id: id, kind, lesson: id ? lessonCache.get(id)?.lesson || null : null }) });
     if (!response.ok) throw new Error("tasks-unavailable");
     const value = await response.json();
@@ -1553,15 +1638,17 @@ function renderTargetedHelp() {
       const question = ui.targetedHelpInput.value.trim() || label;
       button.disabled = true; ui.targetedHelpResult.textContent = modelCheck.checked ? "正在请求模型解释…" : "正在读取本地相关参考…";
       try {
-        const response = await fetch("/study/help", { method: "POST", headers: { "Content-Type": "application/json" },
+        const response = await fetch("/study/help", { method: "POST", headers: { "Content-Type": "application/json", ...(window.MathPathModels?.headers("study")||{}) },
           body: JSON.stringify({ graph: submittedGraph, node_id: id, action, question, lesson: entry.lesson, use_model: modelCheck.checked }) });
         if (!response.ok) throw new Error("help-unavailable");
         const value = await response.json();
         if (epoch !== historyEpoch || submittedGraph !== graph || id !== activeLessonId || version !== learningFeedbackVersion) return;
         if (!value || typeof value.response !== "string" || !["local_reference", "model_candidate"].includes(value.source) || typeof value.review_required !== "boolean") throw new Error("invalid-help");
         mathText(ui.targetedHelpResult, `${value.source === "model_candidate" ? "模型解释，请核对" : "当前卡片的本地参考"}：\n${value.response}`);
-        studyState.notes[id] = `${studyState.notes[id] || ""}\n[${label}] ${question}\n${value.response}`.trim().slice(0, 6000);
-        ui.lessonNotes.value = studyState.notes[id]; saveWorkspace();
+        // Append to the notes only when it fits; truncating would silently drop this reply.
+        const appended = `${studyState.notes[id] || ""}\n[${label}] ${question}\n${value.response}`.trim();
+        if (appended.length <= 6000) { studyState.notes[id] = appended; ui.lessonNotes.value = appended; saveWorkspace(); }
+        else { const full = document.createElement("p"); full.className = "study-note"; full.textContent = "“我的理解与疑问”已接近 6000 字上限，这次解释没有写入笔记。整理笔记后可再次请求。"; ui.targetedHelpResult.append(full); }
       } catch { if (epoch === historyEpoch && id === activeLessonId && version === learningFeedbackVersion) ui.targetedHelpResult.textContent = "解释未完成。问题仍在输入框中，可以明确选择后重试。"; }
       finally { button.disabled = false; }
     }); ui.targetedHelpActions.append(button);
@@ -1599,7 +1686,8 @@ function renderInteractiveHomology() {
 }
 
 const measure = document.createElement("canvas").getContext("2d");
-measure.font = '16px "Microsoft YaHei", "PingFang SC", system-ui, sans-serif';
+// Must match --font-sans in theme.css so node labels wrap where they render.
+measure.font = '16px "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif';
 
 function svgElement(tag, attributes = {}, text) {
   const element = document.createElementNS(SVG_NS, tag);
@@ -1623,7 +1711,7 @@ function validateModelSettings(value) {
 
 function modelSettingsLabel(settings = modelSettings) {
   if (!settings) return "使用本机已保存的配置，打开设置可查看。";
-  if (settings.provider === "chatgpt") return "ChatGPT 授权";
+  if (settings.provider === "chatgpt") return "ChatGPT 授权" + (settings.model && settings.model !== DEEPSEEK_PRESET.model ? ` · ${settings.model}` : " · 尚未选择具体模型");
   const host = settings.base_url.match(/^https?:\/\/([^/]+)/i)?.[1] || settings.base_url;
   if (modelPresetMatches(settings)) return `DeepSeek（交大平台） · ${settings.model}`;
   return `自定义 API · ${settings.model} · ${host}`;
@@ -1642,6 +1730,8 @@ function modelPresetMatches(settings) {
 }
 
 function modelSettingsCanReuseApiKey() {
+  const scoped = window.MathPathModels?.canReuseKey?.();
+  if (typeof scoped === "boolean") return scoped;
   return Boolean(modelSettings?.has_api_key && modelApiDestination(ui.modelBaseUrl.value) &&
     modelApiDestination(ui.modelBaseUrl.value) === modelApiDestination(modelSettings.base_url));
 }
@@ -1659,6 +1749,9 @@ function renderModelApiKeyRequirement() {
 }
 
 function renderModelProviderStatus() {
+  const missingKey = modelSettings?.provider === "api" && !modelSettings.has_api_key;
+  ui.modelProviderStatus.setAttribute("data-state", modelSettingsSaving || !modelSettings ? "pending"
+    : modelSettingsNeedsReload || missingKey ? "warning" : "ready");
   ui.modelProviderStatus.textContent = modelSettingsSaving
     ? "模型配置正在保存。关闭设置不会取消已提交的保存。"
     : modelSettingsNeedsReload
@@ -1669,7 +1762,8 @@ function renderModelProviderStatus() {
     : modelSettingsNeedsReload ? "保存结果尚未确认，请重新读取本机配置后再使用。"
     : modelSettings ? modelSettings.provider === "api" && !modelSettings.has_api_key
       ? `当前配置：${modelSettingsLabel()}。尚未配置密钥，请在下方填写并保存。`
-      : `已保存并生效：${modelSettingsLabel()}` : "本机配置尚未读取。";
+      : `已保存默认连接：${modelSettingsLabel()}` : "本机配置尚未读取。";
+  window.MathPathModels?.renderStatus();
 }
 
 function setModelSettingsMessage(message = "", error = "") {
@@ -1722,6 +1816,7 @@ function renderModelSettingsControls() {
   renderModelProviderStatus();
   renderModelApiKeyRequirement();
   renderChatgptLogin();
+  if(typeof CustomEvent==="function")window.dispatchEvent(new CustomEvent("mathpath-model-settings-rendered"));
 }
 
 function chatgptSettingsVisible() {
@@ -1875,6 +1970,7 @@ async function loadModelSettings() {
     modelSettings = next;
     modelSettingsNeedsReload = false;
     fillModelSettingsForm();
+    window.MathPathModels?.defaultLoaded?.(next);
     setModelSettingsMessage("配置已读取。保存不会测试连接。");
   } catch (error) {
     if (version !== modelSettingsLoadVersion || ui.modelSettingsOverlay.hidden) return;
@@ -1907,13 +2003,14 @@ function openModelSettings(opener = document.activeElement) {
     sibling.inert = true;
   }
   syncChatVisibility();
-  fillModelSettingsForm();
+  if (window.MathPathModels?.openEditor) window.MathPathModels.openEditor();
+  else fillModelSettingsForm();
   ui.modelSettingsClose.focus({ preventScroll: true });
-  if (modelSettingsSaving || modelSettingsTesting) {
-    setModelSettingsMessage(modelSettingsSaving
+  if (modelSettingsSaving || modelSettingsTesting || window.MathPathModels?.isSaving?.()) {
+    setModelSettingsMessage((modelSettingsSaving || window.MathPathModels?.isSaving?.())
       ? "配置仍在保存中。关闭设置不会取消已提交的保存。"
       : "测试仍在进行中，已经向已保存的平台发送请求，可能计费。");
-  } else if (!modelSettings || modelSettingsNeedsReload) loadModelSettings();
+  } else if (window.MathPathModels || !modelSettings || modelSettingsNeedsReload) loadModelSettings();
   if (modelSettings && !modelSettingsNeedsReload && chatgptSettingsVisible()) readChatgptStatus();
 }
 
@@ -1962,6 +2059,11 @@ function handleModelSettingsKeyboard(event) {
 }
 
 function invalidateModelContent() {
+  if(window.MathPathModels){
+    lessonCache.clear();
+    ui.generationMessage.textContent=graphLoading?"连接已更新；当前生成继续使用发起时的模型。":"连接已更新；之后的新请求使用所选配置，已有内容保留。";
+    return;
+  }
   closeLesson(false);
   lessonCache.clear();
   ++graphRequestVersion;
@@ -2009,6 +2111,7 @@ async function saveModelSettings(clearKey = false) {
     receivedSuccess = true;
     modelSettings = validateModelSettings(await response.json());
     modelSettingsNeedsReload = false;
+    window.MathPathModels?.defaultSaved?.(modelSettings);
     invalidateModelContent();
     fillModelSettingsForm();
     setModelSettingsMessage(clearKey
@@ -2627,15 +2730,18 @@ function renderGraph() {
   const selected = new Set(plan?.selected_ids || []);
   const selectedGroups = new Map((plan?.selected_groups || []).map(item => [item.node_id, item.group_index]));
   const planningKnown = new Set(plan?.planning_known_ids || plan?.known_ids || []);
+  const toRevisit = new Set(reasoningRecords().map(entry => entry.node));
+  const practiced = new Set(studyState.attempts.filter(item => item.feedback || item.outcome === "independent" || item.outcome === "hinted").map(item => item.node_id));
   const svg = svgElement("svg", {
     width: layout.width, height: layout.height,
     viewBox: `0 0 ${layout.width} ${layout.height}`,
     "aria-label": "当前学习目标的先修依赖图",
   });
   const defs = svgElement("defs");
-  for (const [id, color] of [["arrow-default", "#becbbf"], ["arrow-satisfied", "#64a77d"], ["arrow-route", "#527a68"]]) {
+  // Arrow colors come from CSS classes so they follow the light / dark theme.
+  for (const id of ["arrow-default", "arrow-satisfied", "arrow-route"]) {
     const marker = svgElement("marker", { id, markerWidth: 7, markerHeight: 7, refX: 6, refY: 3.5, orient: "auto", markerUnits: "strokeWidth" });
-    marker.append(svgElement("path", { d: "M 0 0 L 7 3.5 L 0 7 z", fill: color }));
+    marker.append(svgElement("path", { d: "M 0 0 L 7 3.5 L 0 7 z", class: id }));
     defs.append(marker);
   }
   svg.append(defs);
@@ -2679,7 +2785,8 @@ function renderGraph() {
     });
     group.append(svgElement("title", {}, numberedNodeLabel(item.node.id)));
     group.append(svgElement("rect", { width: 320, height: item.height, rx: 12, class: "node-card" }));
-    group.append(svgElement("text", { x: 18, y: 26, class: "node-status" }, state.label));
+    group.append(svgElement("circle", { cx: 22, cy: 21.5, r: 4, class: "node-dot" }));
+    group.append(svgElement("text", { x: 32, y: 26, class: "node-status" }, state.label));
     if (item.node.id === graph.target_id) {
       group.append(svgElement("text", { x: 302, y: 26, "text-anchor": "end", class: "target-tag" }, "学习目标"));
     }
@@ -2690,6 +2797,8 @@ function renderGraph() {
     if (isFocus) footer.push("建议先学");
     else if (isSelected && !plan?.completed) footer.push("推荐路线");
     if (item.node.prerequisite_sets.length === 0) footer.push("本图未列出先修");
+    if (toRevisit.has(item.node.id)) footer.push("有订正记录");
+    else if (practiced.has(item.node.id)) footer.push("有作答记录");
     if (footer.length) group.append(svgElement("text", { x: 18, y: item.height - 15, class: "node-footnote" }, footer.join(" · ")));
     group.addEventListener("click", () => openLesson(item.node.id, group));
     group.addEventListener("keydown", event => {
@@ -2854,7 +2963,9 @@ function renderSummary() {
       for (const id of plan.ready_ids) addNodeListItem(ui.allReadyList, id, false, true);
     }
   }
-  if (plan?.explanation) { const p = document.createElement("p"); p.className = "study-note route-explanation"; p.textContent = plan.explanation; ui.ready.append(p); }
+  // Kept outside the ready list: a list may only contain list items.
+  ui.routeExplanation.textContent = plan?.explanation || "";
+  ui.routeExplanation.hidden = !plan?.explanation;
 }
 
 async function requestPlan() {
@@ -2985,7 +3096,7 @@ function validateLesson(value, id) {
   if (value.node_id !== id || !["curated_example", "generated"].includes(value.source)) {
     throw new Error("invalid-lesson");
   }
-  const textLimits = { title: 120, definition: 700, intuition: 1000, example: 1200, proof_idea: 1000 };
+  const textLimits = { title: 120, definition: 2400, intuition: 1000, example: 1200, proof_idea: 2400 };
   for (const [key, maximum] of Object.entries(textLimits)) {
     if (typeof value[key] !== "string" || !value[key].trim() || Array.from(value[key]).length > maximum) {
       throw new Error("invalid-lesson");
@@ -3139,6 +3250,7 @@ function renderPrerequisites() {
     heading.textContent = `先修组 ${groupIndex + 1} · 组内全部（AND）`;
     const groupStatus = document.createElement("p");
     groupStatus.className = "prerequisite-group-status";
+    group.append(heading);
     if (node.branch_outcomes?.[groupIndex]) { const p = document.createElement("p"); p.className = "study-note"; mathText(p, `这条路线能达到：${node.branch_outcomes[groupIndex]}`); group.append(p); }
     const list = document.createElement("ul");
     list.className = "prerequisite-list";
@@ -3205,7 +3317,7 @@ function renderPrerequisites() {
       prerequisiteViews.push(view);
       list.append(row);
     }
-    group.append(heading, groupStatus, list);
+    group.append(groupStatus, list);
     ui.prerequisiteGroups.append(group);
     prerequisiteGroupViews.push({ ids, status: groupStatus, nodeId: node.id, groupIndex, element: group });
   }
@@ -3233,7 +3345,7 @@ async function requestPrerequisite(view) {
   const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 150000);
   try {
     const response = await fetch("/lesson", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json", ...(window.MathPathModels?.headers("study")||{}) },
       body: JSON.stringify({ graph: request.graph, node_id: id }), signal: controller.signal,
     });
     if (!response.ok) {
@@ -3275,6 +3387,7 @@ function syncLessonMode() {
   clearBackgroundInert();
   const opened = Boolean(activeLessonId) && !ui.lessonPanel.hidden;
   const modal = opened && narrowScreen.matches;
+  document.body.classList.toggle("document-open",opened);
   ui.workspace.classList.toggle("lesson-open", opened);
   document.body.classList.toggle("lesson-modal-open", modal);
   ui.lessonPanel.setAttribute("role", modal ? "dialog" : "region");
@@ -3433,7 +3546,7 @@ function renderExerciseFeedback(entry) {
       ? "与本卡参考答案一致。你可以自行判断是否标记这一项掌握。"
       : "与本卡参考答案不同。可以结合下面的解释再试一次，已有掌握标记保留。";
     ui.exerciseFeedback.classList.toggle("correct", correct);
-    ui.exerciseExplanation.textContent = entry.lesson.exercise.explanation;
+    mathText(ui.exerciseExplanation, entry.lesson.exercise.explanation);
   }
   updateExerciseMark();
 }
@@ -3462,6 +3575,8 @@ function setIllustrationZoom(enlarged) {
 }
 
 function clearLessonEnrichment() {
+  ui.lessonContext.hidden = true;
+  ui.lessonContextText.replaceChildren();
   for (const element of ui.illustrationSection.querySelectorAll(".interactive-homology")) element.remove();
   ui.adaptivePracticeTasks.replaceChildren();
   ui.adaptivePracticeTasks.setAttribute("data-task-request", uuid());
@@ -3536,7 +3651,7 @@ function renderFollowupExercises(exercises) {
     heading.textContent = `第 ${index + 1} 题 · ${exercise.level === "basic" ? "基础" : "进阶"}`;
     const question = document.createElement("p");
     question.className = "followup-question";
-    question.textContent = exercise.question;
+    mathText(question, exercise.question);
     item.append(heading, question);
     for (const [key, label] of [["hint", "提示"], ["answer", "参考答案"]]) {
       const details = document.createElement("details");
@@ -3544,7 +3659,7 @@ function renderFollowupExercises(exercises) {
       const summary = document.createElement("summary");
       summary.textContent = label;
       const content = document.createElement("p");
-      content.textContent = exercise[key];
+      mathText(content, exercise[key]);
       details.append(summary, content);
       item.append(details);
     }
@@ -3563,9 +3678,11 @@ function renderLesson(entry) {
     ? "已审核的离线样例学习卡 · 无需调用模型"
     : "模型生成的学习卡 · 数学内容与参考答案需要核对";
   ui.lessonSource.classList.toggle("generated", lesson.source === "generated");
-  if (lesson.math_context) ui.lessonSource.textContent += ` · 数学约定：${lesson.math_context}`;
+  ui.lessonContext.hidden = !lesson.math_context;
+  if (lesson.math_context) mathText(ui.lessonContextText, lesson.math_context);
   ui.lessonStatus.textContent = "学习卡将保存在本机历史中，再次打开会直接恢复。";
   mathText(ui.lessonDefinition, lesson.definition);
+  const heading=document.querySelector("#lesson-definition-section > summary");if(heading)heading.textContent=/^定理/.test(lesson.definition)?"定理":/^(命题|说明)/.test(lesson.definition)?"命题与陈述":"定义";
   mathText(ui.lessonIntuition, lesson.intuition);
   renderIllustration(lesson.illustration);
   renderInteractiveHomology();
@@ -3575,7 +3692,7 @@ function renderLesson(entry) {
   document.getElementById("lesson-definition-section").open = !state.definition;
   document.getElementById("lesson-intuition-section").open = !state.intuition;
   document.getElementById("lesson-example-section").open = !state.application;
-  ui.exerciseQuestion.textContent = lesson.exercise.question;
+  mathText(ui.exerciseQuestion, lesson.exercise.question);
   ui.exerciseDimension.textContent = `本题对应：${DIMENSION_LABELS[lesson.exercise.dimension]}`;
   ui.exerciseOptions.replaceChildren();
   lesson.exercise.options.forEach((option, index) => {
@@ -3591,7 +3708,7 @@ function renderLesson(entry) {
       renderExerciseFeedback(entry);
     });
     const text = document.createElement("span");
-    text.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+    mathText(text, `${String.fromCharCode(65 + index)}. ${option}`);
     label.append(radio, text);
     ui.exerciseOptions.append(label);
   });
@@ -3637,7 +3754,7 @@ async function requestLesson(id) {
   setLessonError("");
   try {
     const response = await fetch("/lesson", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json", ...(window.MathPathModels?.headers("study")||{}) },
       body: JSON.stringify({ graph: submittedGraph, node_id: id }), signal: controller.signal,
     });
     if (!response.ok) {
@@ -3718,7 +3835,7 @@ function renderGenerationControls() {
   ui.form.setAttribute("aria-busy", String(graphLoading || scopeChecking));
 }
 
-async function loadRequestedGraph(source, text = "") {
+async function loadRequestedGraph(source, text = "", selectedModelHeaders = window.MathPathModels?.headers("study")||{}) {
   cancelScopeSelection();
   if (!libraryAvailable || historySwitching) { setGenerationError("学习库暂时不可用，请先重试连接后再创建记录。"); return; }
   try { if (!await flushHistory()) throw new Error("unsaved-history"); } catch { setGenerationError("当前改动尚未保存，请先处理保存问题。当前学习图仍保留。"); return; }
@@ -3744,7 +3861,7 @@ async function loadRequestedGraph(source, text = "") {
     const response = await fetch(source === "example" ? exampleId === "homology" ? "/example" : `/example?example_id=${encodeURIComponent(exampleId)}` : "/analyze", source === "example" ? {
       cache: "no-store", signal: controller.signal,
     } : {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json", ...selectedModelHeaders },
       body: JSON.stringify({ text, mode: studyModeForModel(), ...(window.MathPathResearch?.selected() ? { workspace_id: window.MathPathResearch.selected() } : {}) }), signal: controller.signal,
     });
     if (!response.ok) {
@@ -3805,6 +3922,7 @@ function renderScopeOptions(value) {
 }
 
 async function generateGraph() {
+  const selectedModelHeaders=window.MathPathModels?.headers("study")||{};
   if (scopeChecking || graphLoading) return;
   const text = ui.input.value.trim();
   if (text.length === 0 || Array.from(text).length > MAX_TEXT_LENGTH) {
@@ -3820,7 +3938,7 @@ async function generateGraph() {
     const response = await fetch("/study/scope", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text, mode }) });
     if (!response.ok) throw new Error("scope-unavailable"); const value = validateScope(await response.json(), text);
     if (version !== scopeVersion || epoch !== historyEpoch || ui.input.value.trim() !== text || studyModeForModel() !== mode) return;
-    if (value.needs_selection) renderScopeOptions(value); else await loadRequestedGraph("generated", text);
+    if (value.needs_selection) renderScopeOptions(value); else await loadRequestedGraph("generated", text, selectedModelHeaders);
   } catch { if (version === scopeVersion) { setGenerationError("目标范围检查未完成，请重试；当前学习图仍保留。"); ui.generationMessage.textContent = "尚未调用模型生成。"; } }
   finally { clearTimeout(timer); if (version === scopeVersion) { scopeController = null; scopeChecking = false; renderGenerationControls(); } }
 }
@@ -3857,6 +3975,10 @@ ui.chatCancel.addEventListener("click", () => cancelChatQuestion());
 ui.chatKeepProblem.addEventListener("click", () => keepProblem(chatUnresolvedCandidate));
 ui.chatScopeCancel.addEventListener("click", () => { clearChatScope(); ui.chatStatus.textContent = "已取消方向选择。请修改问题后重新发送；没有调用模型。"; ui.chatQuestion.focus(); });
 ui.chatQuestion.addEventListener("input", () => { if (!ui.chatScopePanel.hidden || chatScopeApproved) clearChatScope(); });
+for(const [id,free]of [['chat-mode-current',false],['chat-mode-free',true]])document.getElementById(id)?.addEventListener('click',()=>{
+  if(chatSending||chatFreeMode===free)return;chatModeDrafts[chatFreeMode?'free':'context']=ui.chatQuestion.value;chatFreeMode=free;ui.chatQuestion.value=chatModeDrafts[free?'free':'context'];clearChatScope();chatUnresolvedCandidate=null;ui.chatKeepProblem.hidden=true;
+  renderChatContext();renderChatMode();renderChatMessages();renderChatControls();ui.chatStatus.textContent=free?'已切换自由提问；没有发送任何问题。':'已切换当前内容；原学习记录保留。';
+});
 ui.chatContext.addEventListener("change", () => { chatContextChosen = true; renderChatContext(); });
 ui.chatUseModel.addEventListener("change", renderChatMode);
 window.addEventListener("resize", () => { finishChatPointer(); if (chatOpened) positionChatWindow(); });
@@ -3938,7 +4060,8 @@ ui.modelSettingsButton.addEventListener("click", () => openModelSettings(ui.mode
 ui.modelSettingsClose.addEventListener("click", closeModelSettings);
 ui.modelSettingsForm.addEventListener("submit", event => {
   event.preventDefault();
-  saveModelSettings();
+  if(window.MathPathModels?.saveEditor)window.MathPathModels.saveEditor(true);
+  else saveModelSettings();
 });
 ui.modelSettingsClear.addEventListener("click", () => saveModelSettings(true));
 ui.modelSettingsTest.addEventListener("click", testModelSettings);
@@ -3986,7 +4109,22 @@ ui.input.addEventListener("input", () => {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveWorkspace, 250);
 });
-ui.reset.addEventListener("click", () => {
+const moreMenu = document.getElementById("more-menu");
+const resetConfirm = document.getElementById("reset-confirm");
+function closeMoreMenu() {
+  moreMenu.open = false;
+  resetConfirm.hidden = true;
+}
+document.addEventListener("click", event => { if (moreMenu.open && !moreMenu.contains(event.target)) closeMoreMenu(); });
+moreMenu.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !moreMenu.open) return;
+  event.preventDefault(); closeMoreMenu(); moreMenu.querySelector("summary")?.focus();
+});
+// Clearing every mastery mark cannot be undone, so it needs an explicit second step.
+ui.reset.addEventListener("click", () => { resetConfirm.hidden = false; document.getElementById("reset-confirm-no").focus(); });
+document.getElementById("reset-confirm-no").addEventListener("click", () => { resetConfirm.hidden = true; ui.reset.focus(); });
+document.getElementById("reset-confirm-yes").addEventListener("click", () => {
+  closeMoreMenu();
   mastery.clear();
   refreshKnownIds();
   renderMastery();
@@ -3996,8 +4134,8 @@ ui.reset.addEventListener("click", () => {
 ui.graphView.addEventListener("click", () => setView("graph", true));
 ui.listView.addEventListener("click", () => setView("list", true));
 ui.nodeSearch.addEventListener("input", renderNodeBrowser);
-ui.export.addEventListener("click", exportWorkspace);
-ui.import.addEventListener("click", () => ui.importFile.click());
+ui.export.addEventListener("click", () => { closeMoreMenu(); exportWorkspace(); });
+ui.import.addEventListener("click", () => { closeMoreMenu(); ui.importFile.click(); });
 ui.importFile.addEventListener("change", () => {
   const file = ui.importFile.files?.[0];
   ui.importFile.value = "";
@@ -4052,7 +4190,7 @@ ui.exerciseForm.addEventListener("submit", async event => {
   ui.exerciseSubmit.disabled = true;
   const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const response = await fetch("/study/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+    const response = await fetch("/study/feedback", { method: "POST", headers: { "Content-Type": "application/json", ...(window.MathPathModels?.headers("study")||{}) }, signal: controller.signal,
       body: JSON.stringify({ graph: submittedGraph, node_id: id, task_id: task.id, answer, hint_level: hintLevel, lesson: entry.lesson, use_model: false }) });
     if (!response.ok) throw new Error("feedback-unavailable");
     const checked = validateFeedback(await response.json());
@@ -4100,19 +4238,32 @@ renderProgress();
 renderChatContext(); renderChatMode(); renderChatMessages(); renderChatControls(); syncChatVisibility();
 loadExampleCatalog();
 
+// Every way out of the learning page saves pending changes first.
+async function leaveAfterSaving(url, label) {
+  try {
+    if (await flushHistory() !== false) window.location.assign(url);
+  } catch {
+    setGenerationError(`当前学习记录尚未保存，请先处理保存提示或导出进度，再打开${label}。`);
+  }
+}
 document.getElementById("classroom-button").addEventListener("click", async event => {
   const button = event.currentTarget;
   button.disabled = true;
-  try {
-    if (await flushHistory() !== false) window.location.assign("/classroom");
-  } catch {
-    setGenerationError("当前学习记录尚未保存，请先处理保存提示或导出进度，再打开课堂解析。");
-  } finally { button.disabled = false; }
+  try { await leaveAfterSaving("/classroom", "课堂解析"); } finally { button.disabled = false; }
+});
+document.addEventListener("click", event => {
+  const link = event.target?.closest?.('a[href^="/research-workbench"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  leaveAfterSaving(link.getAttribute("href"), "Canvas 伴学 / 科研");
 });
 
 initializeLibrary().then(() => {
+  window.MathPathShell?.revealAnchor();
   const query = window.location?.search;
   if (!query) return;
+  const historyId = new URLSearchParams(query).get('history');
+  if(historyId && /^[0-9a-f-]{36}$/.test(historyId))return (window.MathPathTree?window.MathPathTree.openStudy(historyId,new URLSearchParams(query).get('node')):openHistory(historyId).then(()=>window.MathPathShell?.setView('study'))).then(()=>{if(new URLSearchParams(query).get('notes')==='1')window.MathPathShell?.showNotes(historyId);});
   const goal = new URLSearchParams(query).get("lecture_goal");
   if (!goal?.trim()) return;
   ui.input.value = goal.trim().slice(0, MAX_TEXT_LENGTH);

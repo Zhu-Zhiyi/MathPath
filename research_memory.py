@@ -29,6 +29,9 @@ _paper_cache = {}
 
 
 def root():
+    from workspace_store import subdirectory
+    folder=subdirectory('memory')
+    if folder is not None:return folder
     return store.data_root().parent / "research-memory"
 
 
@@ -225,7 +228,8 @@ def remember_clip(job_id, index, analysis, filename):
 
 
 def recall_candidates(workspace_id, query=""):
-    rows=[r for r in theorems() if r["workspace_id"]==workspace_id and not r["verified_by_user"]]
+    # Topics affect presentation, not memory visibility inside the selected folder.
+    rows=[r for r in theorems() if not r["verified_by_user"]]
     query=query.casefold()
     def tokens(text):
         groups=re.findall(r"[\u4e00-\u9fff]+|[a-z]{3,}",text.casefold())

@@ -17,10 +17,10 @@ from teaching_help import ChatInput, ChatResponse, ChatTurn, HelpResponse, build
 
 
 class ChatAnswerStatusTests(unittest.TestCase):
-    def test_model_facing_schema_requires_four_fields_and_no_storage_fields(self):
+    def test_chat_schema_retains_status_and_allows_an_optional_correction(self):
         schema = ChatResponse.model_json_schema()
         self.assertEqual(set(schema["required"]), {"response", "source", "review_required", "answer_status"})
-        self.assertEqual(set(schema["properties"]), {"response", "source", "review_required", "answer_status"})
+        self.assertEqual(set(schema["properties"]), {"response", "source", "review_required", "answer_status", "correction"})
         self.assertFalse(schema["additionalProperties"])
         self.assertNotIn("default", schema["properties"]["answer_status"])
         self.assertEqual(set(HelpResponse.model_json_schema()["properties"]), {"response", "source", "review_required"})

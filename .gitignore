@@ -26,5 +26,7 @@ evals/results/*
 *.db-*
 *.exe
 *.zip
+!/integrations/do-math.zip
+!/integrations/math-lab.zip
 mathpath-workspace.json
 MathPath-full-backup-*.json

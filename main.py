@@ -28,11 +28,24 @@ from learning_guidance import (GoalScopeInput, ReferenceBooksInput, analyze_goal
 from study_builder import StudyError, build_learning_feedback, get_study_plan, get_study_tasks
 from teaching_help import ChatInput, HelpInput, build_learning_chat, build_learning_help
 from lecture_routes import router as lecture_router
+from lecture_sequences import router as sequence_router, shutdown as shutdown_sequences
 from lecture_store import shutdown_workers
 from canvas_companion import router as canvas_router, bridge_guard
 from research_memory import router as research_router
 from note_service import router as notes_router
+from board_notes import router as board_notes_router
+from dated_notes import router as dated_notes_router
+from research_engines import router as engines_router
+from existing_notes import router as existing_notes_router
+from canvas_snapshots import router as snapshots_router
 from canvas_video import router as video_router
+from companion_reader import router as reader_router
+from research_lab import router as lab_router
+from appearance import router as appearance_router
+from local_search import router as search_router
+from model_settings import public_profiles, save_profile, profile_configuration, request_configuration
+import workspace_store
+import chatgpt_models
 
 PROJECT_DIR = Path(__file__).resolve().parent
 STATIC_DIR = PROJECT_DIR / "static"
@@ -50,18 +63,30 @@ async def app_lifespan(application):
     try:
         yield
     finally:
+        shutdown_sequences()
         shutdown_workers()
 
 
-app = FastAPI(title="MathPath", version="0.6.4", lifespan=app_lifespan)
+app = FastAPI(title="MathPath", version="0.6.16", lifespan=app_lifespan)
 app.state.desktop_local_only = bool(getattr(sys, "frozen", False) or os.environ.get("MATHPATH_DESKTOP"))
 
 
 @app.middleware("http")
 async def desktop_origin_guard(request: Request, call_next):
+    async def selected_next(req):
+        selected=req.headers.getlist('x-mathpath-model-profile')
+        if not selected:
+            with workspace_store.snapshot():return await call_next(req)
+        if len(selected)!=1:return JSONResponse(status_code=400,content={'detail':'请选择一套模型配置。'})
+        try: configuration=profile_configuration(selected[0])
+        except SettingsError as error:return JSONResponse(status_code=400,content={'detail':str(error)})
+        token=request_configuration.set(configuration)
+        try:
+            with workspace_store.snapshot():return await call_next(req)
+        finally:request_configuration.reset(token)
     if request.url.path.startswith("/canvas-bridge/"):
-        return await bridge_guard(request, call_next)
-    if app.state.desktop_local_only or request.url.path.startswith(("/settings/", "/library/", "/study/", "/lectures", "/canvas", "/research", "/notes")):
+        return await bridge_guard(request, selected_next)
+    if app.state.desktop_local_only or request.headers.get('x-mathpath-model-profile') or request.url.path.startswith(("/settings/", "/library/", "/study/", "/lectures", "/canvas", "/research", "/notes")):
         server = request.scope.get("server")
         port = server[1] if server else None
         expected_host = "127.0.0.1" if port == 80 else f"127.0.0.1:{port}"
@@ -69,15 +94,27 @@ async def desktop_origin_guard(request: Request, call_next):
         origins = request.headers.getlist("origin")
         if hosts != [expected_host] or (origins and origins != [f"http://{expected_host}"]):
             return JSONResponse(status_code=403, content={"detail": "本机页面来源不匹配，请从 MathPath 软件打开。"})
-    return await call_next(request)
+    return await selected_next(request)
 
 
 app.mount("/static", LocalStaticFiles(directory=STATIC_DIR), name="static")
+app.include_router(sequence_router)
 app.include_router(lecture_router)
 app.include_router(canvas_router)
 app.include_router(research_router)
 app.include_router(notes_router)
 app.include_router(video_router)
+app.include_router(snapshots_router)
+app.include_router(existing_notes_router)
+app.include_router(dated_notes_router)
+app.include_router(board_notes_router)
+app.include_router(engines_router)
+app.include_router(reader_router)
+app.include_router(lab_router)
+app.include_router(appearance_router)
+app.include_router(search_router)
+app.include_router(workspace_store.router)
+app.include_router(chatgpt_models.router)
 
 
 @app.get("/", response_class=FileResponse, include_in_schema=False)
@@ -187,6 +224,26 @@ def model_settings():
         return JSONResponse(get_public_settings(), headers={"Cache-Control": "no-store"})
     except SettingsError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from None
+
+
+@app.get('/settings/model/profiles',include_in_schema=False)
+@app.get('/canvas-bridge/model-profiles',include_in_schema=False)
+def model_profiles():
+    try:return JSONResponse(public_profiles(),headers={'Cache-Control':'no-store'})
+    except SettingsError as error:raise HTTPException(status_code=400,detail=str(error)) from None
+
+
+@app.post('/settings/model/profiles',include_in_schema=False)
+async def update_model_profiles(request: Request):
+    body=bytearray()
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body)>32768:raise HTTPException(status_code=413,detail='模型配置内容过长。')
+    try: value=json.loads(body)
+    except (ValueError,UnicodeError):raise HTTPException(status_code=400,detail='模型配置格式无效。') from None
+    try: value=save_profile(value)
+    except SettingsError as error:raise HTTPException(status_code=400,detail=str(error)) from None
+    return JSONResponse(value,headers={'Cache-Control':'no-store'})
 
 
 @app.post("/settings/model", include_in_schema=False)

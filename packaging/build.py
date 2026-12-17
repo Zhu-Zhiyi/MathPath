@@ -23,14 +23,14 @@ import zlib
 import zipfile
 
 PROJECT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.4"
+VERSION = "0.6.16"
 MODULES = ["desktop.py", "main.py", "chatgpt_login.py", "graph_builder.py",
            "llm_client.py", "lesson_builder.py", "planner.py", "model_settings.py", "chatgpt_connection.py",
-           "library_models.py", "library_store.py", "study_builder.py", "teaching_help.py", "learning_guidance.py",
-           "lecture_models.py", "lecture_provider.py", "lecture_store.py", "lecture_routes.py", "lecture_tutor.py",
-           "canvas_companion.py", "canvas_video.py", "local_video.py", "local_video_runtime.py", "research_memory.py", "note_service.py", "memory_models.py"]
+           "library_models.py", "library_store.py", "study_builder.py", "academic_tutor.py", "teaching_help.py", "learning_guidance.py",
+           "lecture_models.py", "lecture_provider.py", "lecture_store.py", "lecture_routes.py", "lecture_tutor.py", "lecture_sequences.py",
+           "canvas_companion.py", "canvas_video.py", "canvas_snapshots.py", "existing_notes.py", "dated_notes.py", "board_notes.py", "research_engines.py", "engine_worker.py", "companion_reader.py", "research_lab.py", "appearance.py", "local_search.py", "workspace_store.py", "chatgpt_models.py", "local_video.py", "local_video_runtime.py", "research_memory.py", "note_service.py", "memory_models.py"]
 EXCLUDED = {".mathpath", ".venv", "outputs", "evals", "tests", "__pycache__", "results"}
-FORBIDDEN = re.compile(r"(^|/)(\.mathpath|\.venv|evals|results|outputs|EBWebView|WebView2UserData)(/|$)|chatgpt_session\.dpapi|api_settings\.dpapi|host_id\.json|\.(sqlite3?|db)(?:[-.]|$)|(^|/)(desktop|state|workspace|progress)\.json$", re.IGNORECASE)
+FORBIDDEN = re.compile(r"(^|/)(\.mathpath|\.venv|evals|results|outputs|EBWebView|WebView2UserData)(/|$)|chatgpt_session\.dpapi|chatgpt-models\.json|folder-workspaces\.json|api_settings\.dpapi|model_profiles\.dpapi|host_id\.json|\.(sqlite3?|db)(?:[-.]|$)|(^|/)(desktop|state|workspace|progress)\.json$", re.IGNORECASE)
 PUBLIC_PROXY_LICENSE = "packaging/licenses/proxy_tools-LICENSE.txt"
 PUBLIC_PROXY_LICENSE_SHA256 = "a428fb8a2e762af3eb0a6edbbb88e9b42ccfee80fd9b423958bcacf9b9abbfe4"
 KATEX_PROVENANCE_SHA256 = "dd0779593b0cee2078bc9a16cbbf1d9d5472fce173f0b8bb3646f6077d293c9b"
@@ -48,7 +48,7 @@ def release_allowlist(manifest: dict, release: Path) -> list[str]:
     if len(set(entries)) != len(entries):
         raise RuntimeError("Duplicate release payload path")
     stem = f"MathPath-desktop-{VERSION}-windows-x64"
-    required = {stem + ".exe", "README-中文.txt", "manifest.json", "self-test.json", "window-test.json"}
+    required = {stem + ".exe", "README-中文.txt", "manifest.json", "self-test.json", "window-test.json", "MathPath.ico"}
     if not required.issubset(entries):
         raise RuntimeError("Release payload is incomplete")
     for relative in entries:
@@ -103,6 +103,7 @@ def verified_katex_files() -> set[Path]:
 
 def allowed_source_files() -> list[Path]:
     files = [PROJECT / name for name in MODULES]
+    files.extend(PROJECT / "integrations" / (name + ".zip") for name in ("do-math","math-lab"))
     katex = verified_katex_files()
     for directory, suffixes in [("static", {".html", ".css", ".js", ".svg", ".png", ".woff2", ".ps1"}),
                                  ("examples", {".json"})]:
@@ -123,34 +124,32 @@ def allowed_source_files() -> list[Path]:
 
 
 def icon_png(size: int) -> bytes:
-    # A small vector-style learning path, rasterized without external assets.
+    # Open book + mathematical M, matching static/favicon.svg. No remote assets.
     scale = 3
     large = size * scale
-    points = [(0.27, 0.69), (0.50, 0.48), (0.73, 0.27)]
-    background = (21, 42, 57, 255)
-    edge = (91, 211, 198, 255)
-    node = (232, 252, 249, 255)
-    pixels = []
+    pages = [[(.20,.24),(.42,.28),(.50,.35),(.50,.78),(.40,.71),(.20,.68)],
+             [(.80,.24),(.58,.28),(.50,.35),(.50,.78),(.60,.71),(.80,.68)]]
+    path = [(.27,.60),(.34,.44),(.50,.61),(.66,.44),(.73,.60)]
+    def inside(x,y,polygon):
+        result=False
+        for i,(a,b) in enumerate(polygon):
+            c,d=polygon[i-1]
+            if (b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a:result=not result
+        return result
+    pixels=[]
     for y in range(large):
-        row = []
+        row=[]
         for x in range(large):
-            fx, fy = (x + .5) / large, (y + .5) / large
-            color = background
-            if min(fx, fy, 1 - fx, 1 - fy) < .08 and ((fx < .15 or fx > .85) and (fy < .15 or fy > .85)):
-                corner_x, corner_y = (.15 if fx < .5 else .85), (.15 if fy < .5 else .85)
-                if (fx - corner_x) ** 2 + (fy - corner_y) ** 2 > .15 ** 2:
-                    color = (0, 0, 0, 0)
-            for start, end in zip(points, points[1:]):
-                dx, dy = end[0] - start[0], end[1] - start[1]
-                t = max(0, min(1, ((fx - start[0]) * dx + (fy - start[1]) * dy) / (dx * dx + dy * dy)))
-                if (fx - start[0] - t * dx) ** 2 + (fy - start[1] - t * dy) ** 2 <= .035 ** 2:
-                    color = edge
-            for px, py in points:
-                distance = (fx - px) ** 2 + (fy - py) ** 2
-                if distance <= .10 ** 2:
-                    color = edge
-                if distance <= .068 ** 2:
-                    color = node
+            fx,fy=(x+.5)/large,(y+.5)/large
+            color=tuple(round(a+(b-a)*(fx+fy)/2) for a,b in zip((120,96,220),(73,54,151)))+(255,)
+            cx,cy=max(.22,min(.78,fx)),max(.22,min(.78,fy))
+            if (fx-cx)**2+(fy-cy)**2>.22**2:color=(0,0,0,0)
+            if any(inside(fx,fy,page) for page in pages):color=(255,253,248,255)
+            for start,end in zip(path,path[1:]):
+                dx,dy=end[0]-start[0],end[1]-start[1]
+                t=max(0,min(1,((fx-start[0])*dx+(fy-start[1])*dy)/(dx*dx+dy*dy)))
+                if (fx-start[0]-t*dx)**2+(fy-start[1]-t*dy)**2<=.03125**2:color=(110,86,207,255)
+            if inside(fx,fy,[(.66,.265),(.66,.39),(.71,.36),(.76,.39),(.76,.25)]):color=(240,199,133,255)
             row.append(color)
         pixels.append(row)
     rows = []
@@ -223,21 +222,21 @@ def license_notices(destination: Path) -> list[Path]:
     return files
 
 
-README = """MathPath 0.6.4 — Windows 桌面预览版
+README = """MathPath 0.6.16 — Windows 桌面预览版
 
-运行：先关闭旧版，再双击 MathPath-desktop-0.6.4-windows-x64.exe。无需安装 Python，无需保持命令行窗口。
+运行：先关闭旧版，再双击 MathPath-desktop-0.6.16-windows-x64.exe。无需安装 Python，无需保持命令行窗口。
 建议 Windows 10/11 64 位；需要 .NET Framework 4.6.2 或更新版本、Microsoft Edge WebView2 Runtime。
 如果缺少 WebView2，可从微软官网安装：https://developer.microsoft.com/microsoft-edge/webview2/
 
 第一次使用：选择同调、秩—零度或 ε–δ 极限，再点击“载入离线样例”。三套样例及学习卡无需登录。
-要生成自己的图，点击软件菜单 MathPath → 模型/API 设置。
+要生成自己的图，打开左下角“设置” → 模型 / API 设置。
 首次使用默认预填交大平台 DeepSeek：https://models.sjtu.edu.cn/api/v1，模型 deepseek-reasoner，
-Chat Completions + JSON 对象。填写自己的交大平台 API 密钥并“保存并使用”；软件不内置共享密钥。
+Chat Completions + JSON 对象。填写自己的交大平台 API 密钥并“保存并切换”；软件不内置共享密钥。
 升级保留已保存的服务选择；需要切换时请选择“DeepSeek（交大平台，默认）”预设。
 选择预设不自动保存、测试或生成；缺少密钥时提示配置，清除密钥后也不会自动切换其他模型。
 可选择 ChatGPT 登录方式，或填写自己的兼容 API 地址、模型名称和 API 密钥后保存。
-选择 ChatGPT 后，设置页会显示「登录 / 重新连接 ChatGPT」按钮；也可使用 MathPath → 连接 ChatGPT 菜单。
-两处共用一个登录流程，授权在系统浏览器中进行。页面会显示本次登录状态，不显示账号或凭证。
+选择 ChatGPT 后，设置页会显示「登录 / 重新连接 ChatGPT」按钮；选择具体 GPT 模型后点击“保存并切换”。
+授权在系统浏览器中进行。页面会显示本次登录状态，不显示账号或凭证。
 登录不会自动保存服务选择或生成内容；连接后请明确保存要使用的服务。
 保存配置本身不会发送模型请求；生成按钮、未缓存的学习卡及手动连接测试会调用所选服务。
 生成内容仍需核对；图中先修关系属于教学建议。
@@ -251,7 +250,8 @@ Chat Completions + JSON 对象。填写自己的交大平台 API 密钥并“保
 删除当前历史后，已显示的图仍可查看或导出，但不会再次自动保存为已删除的记录。
 多个窗口同时修改同一历史发生冲突时，会提示重新打开，不会静默覆盖较新的内容。
 
-随时提问：右下角按钮打开可移动对话框。拖动标题栏移动，拖动右下角调整大小，
+随时提问：可选“当前内容”或“自由提问”。自由提问不附带课程、学习图、历史或自动回忆，使用独立对话并仅在当前窗口暂存。
+右下角按钮打开可移动对话框。拖动标题栏移动，拖动右下角调整大小，
 也可聚焦标题栏或调整手柄后按方向键操作。可以收起、关闭、重新打开或恢复位置。
 选择整个学习目标或具体知识点后连续提问；AI 回答仅在点击发送时使用所选模型并消耗额度，
 本地对照只提供已保存材料。AI 回答属于待核对建议，不会自动标记掌握或判定证明正确。
@@ -285,20 +285,24 @@ AI 反馈仍需核对；一次答对不表示整个知识点已经掌握，模�
 如果该端口被别的程序占用，MathPath 会提示先关闭占用程序；不会静默切换端口导致进度无法恢复。
 
 离线自检（不登录、不调用模型）：
-MathPath-desktop-0.6.4-windows-x64.exe --self-test --report self-test.json
+MathPath-desktop-0.6.16-windows-x64.exe --self-test --report self-test.json
 真实窗口自检（会短暂打开并自动关闭窗口）：
-MathPath-desktop-0.6.4-windows-x64.exe --smoke-window --report window-test.json
+MathPath-desktop-0.6.16-windows-x64.exe --smoke-window --report window-test.json
 
 新增：课堂解析、Canvas 回放伴学、研究起点和定理 Markdown 记忆。
 v0.6.4：回放侧栏点击生成解析，默认当前完整视频，从 00:00 到结尾；自动关联笔记，无需手动上传或选时间。视频模型在设置中配置一次。
+v0.6.16：加入逐步论文导读、原文定位和学习订正记录，依赖图可回看有订正的知识点。
+v0.6.15：明确区分模型编辑、保存和实际选择，修复 GPT 模型被刷新重置；新增自由提问、紫色书本快捷方式图标，移除重复菜单栏。文件夹工作区 notes/memory、共享记忆、同课程归档、可展开记录与知识点索引、可选强调色和 GPT 账号模型下拉框。四个主导航入口，内容内的 Note 与操作、本地全文搜索、设置创建工作区、正式数学陈述与可跳转链接；支持加密保存多套 API，在新学习、桌面提问及视频侧栏分别选择模型。Codex 风格的可收起左侧导航、居中输入和独立阅读工作区；设置提供中文/英文/双语、五种主题、三类字体、字号与行距，偏好保存于本机；学习、课堂、科研及回放侧栏配色统一，保留深色模式。回放侧栏改为目录+书本正文+可展开直观/例子/习题+右下角提问；新增项目文献、原文定位证据和候选问题/最小任务，灵感来源说明随包提供；导出、导入和清空标记移入“更多”菜单，清空前先确认。“具体卡在哪里？”的回答放不进笔记时会提示，不再静默丢弃。
 笔记目录可选择，按日期和课程分类，C 单独存放。默认保存 Markdown 与 TeX，PDF 需本机 XeLaTeX。
 可选同步到指定目录并检查哈希，不覆盖旧笔记。模型整理的内容仍是需核对的草稿。
 首页“Canvas 伴学 / 科研记忆”进入工作台；主程序菜单也可在浏览器打开伴学设置，
 此时浏览器地址栏中的 http://127.0.0.1:端口 就是扩展应填写的本机地址。
-先在 Chrome / Edge 加载配套扩展，再连接 MathPath，关联同一节已解析课堂、校准时间。
+先在 Chrome / Edge 加载配套扩展，再连接 MathPath。在课堂页面按 W 摘板书、按 Q 提问、按 R 回看，按 Esc 收起。回看可查看记录关系；生成笔记将板书和问答一起保存。
 解释、提问与研究指引在你点击时调用当前数学模型；文献检索只发送单独填写的公开关键词。
 需用扩展“伴学全屏”；真实 Canvas 播放器兼容性仍需现场验证。
-课堂视频解析另用你自己填写的多模态模型连接；扩展不会自动读取或上传回放视频。
+课堂视频默认本机转写与 OCR，再由所选文字模型整理；无需额外视频密钥。
+回放侧栏点生成才导入完整视频；支持同一天两节或三节连续课堂。准备视频时保持网页打开，之后保持 MathPath 运行。
+继续解析可换已保存的模型连接，保留原笔记，只处理未完成片段。录制日期、时间与课程名来自网页标注。
 定理、研究工作区与课堂材料未包含在原“完整备份学习库”中，请单独保管相应数据文件夹。
 
 本版本是可运行预览原型。发行包尚未进行 Windows 代码签名。
@@ -357,6 +361,7 @@ def main() -> int:
                    "--name", "MathPath", "--noupx", "--icon", str(icon), "--distpath", str(work / "dist"),
                    "--workpath", str(work / "build"), "--specpath", str(work), "--paths", str(stage),
                    "--add-data", str(stage / "static") + ":static", "--add-data", str(stage / "examples") + ":examples",
+                   "--add-data", str(stage / "integrations") + ":integrations", "--add-data", str(stage / "engine_worker.py") + ":.",
                    "--add-data", str(icon) + ":.", "--collect-data", "webview", "--collect-data", "pythonnet",
                    "--collect-data", "clr_loader", "--hidden-import", "uvicorn.logging",
                    "--hidden-import", "uvicorn.loops.asyncio", "--hidden-import", "uvicorn.protocols.http.h11_impl",
@@ -376,6 +381,8 @@ def main() -> int:
         manifest["excluded_data_absent"] = True
         shutil.copy2(executable, release / executable.name)
     (release / "README-中文.txt").write_text(README, encoding="utf-8-sig")
+    write_icon(release / "MathPath.ico")
+    manifest["icon_sha256"] = sha256(release / "MathPath.ico")
     license_files = license_notices(release / "licenses")
     report_file = release / "self-test.json"
     subprocess.run([str(executable), "--self-test", "--report", str(report_file)], check=True, timeout=90)
@@ -389,7 +396,7 @@ def main() -> int:
         report.update({"executable_sha256": manifest["executable_sha256"],
                        "source_manifest_sha256": manifest["source_manifest_sha256"]})
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    release_files = [release / executable.name, release / "README-中文.txt", report_file, window_report, release / "manifest.json"] + license_files
+    release_files = [release / executable.name, release / "README-中文.txt", report_file, window_report, release / "manifest.json", release / "MathPath.ico"] + license_files
     manifest["release_files"] = sorted({str(path.relative_to(release)).replace("\\", "/") for path in release_files})
     manifest_file = output / (stem + "-manifest.json")
     manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

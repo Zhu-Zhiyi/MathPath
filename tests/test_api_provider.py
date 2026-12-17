@@ -5,6 +5,7 @@ from dataclasses import replace
 import json
 from pathlib import Path
 import sys
+import threading
 from types import SimpleNamespace as Object
 import unittest
 from unittest.mock import MagicMock, patch
@@ -52,6 +53,49 @@ def fake_sdk(*, content="{\"answer\":\"ok\"}", finish_reason="stop", refusal=Non
 
 
 class APIProviderTests(unittest.TestCase):
+    def test_classroom_gpt_timeout_and_output_budget_are_forwarded(self):
+        config=replace(configuration(),provider='chatgpt')
+        session={'access_token':CANARY,'scopes':['resource.invoke','chatgpt.tokens.use.direct'],'expires_at':9_999_999_999}
+        with fake_sdk() as (client,constructor,_),patch.object(llm,'get_usable_session',return_value=session):
+            llm.generate_text('classroom',configuration=config,timeout_seconds=600,max_output_tokens=8000)
+        self.assertEqual(constructor.call_args.kwargs['timeout'],600)
+        self.assertEqual(client.responses.create.call_args.kwargs['max_output_tokens'],8000)
+
+    def test_classroom_api_stream_keeps_final_text_and_reports_counts_only(self):
+        updates=[]
+        def chunk(text=None,reason=None,finish=None):return Object(choices=[Object(delta=Object(content=text,reasoning_content=reason),finish_reason=finish)])
+        events=[chunk(reason=CANARY),chunk('{"answer":'),chunk('"ok"}'),chunk(finish='stop')]
+        with fake_sdk() as (client,constructor,_):
+            stream=MagicMock();stream.__enter__.return_value=iter(events);client.chat.completions.create.return_value=stream
+            result=llm.generate_text('classroom',configuration=configuration(),stream_chat=True,max_output_tokens=8000,on_progress=updates.append)
+        self.assertEqual(result,'{"answer":"ok"}')
+        self.assertTrue(client.chat.completions.create.call_args.kwargs['stream'])
+        self.assertEqual(client.chat.completions.create.call_args.kwargs['max_tokens'],8000)
+        self.assertNotIn(CANARY,json.dumps(updates));self.assertTrue(any(u['phase']=='thinking' for u in updates))
+        self.assertTrue(any(u['phase']=='answering' for u in updates));client.chat.completions.create.assert_called_once()
+
+    def test_stream_rejects_truncation_and_cancellation_without_retry(self):
+        for finish in [None,'length']:
+            with fake_sdk() as (client,_,_),self.assertRaises(llm.ModelError):
+                stream=MagicMock();stream.__enter__.return_value=iter([Object(choices=[Object(delta=Object(content='{}'),finish_reason=finish)])]);client.chat.completions.create.return_value=stream
+                llm.generate_text('classroom',configuration=configuration(),stream_chat=True)
+            client.chat.completions.create.assert_called_once()
+        cancel=threading.Event();cancel.set()
+        with fake_sdk() as (client,_,_),self.assertRaisesRegex(llm.ModelError,'停止'):
+            llm.generate_text('classroom',configuration=configuration(),stream_chat=True,cancel_event=cancel)
+        client.chat.completions.create.assert_not_called()
+
+    def test_lecture_wait_is_per_call_and_does_not_change_chat_or_retry(self):
+        config=replace(configuration(),base_url='https://models.sjtu.edu.cn/api/v1',model='deepseek-reasoner')
+        with fake_sdk() as (client, constructor, _):
+            llm.generate_text('合成课堂识别文字',configuration=config,timeout_seconds=600)
+            self.assertEqual(constructor.call_args.kwargs['timeout'],600)
+            self.assertEqual(constructor.call_args.kwargs['max_retries'],0)
+            client.chat.completions.create.assert_called_once()
+        with fake_sdk() as (_, constructor, _):
+            self.generate(config)
+            self.assertEqual(constructor.call_args.kwargs['timeout'],90)
+
     def setUp(self):
         for name in ("get_usable_session", "resolve_generation_config", "OpenAI", "DefaultHttpxClient"):
             guard = patch.object(llm, name, side_effect=AssertionError("必须离线模拟 API 和配置"))

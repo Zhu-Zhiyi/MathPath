@@ -83,6 +83,25 @@ class ImportInput(BaseModel):
     size_bytes: int | None = Field(default=None,gt=0,le=store.MAX_VIDEO_BYTES)
 
 
+class RenameInput(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True)
+    filename:str=Field(min_length=1,max_length=180)
+
+
+def rename_job(job_id,body):
+    with store._lock:
+        directory=store.job_directory(job_id);job=store._read(directory)
+        store.validate_upload(body.filename,job['mime_type'],None,None)
+        if job['filename']!=body.filename:
+            job['filename']=body.filename;store._save(directory,job)
+        return store.get_job(job_id,summary=True)
+
+
+@router.post('/lectures/{job_id}/rename')
+@router.post('/canvas-bridge/video-jobs/{job_id}/rename')
+def rename_route(job_id:str,body:RenameInput):return result(rename_job,job_id,body)
+
+
 def _mapping(source_key): return root()/'bindings'/(source_key+'.json')
 
 

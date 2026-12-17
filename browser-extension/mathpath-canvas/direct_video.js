@@ -11,13 +11,14 @@
     // Static recording paths identify the full file independently of expiring signatures.
     const identity=/\.(mp4|webm|mov|m4v)$/i.test(u.pathname)?u.origin+u.pathname:uri;
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(identity+'|'+Math.round(video.duration)));
-    return{uri,key:[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''),duration:video.duration,title:title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,130)||'课堂回放'};
+    const meta=globalThis.MathPathRecording?.metadata(document);
+    return{uri,key:[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''),duration:video.duration,title:meta?.named?meta.label:title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,130)||'课堂回放',metadata:meta||null};
   }
   function base64(raw){let s='';for(let i=0;i<raw.length;i+=8192)s+=String.fromCharCode(...raw.subarray(i,i+8192));return btoa(s);}
-  async function generate(video,description,api,{signal,progress=()=>{},isCurrent=()=>true,onJob=()=>{}}={}){
+  async function generate(video,description,api,{signal,progress=()=>{},isCurrent=()=>true,onJob=()=>{},deferAnalysis=false}={}){
     const check=()=>{if(signal?.aborted)throw new DOMException('Cancelled','AbortError');if(!isCurrent()||sourceOf(video)!==description.uri)throw Error('播放器已换到另一段视频，已停止导入旧视频。');};
     check();const old=await api('videoBinding',{source_key:description.key});
-    if(old.lecture){onJob(old.lecture);progress('使用已保存的整课记录，无需重复读取。');const job=await api('videoAnalyze',{job_id:old.lecture.id});onJob(job);return job;}
+    if(old.lecture){if(description.metadata?.named&&/^课堂实录\.(mp4|webm)$/i.test(old.lecture.filename||''))old.lecture=await api('videoRename',{job_id:old.lecture.id,filename:description.title+'.'+(old.lecture.filename.split('.').pop())});onJob(old.lecture);progress('使用已保存的整课记录，无需重复读取。');if(deferAnalysis)return old.lecture;const job=await api('videoAnalyze',{job_id:old.lecture.id});onJob(job);return job;}
     const config=await api('videoSettings');if(!config.configured)throw Error('首次使用请先点“本机识别与数学模型”。配置一次后，只需点生成解析。');
     let sid=null,reader;
     try{
@@ -36,9 +37,9 @@
       async function send(chunk){for(let i=0;i<chunk.length;i+=CHUNK){check();const part=chunk.subarray(i,i+CHUNK);if(offset+part.length>MAX)throw Error('视频超过 2 GiB，导入已停止。');const r=await api('videoChunk',{import_id:sid,offset,data:base64(part)});offset+=part.length;if(r.offset!==offset)throw Error('视频导入位置不一致，请重新生成。');progress(size?`正在读取整段视频：${Math.min(100,Math.floor(offset*100/size))}%`:`正在读取整段视频：${(offset/1024/1024).toFixed(1)} MB`);}}
       await send(first.value);
       while(true){const part=await reader.read();if(part.done)break;await send(part.value);}
-      check();progress('完整视频已读取，正在创建整课解析…');const saved=await api('videoFinish',{import_id:sid});sid=null;onJob(saved);check();
-      const job=await api('videoAnalyze',{job_id:saved.id});onJob(job);return job;
+      check();progress('完整视频已读取，正在创建整课解析…');let saved=await api('videoFinish',{import_id:sid});sid=null;if(description.metadata?.named&&/^课堂实录\.(mp4|webm)$/i.test(saved.filename||''))saved=await api('videoRename',{job_id:saved.id,filename:description.title+'.'+saved.filename.split('.').pop()});onJob(saved);check();
+      if(deferAnalysis)return saved;const job=await api('videoAnalyze',{job_id:saved.id});onJob(job);return job;
     }finally{if(reader)try{await reader.cancel();}catch{}if(sid)try{await api('videoAbort',{import_id:sid});}catch{}}
   }
-  globalThis.MathPathDirectVideo={describe,generate,sameSource:(video,description)=>sourceOf(video)===description.uri};
+  globalThis.MathPathDirectVideo={describe,generate,sourceSnapshot:sourceOf,sameSource:(video,description)=>sourceOf(video)===description.uri};
 })();

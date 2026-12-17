@@ -1,3 +1,4 @@
+from contextvars import copy_context
 """Local classroom video jobs; explicit model requests and resumable partial reports.
 
 Only lecture material is persisted. Video API keys and remote upload handles exist
@@ -374,7 +375,7 @@ def start_analysis(job_id, *, api_key, model, chunk_seconds=300, remote_upload_c
             _save(directory, job)
             if _executor is None:
                 _executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="mathpath-classroom")
-            _executor.submit(_run, directory, api_key, model, chunk_seconds, cancel)
+            _executor.submit(copy_context().run, _run, directory, api_key, model, chunk_seconds, cancel)
         except Exception:
             _active.pop(str(directory), None)
             job.update(status="failed", error="无法启动课堂解析任务，请稍后重试。")
@@ -429,6 +430,7 @@ def export_job(job_id, format="json"):
         lines.extend(["视频平台文件清理未确认，请在视频平台检查该次上传。", ""])
     for clip in job["clips"]:
         analysis = clip["analysis"]
+        if clip.get('model'):lines.append('本段整理模型：'+clip['model'])
         lines.extend([f"## {clip['start_seconds']:g}–{clip['end_seconds']:g} 秒：{analysis['title']}", "", analysis["overview"], ""])
         for item in analysis["items"]:
             lines.extend([f"### {item['start_seconds']:g}–{item['end_seconds']:g} 秒：{item['title']}",

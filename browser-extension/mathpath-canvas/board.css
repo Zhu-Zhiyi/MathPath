@@ -1,0 +1,27 @@
+:host{all:initial!important;position:fixed!important;right:14px!important;top:14px!important;bottom:14px!important;z-index:2147483647!important;pointer-events:none!important;isolation:isolate!important;color-scheme:light}
+:host([hidden]),[hidden]{display:none!important}
+*{box-sizing:border-box}aside,.launch{pointer-events:auto;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#27352e}
+button,textarea{font:inherit}button{background:#f1f3ed;color:inherit;border:1px solid #dbdfd5;border-radius:10px;padding:6px 10px;cursor:pointer}
+button:hover{background:#e4eae0}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #417359;outline-offset:2px}
+.launch{position:absolute;bottom:10px;right:3px;white-space:nowrap;background:#385947;color:#fff;border:none;border-radius:24px;padding:9px 17px;box-shadow:0 4px 16px #203d2933}
+aside{background:#fdfcf8;width:min(420px,calc(100vw - 28px));height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce0d6;border-radius:18px;box-shadow:0 12px 48px #24332c26}
+header,footer{display:flex;align-items:center;gap:8px;padding:12px 15px}
+header{background:#f3f4ed;border-bottom:1px solid #e2e4d9}
+header div{flex:1;min-width:0}header strong{display:block;font-size:17px;font-weight:620}header small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside small,kbd,summary{color:#576459}kbd{font:11px "Segoe UI",sans-serif;opacity:.85}header button{font-size:12px}
+.scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 17px;scrollbar-gutter:stable}
+article{margin:9px 0 14px;padding:14px 16px;border:1px solid #dee3d8;background:#fffefa;border-radius:14px;overflow-wrap:anywhere}
+article[data-selected=true]{border-color:#8aab94}article h3,#map h3{margin:3px 0 9px;font-size:16px}article p{margin:6px 0}
+.math-paragraph{display:block;margin:7px 0;line-height:1.85;white-space:pre-wrap}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+#old{background:#f1f4ed;padding:9px 12px;border-radius:12px}details details{padding:5px 0}details img{max-width:100%;display:block;border-radius:9px;margin:6px auto}
+summary{cursor:pointer;padding:3px 0}.link{margin-top:6px;font-size:12px;background:none;border:0;padding:3px 0;color:#44634f}
+#empty,#status{color:#5b685e;font-size:13px}#status{margin:0;padding:0 16px;max-height:65px;overflow:auto}#status button{margin-left:6px}#status:empty{display:none}
+footer{border-top:1px solid #e3e6dd}#save{margin-left:auto;background:#395d48;color:#fff;border-color:#395d48}
+form{padding:10px 15px;display:grid;grid-template-columns:1fr auto;gap:5px 8px;background:#f2f4ed}form label{grid-column:1 / -1;font-size:12px;color:#506052}
+textarea{resize:vertical;border:1px solid #bdc9ba;color:inherit;border-radius:9px;padding:6px 9px;background:#fffefa;max-height:140px}form button{align-self:end}
+.uncertain{font-size:12px;color:#765b2c}.graph-scroll{max-height:48vh;overflow:auto;margin:10px 0}.graph-scroll svg{display:block;overflow:visible}.graph-scroll path{stroke-width:2;stroke:#597b63}.graph-scroll path.inferred{stroke:#788ca0;stroke-dasharray:4 3}.graph-scroll g{cursor:pointer}.graph-scroll rect{fill:#e9f1e7;stroke:#acbfa8}.graph-scroll .question rect{fill:#f1edf5;stroke:#c3b6cc}.graph-scroll g[aria-pressed=true] rect{stroke:#395b48;stroke-width:2}.graph-scroll text{fill:#2c3a30;font:12px "Segoe UI","Microsoft YaHei",sans-serif}.graph-detail>button{display:block;font-size:12px;margin:5px 0;text-align:left}
+@media(max-width:520px){:host{top:5px!important;right:5px!important;bottom:5px!important}aside{width:min(420px,calc(100vw - 10px))}header,footer{padding:9px}}
+@media(prefers-color-scheme:dark){aside{background:#242a25;color:#e4e9e3;border-color:#414b43}header,form,#old{background:#2c352d;border-color:#424d43}article,textarea{background:#29302a;color:#e5eae4;border-color:#465347}button{background:#354137;color:#e1e8df;border-color:#465448}button:hover{background:#415045}footer{border-color:#414c43}aside small,summary,kbd,#status,#empty,form label,.link{color:#bdc9bc}.uncertain{color:#e2c78b}}
+
+.review-mode>#old{display:none}

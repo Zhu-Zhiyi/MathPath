@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from academic_tutor import MATH_TUTOR
 from graph_builder import (KnowledgeGraph, NodeId, RubricCriterion, StudyPlan,
                            StudyTask, strict_output_schema)
 from lesson_builder import (Lesson, _curated_lesson, _is_curated_graph,
@@ -259,7 +260,7 @@ def build_learning_feedback(graph: KnowledgeGraph, node_id: str, task_id: str,
     prompt = json.dumps({"graph": graph.model_dump(), "task": task.model_dump(),
                          "answer": answer, "hint_level": hint_level}, ensure_ascii=False)
     output = generate_text(prompt, model=configuration.model, configuration=configuration,
-                           instructions=FEEDBACK_INSTRUCTIONS, json_schema=Feedback.model_json_schema())
+                           instructions=FEEDBACK_INSTRUCTIONS+"\n"+MATH_TUTOR+"\n若某步有问题，在对应 comment 引述具体步骤，区分错误与尚缺论证，写出可验证的修正。", json_schema=Feedback.model_json_schema())
     if not isinstance(output, str) or len(output) > 30000:
         raise StudyError("模型反馈未通过格式校验，请重试或使用本地参考。")
     try:

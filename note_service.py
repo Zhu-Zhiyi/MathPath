@@ -41,6 +41,8 @@ def default_directory():
 
 
 def settings():
+    from workspace_store import subdirectory
+    folder=subdirectory('notes')
     path=root()/"settings.json"
     if path.exists():
         if path.is_symlink() or path.stat().st_size>8192: raise lectures.LectureError("笔记设置无法读取，请重新选择目录。",503)
@@ -49,6 +51,8 @@ def settings():
         target=default_directory()
         mirror=Path.home()/"iCloudDrive"/"notebook(copy)"
         value={"directory":str(target),"mirror_directory":str(mirror) if not os.environ.get("MATHPATH_NOTES_DEFAULT_DIR") and mirror.is_dir() and target.name=="notebook" else ""}
+    if folder is not None:
+        value={'directory':str(folder),'mirror_directory':value['mirror_directory'] if Path(value['directory']).resolve()==folder else ''}
     base=Path(value["directory"])
     names=[]
     if base.is_dir():
@@ -65,7 +69,30 @@ class DirectoryInput(BaseModel):
     mirror_directory:str=Field(default="",max_length=1000)
 
 
+class CategoryInput(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True)
+    name:str=Field(min_length=1,max_length=160)
+
+
+@router.post('/notes/categories')
+async def create_category(request:Request):
+    body=await tutor_payload(request,CategoryInput)
+    name=body.name.strip()
+    if (not name or name.startswith('.') or name.endswith(('.', ' ')) or re.search(r'[<>:"/\\|?*\x00-\x1f]',name)
+            or name.upper().split('.')[0] in {'CON','PRN','AUX','NUL',*[f'COM{i}' for i in range(1,10)],*[f'LPT{i}' for i in range(1,10)]}):
+        raise HTTPException(status_code=422,detail='课程名称不能包含路径或系统保留字符。')
+    base=Path(settings()['directory']).resolve();target=base/name
+    if target.is_symlink() or (target.exists() and not target.is_dir()):raise HTTPException(status_code=409,detail='同名位置不是普通文件夹。')
+    if not target.resolve().is_relative_to(base):raise HTTPException(status_code=422,detail='课程文件夹超出工作区。')
+    target.mkdir(parents=True,exist_ok=True)
+    return settings()
+
+
 def set_directory(body):
+    from workspace_store import subdirectory
+    active=subdirectory('notes')
+    if active is not None and Path(body.directory).expanduser().resolve()!=active:
+        raise lectures.LectureError('笔记目录由当前工作区管理；请在设置中切换工作区文件夹。',409)
     value={}
     for key in ("directory","mirror_directory"):
         text=getattr(body,key).strip()
@@ -307,7 +334,8 @@ memories由你主动提取本次讲过的定理供自动记忆，完整陈述与
         category=doc.category if body.category=="auto" else body.category
         if category not in config["categories"]:raise lectures.LectureError("笔记分类不在所选目录的分类列表中。",422)
         base=Path(config["directory"]).resolve()
-        relative=Path("Type C 讲课笔记") if body.note_type=="C" and "Type C 讲课笔记" not in base.parts else Path()
+        from workspace_store import active_directory
+        relative=Path("Type C 讲课笔记") if active_directory() is None and body.note_type=="C" and "Type C 讲课笔记" not in base.parts else Path()
         if base.name!=category:relative/=category
         title=re.sub(r'[<>:"/\\|?*\x00-\x1f]',"_",doc.title).strip(" .")[:65] or "数学笔记"
         stem=f"{body.content_date}_{title}__{body.request_id[:8]}"

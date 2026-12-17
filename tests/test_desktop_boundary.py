@@ -30,6 +30,20 @@ class DesktopBoundaryTests(unittest.TestCase):
                                     json={"graph": graph, "known_ids": []})
         self.assertEqual(response.status_code, 200)
 
+    def test_chrome_setup_is_directly_discoverable_and_passive(self):
+        with patch.object(main, "generate_text") as model:
+            settings = self.client.get('/static/appearance.js').text
+            self.assertIn('Chrome 插件连接', settings)
+            self.assertIn("plugin.href='/canvas-setup#pair-section'", settings)
+            page = self.client.get('/canvas-setup')
+            self.assertEqual(page.status_code, 200)
+            self.assertIn('pair-guide', page.text)
+            guide = self.client.get('/static/canvas_guide.js').text
+            self.assertIn('manifest.json', guide)
+            self.assertIn('复制连接页地址', guide)
+            self.assertNotIn('box.open=!v.connected', guide)
+            model.assert_not_called()
+
     def test_foreign_host_cannot_reach_model(self):
         with patch.object(main, "build_graph") as model:
             for host in ["untrusted.example:8123", "127.0.0.1.evil.example:8123", "127.0.0.1:8124"]:
@@ -63,7 +77,7 @@ class DesktopLoginHintTests(unittest.TestCase):
     def test_packaged_login_errors_point_to_menu(self):
         with patch.object(sys, "frozen", True, create=True):
             result = str(chatgpt_login.LoginError("尚未登录 ChatGPT，请运行 chatgpt_login.py 完成登录。"))
-        self.assertIn("MathPath → 连接 ChatGPT", result)
+        self.assertIn("设置 → 模型 / API 设置 → 登录 / 重新连接 ChatGPT", result)
         self.assertNotIn("chatgpt_login.py", result)
 
     def test_source_hint_and_safe_transport_diagnosis_are_preserved(self):

@@ -26,7 +26,7 @@ import webbrowser
 from uuid import uuid4
 
 APP_NAME = "MathPath"
-APP_VERSION = "0.6.4"
+APP_VERSION = "0.6.16"
 RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
 
@@ -562,7 +562,6 @@ def _check_full_backup(server: LocalServer, graph: dict, lesson: dict, task: dic
 
 def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) -> dict:
     import webview
-    from webview.menu import Menu, MenuAction, MenuSeparator
 
     version = runtime_version()
     webview.settings["ALLOW_DOWNLOADS"] = True
@@ -571,6 +570,11 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
     webview.settings["IGNORE_SSL_ERRORS"] = False
     class NotesApi:
         _window = None
+
+        def open_canvas_guide(self):
+            import webbrowser
+            webbrowser.open(server.url + "canvas-setup")
+            return True
 
         def choose_notes_folder(self):
             selected = self._window.create_file_dialog(webview.FileDialog.FOLDER)
@@ -583,32 +587,7 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
     result = {}
     notes_api._window = window
 
-    def notify(message: str, title: str = APP_NAME) -> None:
-        ctypes.windll.user32.MessageBoxW(None, message, title, 0x40)
-
-    def connect_chatgpt() -> None:
-        from chatgpt_connection import start_connection
-        status = start_connection()
-        notify(status["message"] + "\n\n可在「模型/API 设置」选择 ChatGPT 查看登录状态。保存服务选择后才会切换模型来源。")
-
-    menu = [Menu(APP_NAME, [
-        MenuAction("模型/API 设置…", lambda: window.evaluate_js("document.getElementById('model-settings-button').click()")),
-        MenuAction("连接 ChatGPT…", connect_chatgpt),
-        MenuAction("Canvas 伴学设置（在浏览器打开）…", lambda: webbrowser.open(server.url + "research-workbench")),
-        MenuAction("使用说明", lambda: notify(
-            "同调、秩—零度定理和 ε–δ 极限证明三个样例可从下拉框选择并直接学习，无需登录。\n\n"
-            "新用户默认使用交大平台的 DeepSeek（deepseek-reasoner）。生成自己的学习图前，请点击「MathPath → 模型/API 设置」，填写自己的交大平台 API 密钥后保存；也可切换 ChatGPT 或其他 API。\n\n"
-            "选择 ChatGPT 后，设置页会显示「登录 / 重新连接 ChatGPT」按钮；也可使用菜单「连接 ChatGPT」。两处共用一个登录流程。\n\n"
-            "登录不会自动保存服务选择或生成内容。API 密钥由 Windows 加密保存，设置页不回显原文。\n\n"
-            "「历史 / 项目」保存学习图、卡片、笔记、作答与复习时间；可多选移动或删除历史。删除项目会保留历史并移到未分类。\n\n"
-            "开放题的本地对照只提供参考要点；模型候选反馈需要你明确点击，并仍需核对。\n\n"
-            "右下角「提问」打开可移动对话框，拖动标题栏调整位置，拖动右下角改变大小；问答随当前学习历史保存。\n\n"
-            "回答失败或只能给出暂定解释时，问题会进入「未解决问题」；你也可以手动保留问题，并明确标记已解决或重新打开。删除学习历史仍保留问题的原目标和知识点名称。\n\n"
-            "过于宽泛的目标会先提供具体方向供选择；选择证明模式，或标记知识点的三项掌握能力后，可查看经过核对的参考书目录。\n\n"
-            "学习记录保存在这台电脑的当前 Windows 用户下。「历史 / 项目」中的「完整备份学习库」保存全部项目、历史与问题；恢复时先预览数量，再确认添加，当前记录继续保留。账号与模型连接需在每台电脑单独配置。\n\n"
-            "关闭应用窗口会同时停止 MathPath 本机服务。")),
-        MenuSeparator(), MenuAction("退出", window.destroy),
-    ])]
+    # Navigation and settings live in the application; no duplicate native menu row.
 
     def evaluate_async(script: str) -> dict:
         """Use pywebview's Promise callback and wait for its resolved result."""
@@ -625,6 +604,53 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             failed_flags = [key for key, flag in value.items() if type(flag) is bool and not flag] if isinstance(value, dict) else []
             raise DesktopError("window-promise-check-failed:" + sys._getframe(1).f_code.co_name + ":" + ",".join(failed_flags))
         return value
+
+    def inspect_model_editor_events() -> dict:
+        """Real DOM event order, synthetic metadata only; no credentials or saves on disk."""
+        return evaluate_async("""(async () => {
+          const originalFetch=window.fetch;
+          const choices=['study-model-profile','chat-model-profile'].map(id=>[id,document.getElementById(id)?.value||'']);
+          const stored=choices.map(([id])=>{const key='mathpath-model-'+(id.startsWith('study')?'study':'chat');return [key,localStorage.getItem(key)];});
+          let saved={provider:'api',base_url:'https://synthetic.invalid/v1',model:'synthetic-api',api_format:'chat_completions',output_mode:'json_object',has_api_key:true,revision:'synthetic-1'};
+          let profiles=[],posts=0,rejectProfile=true;
+          const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
+          window.fetch=async (url,options={})=>{
+            if(url==='/settings/model/profiles'&&options.method==='POST'){
+              ++posts;if(rejectProfile)return reply({detail:'synthetic rejected save'},400);
+              const body=JSON.parse(options.body);const item={...body,id:'11111111-2222-4333-8444-555555555555',has_api_key:true};delete item.api_key;profiles=[item];return reply(item);
+            }
+            if(url==='/settings/model/profiles')return reply({default:saved,profiles});
+            if(url==='/settings/model'&&options.method==='POST'){++posts;const body=JSON.parse(options.body);saved={...body,has_api_key:true,revision:'synthetic-'+(posts+1)};delete saved.api_key;return reply(saved);}
+            if(url==='/settings/model')return reply(saved);
+            if(url==='/settings/chatgpt/models')return reply({models:[{id:'synthetic-gpt-a',name:'Synthetic A'},{id:'synthetic-gpt-b',name:'Synthetic B'}]});
+            return originalFetch(url,options);
+          };
+          const wait=async condition=>{const deadline=Date.now()+5000;while(!condition()){if(Date.now()>deadline)throw Error('synthetic-editor-timeout');await new Promise(r=>setTimeout(r,20));}};
+          try{
+            openModelSettings();await wait(()=>!modelSettingsLoading&&!modelSettingsSaving);await MathPathModels.refresh();
+            const provider=document.getElementById('model-provider');provider.value='chatgpt';provider.dispatchEvent(new Event('change',{bubbles:true}));
+            await wait(()=>document.getElementById('chatgpt-model-select').options.length>=3);
+            const pick=document.getElementById('chatgpt-model-select');pick.value='synthetic-gpt-b';
+            pick.dispatchEvent(new Event('input',{bubbles:true}));pick.dispatchEvent(new Event('change',{bubbles:true}));
+            const draft=document.getElementById('model-model').value==='synthetic-gpt-b'&&pick.value==='synthetic-gpt-b'&&document.getElementById('model-settings-draft').textContent.includes('synthetic-gpt-b');
+            await MathPathModels.saveEditor(true);
+            const persisted=saved.model==='synthetic-gpt-b'&&document.getElementById('model-actual-selection').textContent.includes('synthetic-gpt-b')&&choices.every(([id])=>document.getElementById(id).selectedOptions[0].textContent.includes('synthetic-gpt-b'));
+            const target=document.getElementById('saved-model-profile');target.value='new';target.dispatchEvent(new Event('change',{bubbles:true}));
+            const name=document.getElementById('model-profile-name');name.value='Synthetic API';name.dispatchEvent(new Event('input',{bubbles:true}));
+            provider.value='api';provider.dispatchEvent(new Event('change',{bubbles:true}));
+            document.getElementById('model-base-url').value='https://synthetic.invalid/v1';document.getElementById('model-model').value='synthetic-api';document.getElementById('model-api-key').value='synthetic-test-only';
+            await MathPathModels.saveEditor(true);
+            const rejected=document.getElementById('model-settings-draft').textContent.includes('保存失败')&&choices.every(([id])=>document.getElementById(id).value==='')&&saved.model==='synthetic-gpt-b';
+            rejectProfile=false;document.getElementById('model-api-key').value='synthetic-test-only';await MathPathModels.saveEditor(true);
+            const named=choices.every(([id])=>document.getElementById(id).value==='11111111-2222-4333-8444-555555555555')&&document.getElementById('model-actual-selection').textContent.includes('synthetic-api');
+            return {ok:draft&&persisted&&rejected&&named,model_picker_input_change_order:draft,model_saved_selection_visible:persisted,model_failed_save_preserves_selection:rejected,named_model_save_switch_visible:named,synthetic_ui_posts:posts};
+          }catch{return {ok:false};}
+          finally{
+            window.fetch=originalFetch;for(const [key,value]of stored){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}
+            for(const [id,value]of choices){const s=document.getElementById(id);s.value=value;s.dispatchEvent(new Event('change',{bubbles:true}));}
+            await loadModelSettings();await MathPathModels.refresh();document.getElementById('model-settings-close').click();
+          }
+        })()""")
 
     def settled_library(action: str, condition: str) -> dict:
         return evaluate_async("(async () => { try { " + action + "; "
@@ -806,6 +832,7 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
     def inspect_scope_and_books(target_id: str) -> dict:
         """Check visible choices and textbook links without confirming generation."""
         scope = evaluate_async("(async () => { try { "
+            "document.getElementById('lesson-close').click(); [...document.querySelectorAll('.desktop-navigation button')].find(b=>b.textContent==='新学习')?.click(); "
             "const input = document.getElementById('goal-input'); const original = input.value; const originalHistory = currentHistory.id; const originalGoal=currentHistory.goal; "
             "const originalGraph = JSON.stringify(graph); input.value = '我想学数学'; input.dispatchEvent(new Event('input', {bubbles:true})); "
             "document.getElementById('goal-form').requestSubmit(); const deadline = Date.now() + 15000; "
@@ -819,11 +846,12 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             "&& currentHistory.id === originalHistory && JSON.stringify(graph) === originalGraph && !graphLoading; "
             "await flushHistory(); const goalPreserved=currentHistory.goal === originalGoal; "
             "input.value = original; input.dispatchEvent(new Event('input', {bubbles:true})); "
-            "return {ok: visible && unselected && chosen && cancelled && goalPreserved && choices.length >= 3 && choices.length <= 5}; "
+            "return {ok: visible && unselected && chosen && cancelled && goalPreserved && choices.length >= 3 && choices.length <= 5,visible,unselected,chosen,cancelled,goalPreserved}; "
             "} catch { return {ok:false}; } })()")
         if not scope.get("ok"):
             raise DesktopError("broad-goal-choice-cancel-ui-failed")
         books = evaluate_async("(async () => { try { "
+            "[...document.querySelectorAll('.desktop-study-tools button')].find(b=>b.textContent==='复习与练习')?.click(); "
             "const mode = document.getElementById('study-mode'); const originalMode = mode.value; "
             "mode.value = 'proof'; mode.dispatchEvent(new Event('change', {bubbles:true})); "
             "const deadline = Date.now()+15000; while(Date.now()<deadline && !document.querySelector('#goal-books-content .reference-book a')) await new Promise(r=>setTimeout(r,40)); "
@@ -832,7 +860,7 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             "const proof = Boolean(link && !link.closest('[hidden]') && getComputedStyle(link).visibility === 'visible' "
             "&& rect.width>30 && rect.height>10 && rect.top<innerHeight && rect.bottom>0 "
             "&& link.textContent === 'Algebraic Topology' && link.href === 'https://pi.math.cornell.edu/~hatcher/AT/ATpage.html'); "
-            "mode.value='intuition'; mode.dispatchEvent(new Event('change',{bubbles:true})); document.getElementById('mastery-all').click(); "
+            "mode.value='intuition'; mode.dispatchEvent(new Event('change',{bubbles:true})); openLesson(" + json.dumps(target_id) + "); document.getElementById('mastery-all').click(); "
             "const lessonDeadline=Date.now()+15000; while(Date.now()<lessonDeadline && !document.querySelector('#lesson-books-content .reference-book a')) await new Promise(r=>setTimeout(r,40)); "
             "const section=document.getElementById('lesson-books'); section.scrollIntoView({block:'center'}); const specific=document.querySelector('#lesson-books-content .reference-book a'); "
             "const specificRect=specific?.getBoundingClientRect(); const complete=Boolean(!section.hidden && specific && !specific.closest('[hidden]') "
@@ -1011,6 +1039,26 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             else:
                 raise DesktopError("page-not-ready")
             target_id = server.request("example")["target_id"]
+            tree_checks = evaluate_async("""(async()=>{try{
+                if(!window.MathPathTree)return {ok:false};
+                const root=document.getElementById('recent-studies-toggle');
+                const closed=root.getAttribute('aria-expanded')==='false';root.click();
+                await window.MathPathTree.refresh();
+                const item=document.querySelector('#recent-studies-items .tree-record-title');
+                if(!item)return {ok:false};item.click();
+                const until=Date.now()+12000;while(Date.now()<until && !document.querySelector('#recent-studies-items [data-node]'))await new Promise(r=>setTimeout(r,30));
+                const count=document.querySelectorAll('#recent-studies-items [data-node]').length;
+                const target=[...document.querySelectorAll('#recent-studies-items [data-node]')].find(b=>b.dataset.node===graph.target_id);
+                if(!target)return {ok:false};target.click();
+                const end=Date.now()+10000;while(Date.now()<end && (activeLessonId!==graph.target_id || document.getElementById('lesson-content').hidden))await new Promise(r=>setTimeout(r,30));
+                const exact=activeLessonId===graph.target_id && !document.getElementById('lesson-panel').hidden;
+                root.click();
+                return {ok:closed && count===graph.nodes.length && exact && document.getElementById('library-panel').hidden,
+                    closed,count,exact,collapse_keeps_content:!document.getElementById('lesson-panel').hidden};
+            }catch{return {ok:false};}})()""")
+            if not tree_checks.get("ok") or not tree_checks.get("collapse_keeps_content"):
+                raise DesktopError("sidebar-tree-navigation-failed")
+            window.evaluate_js("window.MathPathShell.setView('study')")
             window.evaluate_js("(() => { const target = [...document.querySelectorAll('.graph-node[data-node-id]')]"
                 ".find(node => node.dataset.nodeId === " + json.dumps(target_id) + "); "
                 "if (!target) throw new Error('target-not-found'); "
@@ -1019,10 +1067,12 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             while time.monotonic() < deadline:
                 card = window.evaluate_js("({opened: !document.getElementById('lesson-panel').hidden, "
                     "numbered: /^知识点 [0-9]+ · /.test(document.getElementById('lesson-title').textContent), "
+                    "central: (()=>{const r=document.getElementById('lesson-panel').getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight+1 && r.width>300;})(), "
+                    "modelChoices: document.querySelectorAll('#study-model-profile,#chat-model-profile').length===2, "
                     "followups: document.querySelectorAll('#followup-list .followup-item').length, "
                     "illustration: document.querySelector('#lesson-illustration-viewport svg')?.getAttribute('viewBox') === '0 0 640 360', "
                     "prerequisites: document.querySelectorAll('.prerequisite-item[data-prerequisite-id]').length})")
-                if (card and card.get("opened") and card.get("numbered") and card.get("followups", 0) >= 2
+                if (card and card.get("opened") and card.get("central") and card.get("modelChoices") and card.get("numbered") and card.get("followups", 0) >= 2
                         and card.get("illustration") and card.get("prerequisites", 0) >= 1):
                     break
                 time.sleep(.2)
@@ -1038,7 +1088,7 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             if not practice.get("katex"):
                 raise DesktopError("offline-katex-renderer-not-ready")
             guidance_checks = inspect_scope_and_books(target_id)
-            window.evaluate_js("document.querySelector('.prerequisite-toggle').click()")
+            window.evaluate_js("document.querySelector('.reader-learning-tools').open=true;document.querySelector('.prerequisite-toggle').click()")
             deadline = time.monotonic() + 10
             while time.monotonic() < deadline:
                 preview = window.evaluate_js("(() => { const content = document.querySelector('.prerequisite-preview-content'); "
@@ -1168,10 +1218,11 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             window.evaluate_js("document.getElementById('library-close').click()")
             if not window.evaluate_js("document.getElementById('library-panel').hidden"):
                 raise DesktopError("library-did-not-close")
+            model_editor_checks = inspect_model_editor_events()
             backup_window_checks = inspect_full_backup_ui()
             example_window_checks = inspect_example_switch_ui()
             result.update({"window": "ok", "webview2": version, "dom_loaded": True,
-                           "dom_nodes": observed["nodes"], "numbered_lesson": True,
+                           "dom_nodes": observed["nodes"], "numbered_lesson": True, "sidebar_disclosure_indices_ui": True, "sidebar_index_main_navigation": True, "central_lesson_in_viewport": True, "separate_study_chat_model_choices": True,
                            "followup_exercises": card["followups"], "illustration": True,
                            "prerequisite_items": card["prerequisites"], "prerequisite_preview": True,
                            "api_settings_open_close": True, "api_key_password_field": True,
@@ -1191,6 +1242,7 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
                            "history_batch_move_ui": True, "project_delete_retains_history_ui": True,
                            "history_batch_delete_ui": True})
             result.update(chat_checks)
+            result.update({key:value for key,value in model_editor_checks.items() if key!='ok'})
             result.update(guidance_checks)
             result.update(backup_window_checks)
             result.update(example_window_checks)
@@ -1202,7 +1254,6 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
     # This callback tests the actual native window, then closes it automatically.
     webview.start(inspect_window if smoke else None, gui="edgechromium", debug=False,
                   private_mode=False, storage_path=str(directory / "webview"),
-                  menu=menu,
                   icon=str(RESOURCE_DIR / "mathpath.ico") if (RESOURCE_DIR / "mathpath.ico").exists() else None)
     return result
 

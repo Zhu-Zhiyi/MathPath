@@ -383,6 +383,38 @@ class LibraryStore:
                                       [*arguments, limit, offset]).fetchall()
             return [self._summary(row) for row in rows]
 
+    def search_content(self, query: str) -> list[dict]:
+        """Search saved bodies, not just titles; return bounded snippets and IDs."""
+        if not isinstance(query, str) or not 1 <= len(query.strip()) <= 200:
+            raise _invalid()
+        term = query.strip().casefold()
+        found = []
+        # Filtering is literal; %, _, quotes and SQL syntax have no special meaning.
+        with self._connection() as connection:
+            rows = connection.execute('SELECT id,title,goal,graph_json,state_json FROM histories ORDER BY updated_at DESC,id')
+            for row in rows:
+                graph = json.loads(row['graph_json'])
+                state = json.loads(row['state_json'])
+                texts = [row['title'], row['goal']]
+                texts += [n['label'] for n in graph.get('nodes', [])]
+                def collect(value):
+                    if isinstance(value, str): texts.append(value)
+                    elif isinstance(value, dict):
+                        for v in value.values(): collect(v)
+                    elif isinstance(value, list):
+                        for v in value: collect(v)
+                collect(state.get('lessons', {}))
+                collect(state.get('notes', {}))
+                collect(state.get('chat_turns', []))
+                text = next((s for s in texts if term in s.casefold()), None)
+                if text is not None:
+                    pos = max(0, text.casefold().find(term) - 55)
+                    found.append({'kind':'study', 'id':row['id'], 'title':row['title'],
+                                  'snippet':('…' if pos else '') + text[pos:pos+230],
+                                  'url':'/?history=' + row['id']})
+                    if len(found) >= 81: break
+        return found
+
     def create_history(self, *, title: str, goal: str, graph: KnowledgeGraph | dict,
                        state: StudyState | dict | None = None, project_id: str | None = None,
                        migration_key: str | None = None) -> dict:

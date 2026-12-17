@@ -1,0 +1,11 @@
+"use strict";
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const context={MutationObserver:class{observe(){}disconnect(){}},queueMicrotask};vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../static/interface_text.js'),'utf8'),context);
+const t=context.MathPathText.t;
+assert.equal(t('设置','en'),'Settings');assert.equal(t('设置','dual'),'设置 / Settings');assert.equal(t('Settings','zh'),'设置');
+assert.equal(t('令 T: V→W 是线性映射。','en'),'令 T: V→W 是线性映射。','source text is not machine-translated by UI localization');
+const text={nodeType:3,nodeValue:'保存设置'},root={nodeType:11,childNodes:[text]};
+const observer=context.MathPathText.watch(root,'en');assert.equal(text.nodeValue,'Save settings');observer.set('dual');assert.equal(text.nodeValue,'保存设置 / Save settings');observer.set('zh');assert.equal(text.nodeValue,'保存设置');observer.disconnect();
+const desktop=fs.readFileSync(path.join(__dirname,'../static/sidebar_tree.js'),'utf8');assert(desktop.includes('await openHistory(id)'),'recent entries open the selected history');
+console.log('PASS interface language: Chinese/English/bilingual roundtrip, source preservation, reversible labels and recent-history routing.');

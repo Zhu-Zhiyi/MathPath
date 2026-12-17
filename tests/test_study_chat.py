@@ -35,6 +35,45 @@ def small_graph():
 
 
 class StudyChatTests(unittest.TestCase):
+    def test_only_attributable_math_corrections_survive_and_roundtrip(self):
+        question = "我的证明：由单射立即得到满射。"
+        correction = {"kind":"invalid", "quote":"由单射立即得到满射", "reason":"反例是实数到平面的包含映射。", "repair":"补充有限维同维条件。"}
+        for free, quote, keep in [(False, correction["quote"], True), (False, "不是我说的", False), (True, correction["quote"], False)]:
+            item = dict(correction, quote=quote)
+            payload = {"response":"检查像是否覆盖目标。", "source":"model_candidate", "review_required":True,
+                       "answer_status":"answered", "theorems":[], "correction":item}
+            with patch.object(teaching_help,"generate_text",return_value=json.dumps(payload)):
+                result = build_learning_chat(ChatInput(question=question,use_model=True,context_mode="free" if free else "context"))
+            self.assertEqual(result.model_dump().get("correction"), item if keep else None)
+            if keep:
+                saved = ChatTurn.model_validate(turn(question=question,source="model_candidate",correction=item))
+                self.assertEqual(saved.model_dump()["correction"], item)
+
+    def test_free_mode_rejects_attached_course_context(self):
+        for extra in ({"graph": small_graph()}, {"history_id": str(uuid4())},
+                      {"node_id": "target"}, {"turns": [turn(node_id="target")]}):
+            with self.subTest(extra=extra), self.assertRaises(ValidationError):
+                ChatInput(question="怎么整理旅行清单？", context_mode="free", **extra)
+
+    def test_free_question_has_own_turns_without_course_or_memory_recall(self):
+        captured = {}
+        def generate(prompt, **kwargs):
+            captured.update(json.loads(prompt))
+            self.assertIn("不限于原学习内容或数学", kwargs["instructions"])
+            return json.dumps({"response": "可以按衣物、证件和日用品分组。", "source": "model_candidate",
+                               "review_required": True, "answer_status": "answered", "theorems": []})
+        with patch.object(teaching_help, "generate_text", side_effect=generate), \
+                patch("research_memory.recall_candidates", side_effect=AssertionError("自由提问不读取课程记忆")), \
+                patch("research_memory.remember"):
+            answer = build_learning_chat(ChatInput(question="怎么整理旅行清单？", context_mode="free", use_model=True,
+                                                   turns=[turn(question="我要去旅行", response="计划去几天？")]))
+        self.assertIn("证件", answer.response)
+        self.assertEqual(captured["scope"], "free")
+        self.assertEqual(captured["turns"][0]["question"], "我要去旅行")
+        self.assertEqual(captured["candidate_memory"], [])
+        for field in ("graph", "lesson", "node_id", "math_context", "current_learning_goal", "reference_node_id"):
+            self.assertIsNone(captured[field])
+
     def setUp(self):
         import chatgpt_login
         import llm_client

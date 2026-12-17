@@ -108,10 +108,11 @@
       addList(content, "识别范围与缺口", a.coverage_notes);
       addList(content, "本段仍需核对", a.uncertainties, true);
     }
-    if(lecture.analysis_config?.pipeline){
+    if(lecture.analysis_config?.pipeline && (!clip.frames || clip.frames.length)){
       const d=node('details');d.append(node('summary','','对照本段原画面（抽样参考）'));content.append(d);
-      for(let n=0;n<Math.ceil((clip.end_seconds-clip.start_seconds)/60);n++){
-        const fig=node('figure'),img=node('img');img.loading='lazy';img.alt=`第 ${clip.index+1} 段原画面 ${n+1}`;img.style.maxWidth='100%';img.src=`/lectures/${lecture.id}/frames/${clip.index*10+n}`;fig.append(img);d.append(fig);
+      const frames=clip.frames || Array.from({length:Math.ceil((clip.end_seconds-clip.start_seconds)/60)},(_,n)=>({index:clip.index*10+n}));
+      for(const [n,frame] of frames.entries()){
+        const fig=node('figure'),img=node('img');img.loading='lazy';img.alt=`第 ${clip.index+1} 段原画面 ${n+1}`;img.style.maxWidth='100%';img.src=`/lectures/${lecture.id}/frames/${frame.index}`;fig.append(img);if(Number.isFinite(frame.time_seconds))fig.append(node('figcaption','',clock(frame.time_seconds)));d.append(fig);
       }
     }
     content.scrollTop = 0; highlight();

@@ -59,7 +59,7 @@ def download(asset,target,cancel,progress):
   previous=-1
   while size<asset['bytes']:
    check(cancel);end=min(asset['bytes']-1,size+8*1024**2-1)
-   headers={'User-Agent':'MathPath-local-recognition/0.6.4','Range':f'bytes={size}-{end}','Cache-Control':'no-cache'}
+   headers={'User-Agent':'MathPath-local-recognition/0.6.5','Range':f'bytes={size}-{end}','Cache-Control':'no-cache'}
    req=urllib.request.Request(asset['url'],headers=headers)
    with opener.open(req,timeout=45) as response:
     if response.status==206:

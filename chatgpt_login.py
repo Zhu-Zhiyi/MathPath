@@ -56,9 +56,9 @@ class LoginError(Exception):
 
     def __init__(self, message=""):
         if getattr(sys, "frozen", False):
-            message = str(message).replace("请检查注册配置后运行 chatgpt_login.py", "请点击「MathPath → 连接 ChatGPT」重试")
-            message = message.replace("运行 chatgpt_login.py", "点击「MathPath → 连接 ChatGPT」")
-            message = message.replace("重新运行脚本", "再次点击「MathPath → 连接 ChatGPT」")
+            message = str(message).replace("请检查注册配置后运行 chatgpt_login.py", "请打开「设置 → 模型 / API 设置 → 登录 / 重新连接 ChatGPT」重试")
+            message = message.replace("运行 chatgpt_login.py", "打开「设置 → 模型 / API 设置 → 登录 / 重新连接 ChatGPT」")
+            message = message.replace("重新运行脚本", "再次打开「设置 → 模型 / API 设置 → 登录 / 重新连接 ChatGPT」")
         super().__init__(message)
 
 
@@ -537,6 +537,8 @@ def run_login():
         return
     print("订阅权限：已授权 MathPath 使用 ChatGPT 额度。")
     catalog = request_json(RESOURCE + "/models", bearer=tokens["access_token"])
+    from chatgpt_models import save as save_model_catalog
+    save_model_catalog(catalog)
     models = catalog.get("models")
     if not isinstance(models, list):
         raise LoginError("登录已保存，但可用模型列表格式不符合预期。")
