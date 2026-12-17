@@ -151,6 +151,84 @@ class LabTests(unittest.TestCase):
         chosen=self.client.post(self.base+'/questions/'+record['id']+'/status',json={'status':'selected','expected_revision':state['revision']}).json()
         self.assertTrue(chosen['questions'][0]['review_required'])
 
+    def test_no_provider_explains_the_offline_option_before_generation(self):
+        with patch.object(lab,'resolve_generation_config',side_effect=lab.SettingsError('missing')), \
+                patch.object(lab,'model_value') as generate:
+            response=self.client.post(self.base+'/rounds',json={'problem':'测试未配置状态。','mode':'team'})
+            self.assertEqual(response.status_code,422)
+            self.assertIn('免登录',response.text)
+            generate.assert_not_called()
+            self.assertEqual(self.client.get(self.base).json()['rounds'],[])
+
+    def test_four_role_parallel_handoff_and_separate_quick_cache(self):
+        from threading import Barrier
+        gate=Barrier(2,timeout=4)
+        question='检查这个候选。'
+        seen={}
+        def generate(payload,instructions,schema,config):
+            if instructions.startswith(lab.PROVE) or instructions.startswith(lab.EXPLORE):
+                role='attempt' if instructions.startswith(lab.PROVE) else 'explore'
+                seen[role]=set(payload)
+                gate.wait()
+                return {'route':role,'argument':role+' private hypothesis','dependency':'hypothesis'}
+            if schema is lab.MergedDraft:
+                seen['merge']=payload
+                return {'route':'chosen route','argument':'joint argument','dependency':'check this',
+                        'decision':'keep the lemma, drop the assumption'}
+            if schema is lab.Audit:
+                seen['audit']=payload
+                return {'verdict':'gap','finding':'finding','check':'check','next_step':'next'}
+            return {'route':'quick','argument':'quick argument','dependency':'missing condition'}
+        body={'mode':'team','problem':question}
+        with patch.object(lab,'model_value',side_effect=generate) as model:
+            result=self.client.post(self.base+'/rounds',json=body)
+            self.assertEqual(result.status_code,200,result.text)
+            row=result.json()['rounds'][0]
+            self.assertEqual(model.call_count,4)
+            self.assertEqual(seen['attempt'],seen['explore'])
+            self.assertFalse({'attempt','explore'}&seen['attempt'])
+            self.assertEqual(seen['merge']['attempt']['route'],'attempt')
+            self.assertEqual(seen['merge']['explore']['route'],'explore')
+            self.assertEqual(set(seen['audit']),{'exact_problem','proposed_argument'})
+            self.assertNotIn('private hypothesis',str(seen['audit']))
+            self.assertNotIn('decision',seen['audit']['proposed_argument'])
+            self.assertEqual(row['roles']['decision'],'keep the lemma, drop the assumption')
+            self.assertEqual(self.client.post(self.base+'/rounds',json=body).status_code,200)
+            self.assertEqual(model.call_count,4)
+            quick=self.client.post(self.base+'/rounds',json={'problem':question}).json()['rounds']
+            self.assertEqual(model.call_count,6)
+            self.assertEqual([r['mode'] for r in quick],['team','quick'])
+            self.assertEqual(self.client.post(self.base+'/rounds',json={'mode':'unknown','problem':question}).status_code,422)
+            self.assertEqual(model.call_count,6)
+        exported=self.client.get(self.base+'/markdown').text
+        self.assertIn('合稿依据',exported)
+        self.assertIn('attempt private hypothesis',exported)
+        self.assertNotIn('synthetic-key',exported)
+
+    def test_team_keeps_completed_work_when_a_leg_merge_and_review_fail(self):
+        from collections import Counter
+        calls=Counter()
+        def generate(payload,instructions,schema,config):
+            role=('attempt' if instructions.startswith(lab.PROVE) else
+                  'explore' if instructions.startswith(lab.EXPLORE) else
+                  'merge' if schema is lab.MergedDraft else 'review')
+            calls[role]+=1
+            if role!='attempt' and calls[role]==1:
+                raise RuntimeError('test condition')
+            draft={'route':role,'argument':'a','dependency':'b'}
+            if role=='merge':return {**draft,'decision':'basis'}
+            if role=='review':return {'verdict':'gap','finding':'finding','check':'check','next_step':'next'}
+            return draft
+        body={'problem':'起草、合稿与审查的失败恢复测试','mode':'team'}
+        with patch.object(lab,'model_value',side_effect=generate):
+            for expected in (502,502,502,200):
+                reply=self.client.post(self.base+'/rounds',json=body)
+                self.assertEqual(reply.status_code,expected,reply.text)
+                self.assertEqual(self.client.get(self.base).json()['requests'],{})
+            self.assertEqual(calls,Counter(attempt=1,explore=2,merge=2,review=2))
+            self.assertEqual(len(reply.json()['rounds']),1)
+            self.assertFalse(any(k.startswith('team:') for k in lab.read(self.w)['requests']))
+
     def test_round_checkpoint_review_continuation_and_handoff(self):
         from io import BytesIO
         from zipfile import ZipFile

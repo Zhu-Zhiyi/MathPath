@@ -17,7 +17,7 @@
 <section id="research-lab" class="panel" aria-labelledby="lab-title">
 <h2 id="lab-title">研究一个数学问题</h2>
 <p class="muted">有现成的推导和复核意见？<a href="/static/review.html" target="_blank" rel="noopener noreferrer">在本机定位原句，试算 43 点染色</a></p>
-<form id="round-form"><label>你想弄清什么？<textarea id="round-problem" rows="2" maxlength="4000" placeholder="例如：去掉有限维这个条件，结论还成立吗？"></textarea></label><details class="engine-choice"><summary>研究方式</summary><label>使用工具<select id="engine-choice"><option value="auto">自动选择</option><option value="math-lab">math-lab · 尝试并检查</option><option value="do-math">do-math · 证明与形式化</option><option value="quick">快速推演 · 当前模型</option></select></label></details><button class="primary-button" type="submit">开始研究</button><small>研究工具使用本机 Codex。每轮最多 20 分钟，可随时停止。</small></form>
+<form id="round-form"><label>你想弄清什么？<textarea id="round-problem" rows="2" maxlength="4000" placeholder="例如：去掉有限维这个条件，结论还成立吗？"></textarea></label><details class="engine-choice" open><summary>研究方式</summary><label>选择流程<select id="engine-choice"><option value="quick" selected>快速推演 · 起草和复核（2 次生成）</option><option value="team">四岗协作 · 两路并行、合稿和复核（4 次生成）</option><option value="auto">自动选择外部工具</option><option value="math-lab">math-lab · 尝试并检查</option><option value="do-math">do-math · 证明与形式化</option></select></label></details><button class="primary-button" type="submit">开始研究</button><small id="round-mode-hint">调用当前模型起草一次，再单独复核一次。草稿保存后可继续复核。</small></form>
 <p id="round-status" role="status"></p><div id="engine-history" aria-label="本机研究进度"></div><div id="round-history"></div>
 </section>
 <section id="paper-library" class="panel" aria-labelledby="paper-library-title"><h2 id="paper-library-title">读论文</h2>

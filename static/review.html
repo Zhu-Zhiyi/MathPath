@@ -101,6 +101,10 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
 @media (max-width:700px){.bar{align-items:flex-start;flex-direction:column;gap:0;padding-top:9px}.brand{font-size:23px}.brand span{font-size:15px}.sheet{display:block}.left{border:0;border-bottom:1px solid var(--hair)}nav{gap:22px}nav button{font-size:15px;padding:4px 0 8px}main{padding-top:18px}.lead,#query{font-size:16px}#query{height:92px}.sheet,.proof{margin-top:16px}.actions+.actions{margin-top:5px}#compute{width:100%}.setrow{gap:6px}#distances{flex-basis:100%;width:100%;font-size:15px}.setrow label{font-size:15px}.numbers span{font-size:13px}.numbers strong{font-size:clamp(19px,5.4vw,25px)}.primary{padding:10px 17px}.numbers{margin:0 -8px}.sectionbar{align-items:baseline;flex-wrap:wrap}.explain{margin-top:7px}#items .tag{flex-basis:22px}#items li{flex-wrap:wrap}#items .line{flex-basis:calc(100% - 32px)}#items li .use{margin-left:29px}.actions .linkbutton{padding:8px 0}footer{flex-wrap:wrap;gap:9px}.caption,.secondary{font-size:14px}#presets .caption{display:none}#reviewSelect label,.custom>label{padding-top:0}}
 #distances{min-height:0;resize:vertical;height:48px;line-height:26px;padding:10px 12px}
 #task{font-size:15px;color:var(--blue);margin:.1em 0 .4em}
+.routes{display:grid;grid-template-columns:3.4em auto;gap:6px 10px;margin:12px 0}.routes dt{color:var(--blue);font-weight:650}.routes dd{margin:0}
+#twoRoutes{border-top:1px solid var(--hair);margin-top:5px;padding-top:4px}
+#quoteInput{min-height:48px;height:64px}#oneResult{font-weight:600;margin:4px 0 14px}
+#twoRoutes summary{font-size:15px}#useExtracted{margin-top:2px}
 #graph{width:215px;flex-shrink:0;max-width:100%;margin:4px 18px 0;color:var(--blue)}
 #graph .edge{stroke:currentColor;stroke-width:2.6}
 #graph .hit{cursor:pointer;stroke:transparent;stroke-width:14px}
@@ -140,7 +144,7 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
     <p id="task" hidden>试用任务　请定位一条复核意见，枚举五点组，再到「试用反馈」记录你的判断。</p>
     <h1>没有全红的五点组，问题就解决了吗？</h1>
     <p class="lead">把 43 个点两两连线。目标是给每条边涂红或蓝，让任何五个点之间的十条边都不全同色。</p>
-    <p class="caption">以下文字根据一轮实际推演和复核整理。排序和计数在本机实时计算。</p>
+    <p class="caption">论断根据实际推演整理，复核意见可改写。排序和计数都在本机实时计算。</p>
   </section>
   <section id="own" hidden>
     <p class="overline">本地文本检索</p>
@@ -171,6 +175,7 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
       </div>
       <div class="actions"><button class="primary" id="locate">定位原句</button><span id="shortcut" class="caption">也可按 Ctrl + Enter</span></div>
       <p id="rankStatus" role="status" class="explain">按文字关联查找。原句是否成立，还需要核对。</p>
+      <button id="useExtracted" class="linkbutton" hidden>验算意见中提到的五个点</button>
     </div>
     <div class="right">
       <div class="sectionbar"><h2 id="resultHeading">推导中的四条论断</h2><span id="stateTag" class="caption">原文顺序</span></div>
@@ -188,6 +193,21 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
       <button class="primary" id="compute">枚举所有五点组</button>
     </div>
     <div class="actions"><button id="restore" class="linkbutton">恢复原候选</button><button id="change" class="linkbutton">换一组距离</button><button id="invert" class="linkbutton">红蓝互换</button></div>
+    <details id="twoRoutes">
+      <summary>主攻和探索给出的五个点不同，哪组成立？</summary>
+      <p class="secondary">两组点来自一次实际运行的四岗协作，使用 Gemini，墙钟时间约 4 分 28 秒。下面按原输出整理。</p>
+      <dl class="routes"><dt>主攻</dt><dd>取 0、3、8、13、21，检查十条边的距离。</dd>
+        <dt>探索</dt><dd>先列出蓝边距离，再找到 0、3、8、13、16。</dd>
+        <dt>合稿</dt><dd>两组都可用。选末点为 16 的一组，只需核对 6 种不同距离。</dd>
+        <dt>复核</dt><dd>逐边重算。这个反例只能淘汰当前候选，其他染法仍需判断。</dd>
+      </dl>
+      <p class="secondary">任选一句或改写点的编号，程序会提取括号中的五个点，按上方当前距离集合重新检查。</p>
+      <div class="actions"><button id="tryAttempt" class="linkbutton">主攻给出的点</button><button id="tryExplore" class="linkbutton">探索给出的点</button></div>
+      <label for="quoteInput" class="caption">含有一个五点集合的句子</label>
+      <textarea id="quoteInput" maxlength="2000" rows="2">取 W={0,3,8,13,21}，十条边都是蓝色。</textarea>
+      <button id="verifyGroup" class="linkbutton">提取并核对这五个点</button>
+      <p id="oneResult" role="status"></p>
+    </details>
     <p id="checkError" role="alert"></p>
     <div id="checkResult" tabindex="-1" hidden>
       <div class="numbers">
@@ -406,7 +426,25 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
       result.push({a:group[j],b:group[i],distance:distance(group[j],group[i])});
     return result;
   }
-  return {original,alternative,distance,parse,count,edges};
+  function extractGroup(text) {
+    // Accept a single delimited list of exactly five vertex indices, never arbitrary snippets of numbers.
+    const normalized=String(text).normalize('NFKC').replace(/\\([{}])/g,'$1');
+    const candidates=Array.from(normalized.matchAll(/\{([^{}]*)\}|\[([^\[\]]*)\]|\(([^()]*)\)/gu),
+      match=>match[1]??match[2]??match[3]);
+    const valid=candidates.map(s=>s.trim()).filter(s=>/^\d+(?:\s*[,、]\s*\d+){4}$/u.test(s));
+    if(valid.length!==1)return null;
+    const nums=valid[0].split(/[,、]/u).map(Number);
+    if(nums.some(x=>x<0||x>=43)||new Set(nums).size!==5)return null;
+    return nums;
+  }
+  function verify(group,S) {
+    if(group.length!==5||new Set(group).size!==5||group.some(v=>!Number.isInteger(v)||v<0||v>=43))
+      throw new Error('请选择 0 至 42 中五个不同的点。');
+    const pairs=edges(group).map(e=>({...e,red:S.includes(e.distance)}));
+    const red=pairs.filter(i=>i.red).length;
+    return {pairs,red,blue:10-red,mono:red===10||red===0};
+  }
+  return {original,alternative,distance,parse,count,edges,extractGroup,verify};
 });
 
 (() => {
@@ -483,7 +521,7 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     $('showAll').textContent='再显示 '+Math.min(8,Math.max(0,source.length-visible))+' 条';
   }
   function resetRank(){
-    last=null;visible=4;selected=-1;
+    last=null;visible=4;selected=-1;$('useExtracted').hidden=true;
     notify('按文字关联查找。原句是否成立，还需要核对。');draw();
   }
   function chooseMode(useCustom){
@@ -518,6 +556,7 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
       else if(!last.highlight)notify(prefix+'线索不足或前两名接近。请对照原文，不自动选定。',true);
       else notify(prefix+'先看 '+name(last.items[0].index)+'。共同文字已标出，排序不能判断对错。');
     }
+    $('useExtracted').hidden=custom||!C.extractGroup(q);
     actions.located=true;draw();
     scroll($('items').firstElementChild);
   }
@@ -573,6 +612,7 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
   $('chooseReview').onchange=()=>readFile($('chooseReview'),'assessment');
   function invalidate(){
     $('checkResult').hidden=true;$('checkError').textContent='';$('edgeBox').open=false;
+    $('oneResult').textContent='';
   }
   function setDistances(list){$('distances').value=list.join(', ');invalidate();}
   function showGraph(example,colour) {
@@ -627,6 +667,25 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
       $('checkResult').hidden=false;scroll($('checkResult'));
     }catch(e){$('checkError').textContent=e.message;}
   }
+  function checkGroup(){
+    const group=C.extractGroup($('quoteInput').value), out=$('oneResult');
+    if(!group){out.textContent='请用一对括号写出五个互不相同的点，范围 0 至 42。例如 {0,3,8,13,16}。';return;}
+    try{
+      const test=C.verify(group,C.parse($('distances').value));
+      const verdict=test.mono?(test.red?'十条边全红。':'十条边全蓝。'):'有红边也有蓝边，不构成单色组。';
+      out.textContent='点 '+group.join('、')+' 有 '+test.red+' 条红边，'+test.blue+' 条蓝边。'+verdict+
+        ' 逐对距离为 '+test.pairs.map(e=>e.distance).join('、')+'。';
+      scroll(out);
+    }catch(e){out.textContent=e.message;}
+  }
+  $('quoteInput').oninput=()=>{$('oneResult').textContent='';};
+  $('verifyGroup').onclick=checkGroup;
+  $('tryAttempt').onclick=()=>{$('quoteInput').value='取 W={0,3,8,13,21}，十条边都是蓝色。';checkGroup();};
+  $('tryExplore').onclick=()=>{$('quoteInput').value='另取五点 V={0,3,8,13,16} 也构成全蓝组。';checkGroup();};
+  $('useExtracted').onclick=()=>{
+    $('twoRoutes').open=true;$('quoteInput').value=$('query').value;checkGroup();
+    $('twoRoutes').scrollIntoView({block:'nearest'});
+  };
   $('distances').oninput=invalidate;
   $('distances').onkeydown=e=>{if(e.key==='Enter')compute();};
   $('restore').onclick=()=>{setDistances(C.original);compute();};
@@ -666,6 +725,7 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
   $('another').onclick=()=>{
     $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
     $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
+    $('twoRoutes').open=false;$('quoteInput').value=$('quoteInput').defaultValue;
     setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
   };
   // Do not restore personal text into a new trial.

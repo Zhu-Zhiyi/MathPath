@@ -20,6 +20,13 @@ async function run(browser,width,height){
   await click('#scope');assert.equal(await text('#items .top .tag'),'D');
   await q('#query').fill('在外面买苹果');assert.equal(await q('.top').count(),0);
   await click('#locate');assert.equal(await q('.top').count(),0);assert.match(await text('#rankStatus'),/缺少/);
+  await q('#query').fill('全蓝的五点组为 {0,3,8,13,21}。');await click('#locate');
+  await click('#useExtracted');assert.match(await text('#oneResult'),/全蓝/);
+  await click('#tryAttempt');assert.match(await text('#oneResult'),/21 有 0 条红边/);
+  await click('#tryExplore');assert.match(await text('#oneResult'),/16 有 0 条红边/);
+  await q('#quoteInput').fill('改为 {0,3,8,13,14}。');await click('#verifyGroup');
+  assert.match(await text('#oneResult'),/不构成单色组/);
+  await click('#twoRoutes summary');
   await click('#red');await click('#compute');
   assert.equal(await text('#n'),'962,598');assert.equal(await text('#redCount'),'0');
   assert.equal(await text('#blueCount'),'1,161');assert.equal(await q('#graph circle').count(),5);

@@ -72,7 +72,7 @@ class Session:
         self.env['MATHPATH_ENGINE_INSTANCE']=str(instance)
         root=self.folder/'question.md'
         root.write_text(self.job['problem'],encoding='utf8')
-        model=[{'model':'codex/gpt-6.1-sol','effort':'medium'}]
+        model=[{'model':'codex/gpt-6.3-astra','effort':'medium'}]
         lean=self.job['paths']['lean']
         config={'models':model,'roles':{'peer':model,'review':model},'max_sessions':1,
                 'cli':{'codex':self.job['paths']['codex']},'lean':{'command':[lean],'version_command':[lean,'--version']}}

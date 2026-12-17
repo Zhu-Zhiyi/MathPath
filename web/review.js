@@ -72,7 +72,7 @@
     $('showAll').textContent='再显示 '+Math.min(8,Math.max(0,source.length-visible))+' 条';
   }
   function resetRank(){
-    last=null;visible=4;selected=-1;
+    last=null;visible=4;selected=-1;$('useExtracted').hidden=true;
     notify('按文字关联查找。原句是否成立，还需要核对。');draw();
   }
   function chooseMode(useCustom){
@@ -107,6 +107,7 @@
       else if(!last.highlight)notify(prefix+'线索不足或前两名接近。请对照原文，不自动选定。',true);
       else notify(prefix+'先看 '+name(last.items[0].index)+'。共同文字已标出，排序不能判断对错。');
     }
+    $('useExtracted').hidden=custom||!C.extractGroup(q);
     actions.located=true;draw();
     scroll($('items').firstElementChild);
   }
@@ -162,6 +163,7 @@
   $('chooseReview').onchange=()=>readFile($('chooseReview'),'assessment');
   function invalidate(){
     $('checkResult').hidden=true;$('checkError').textContent='';$('edgeBox').open=false;
+    $('oneResult').textContent='';
   }
   function setDistances(list){$('distances').value=list.join(', ');invalidate();}
   function showGraph(example,colour) {
@@ -216,6 +218,25 @@
       $('checkResult').hidden=false;scroll($('checkResult'));
     }catch(e){$('checkError').textContent=e.message;}
   }
+  function checkGroup(){
+    const group=C.extractGroup($('quoteInput').value), out=$('oneResult');
+    if(!group){out.textContent='请用一对括号写出五个互不相同的点，范围 0 至 42。例如 {0,3,8,13,16}。';return;}
+    try{
+      const test=C.verify(group,C.parse($('distances').value));
+      const verdict=test.mono?(test.red?'十条边全红。':'十条边全蓝。'):'有红边也有蓝边，不构成单色组。';
+      out.textContent='点 '+group.join('、')+' 有 '+test.red+' 条红边，'+test.blue+' 条蓝边。'+verdict+
+        ' 逐对距离为 '+test.pairs.map(e=>e.distance).join('、')+'。';
+      scroll(out);
+    }catch(e){out.textContent=e.message;}
+  }
+  $('quoteInput').oninput=()=>{$('oneResult').textContent='';};
+  $('verifyGroup').onclick=checkGroup;
+  $('tryAttempt').onclick=()=>{$('quoteInput').value='取 W={0,3,8,13,21}，十条边都是蓝色。';checkGroup();};
+  $('tryExplore').onclick=()=>{$('quoteInput').value='另取五点 V={0,3,8,13,16} 也构成全蓝组。';checkGroup();};
+  $('useExtracted').onclick=()=>{
+    $('twoRoutes').open=true;$('quoteInput').value=$('query').value;checkGroup();
+    $('twoRoutes').scrollIntoView({block:'nearest'});
+  };
   $('distances').oninput=invalidate;
   $('distances').onkeydown=e=>{if(e.key==='Enter')compute();};
   $('restore').onclick=()=>{setDistances(C.original);compute();};
@@ -255,6 +276,7 @@
   $('another').onclick=()=>{
     $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
     $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
+    $('twoRoutes').open=false;$('quoteInput').value=$('quoteInput').defaultValue;
     setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
   };
   // Do not restore personal text into a new trial.

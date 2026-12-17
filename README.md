@@ -2,7 +2,7 @@
 
 数学学习者读到一段模型生成的证明时，需要知道复核者究竟检查了哪一步。MathPath 保存原题、推导、关键假设和复核意见，让读者定位原句、查看上下文，并在适用时用程序独立验算。
 
-**[打开复核工作台](https://zhu-zhiyi.github.io/MathPath/) · [一分钟试用](https://zhu-zhiyi.github.io/MathPath/?trial=1) · [实验与局限](evals/claim_ranking/README.md) · [完整功能说明](USER_GUIDE.md)**
+**[打开复核工作台](https://zhu-zhiyi.github.io/MathPath/) · [一分钟试用](https://zhu-zhiyi.github.io/MathPath/?trial=1) · [实验与局限](evals/DEFENSE.md) · [完整功能说明](USER_GUIDE.md)**
 
 ## 先试一个可以验算的案例
 
@@ -27,7 +27,8 @@ python -m venv .venv
 
 打开 [科研页](http://127.0.0.1:8000/research-workbench)，在「研究一个数学问题」选择研究方式。生成新推导需要在本机设置中选择可用的模型连接，会消耗对应额度。已保存记录里的文字回查和引文对照无需再次调用模型。请勿把个人设置、原始研究文件或反馈文件提交到仓库。
 
-- [快速推演](research_lab.py) 先保存草稿和关键前提，再把原题和草稿交给单独的复核请求。中断后可从已保存的草稿继续。
+- [快速推演](research_lab.py) 是默认方式。先保存草稿和关键前提，再把原题和草稿交给单独的复核请求。中断后可从已保存的草稿继续。
+- [四岗协作](research_lab.py) 让主攻和探索并行生成，合稿给出取舍依据，复核只读原题和合稿。新任务共四次生成。可在研究页查看每路的输出或导出 Markdown。见 [真实调用与手算验证](evals/DEFENSE.md)。
 - [复核工具](static/review_tools.js) 标明有限检查的范围，按文字定位原句，重复引文支持逐处看原文。过去的记录仍可读。
 - [研究引擎](research_engines.py) 提供可选的本机工具。math-lab 需要 Codex CLI，do-math 还需要 Git 和 Lean。已安装与登录的工具由用户本机提供。两个外部引擎均无需参与浏览器演示。
 - 其他功能包括学习地图、课堂回放、笔记和文献工作区。详见 [预览版使用说明](USER_GUIDE.md)，其中历史发行包与本答辩分支的源码分开维护。
@@ -37,6 +38,7 @@ python -m venv .venv
 Node.js 22 或 24 可直接运行以下指令。训练、计分、离线逻辑测试和页面构建不依赖 npm 包或云端服务。浏览器测试另需 Playwright 和 Chromium，可设置 `CHROME_PATH` 使用已安装的 Chrome。
 
 ```powershell
+python evals/verify_defense.py
 node evals/claim_ranking/evaluate.cjs
 node --test tests/review_offline.cjs
 node web/build.cjs --check
@@ -47,6 +49,6 @@ node web/build.cjs --check
 
 ## 分工与来源
 
-本分支基于 MathPath v0.6.16 整理。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助，Gemini 仅就界面文字和流程作启发式评审。
+本分支基于 MathPath v0.6.16 整理。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助。Gemini 用于一次界面文案审查和固定题目的四岗实测，未作为真人参与者。
 
 集成包保留上游许可。[do-math](https://github.com/MegasKomnenos/do-math/tree/c8f1c42bd021c1e5330819838dddc44e6b4e9199) 基于 MPL 2.0，包含本地运行修复和中性的数学写作指导。[math-lab](https://github.com/Joe975/math-lab/tree/7a8e964372aa41a133dfa4168cb1f68787d0fdb2) 基于 MIT，固定为该版源代码存档。具体校验值见 [research_engines.py](research_engines.py)。公式展示采用 [KaTeX](static/vendor/katex/LICENSE.txt)。

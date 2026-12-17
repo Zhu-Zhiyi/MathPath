@@ -23,7 +23,7 @@
     <p id="task" hidden>试用任务　请定位一条复核意见，枚举五点组，再到「试用反馈」记录你的判断。</p>
     <h1>没有全红的五点组，问题就解决了吗？</h1>
     <p class="lead">把 43 个点两两连线。目标是给每条边涂红或蓝，让任何五个点之间的十条边都不全同色。</p>
-    <p class="caption">以下文字根据一轮实际推演和复核整理。排序和计数在本机实时计算。</p>
+    <p class="caption">论断根据实际推演整理，复核意见可改写。排序和计数都在本机实时计算。</p>
   </section>
   <section id="own" hidden>
     <p class="overline">本地文本检索</p>
@@ -54,6 +54,7 @@
       </div>
       <div class="actions"><button class="primary" id="locate">定位原句</button><span id="shortcut" class="caption">也可按 Ctrl + Enter</span></div>
       <p id="rankStatus" role="status" class="explain">按文字关联查找。原句是否成立，还需要核对。</p>
+      <button id="useExtracted" class="linkbutton" hidden>验算意见中提到的五个点</button>
     </div>
     <div class="right">
       <div class="sectionbar"><h2 id="resultHeading">推导中的四条论断</h2><span id="stateTag" class="caption">原文顺序</span></div>
@@ -71,6 +72,21 @@
       <button class="primary" id="compute">枚举所有五点组</button>
     </div>
     <div class="actions"><button id="restore" class="linkbutton">恢复原候选</button><button id="change" class="linkbutton">换一组距离</button><button id="invert" class="linkbutton">红蓝互换</button></div>
+    <details id="twoRoutes">
+      <summary>主攻和探索给出的五个点不同，哪组成立？</summary>
+      <p class="secondary">两组点来自一次实际运行的四岗协作，使用 Gemini，墙钟时间约 4 分 28 秒。下面按原输出整理。</p>
+      <dl class="routes"><dt>主攻</dt><dd>取 0、3、8、13、21，检查十条边的距离。</dd>
+        <dt>探索</dt><dd>先列出蓝边距离，再找到 0、3、8、13、16。</dd>
+        <dt>合稿</dt><dd>两组都可用。选末点为 16 的一组，只需核对 6 种不同距离。</dd>
+        <dt>复核</dt><dd>逐边重算。这个反例只能淘汰当前候选，其他染法仍需判断。</dd>
+      </dl>
+      <p class="secondary">任选一句或改写点的编号，程序会提取括号中的五个点，按上方当前距离集合重新检查。</p>
+      <div class="actions"><button id="tryAttempt" class="linkbutton">主攻给出的点</button><button id="tryExplore" class="linkbutton">探索给出的点</button></div>
+      <label for="quoteInput" class="caption">含有一个五点集合的句子</label>
+      <textarea id="quoteInput" maxlength="2000" rows="2">取 W={0,3,8,13,21}，十条边都是蓝色。</textarea>
+      <button id="verifyGroup" class="linkbutton">提取并核对这五个点</button>
+      <p id="oneResult" role="status"></p>
+    </details>
     <p id="checkError" role="alert"></p>
     <div id="checkResult" tabindex="-1" hidden>
       <div class="numbers">

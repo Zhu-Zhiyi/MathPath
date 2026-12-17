@@ -93,6 +93,10 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
 @media (max-width:700px){.bar{align-items:flex-start;flex-direction:column;gap:0;padding-top:9px}.brand{font-size:23px}.brand span{font-size:15px}.sheet{display:block}.left{border:0;border-bottom:1px solid var(--hair)}nav{gap:22px}nav button{font-size:15px;padding:4px 0 8px}main{padding-top:18px}.lead,#query{font-size:16px}#query{height:92px}.sheet,.proof{margin-top:16px}.actions+.actions{margin-top:5px}#compute{width:100%}.setrow{gap:6px}#distances{flex-basis:100%;width:100%;font-size:15px}.setrow label{font-size:15px}.numbers span{font-size:13px}.numbers strong{font-size:clamp(19px,5.4vw,25px)}.primary{padding:10px 17px}.numbers{margin:0 -8px}.sectionbar{align-items:baseline;flex-wrap:wrap}.explain{margin-top:7px}#items .tag{flex-basis:22px}#items li{flex-wrap:wrap}#items .line{flex-basis:calc(100% - 32px)}#items li .use{margin-left:29px}.actions .linkbutton{padding:8px 0}footer{flex-wrap:wrap;gap:9px}.caption,.secondary{font-size:14px}#presets .caption{display:none}#reviewSelect label,.custom>label{padding-top:0}}
 #distances{min-height:0;resize:vertical;height:48px;line-height:26px;padding:10px 12px}
 #task{font-size:15px;color:var(--blue);margin:.1em 0 .4em}
+.routes{display:grid;grid-template-columns:3.4em auto;gap:6px 10px;margin:12px 0}.routes dt{color:var(--blue);font-weight:650}.routes dd{margin:0}
+#twoRoutes{border-top:1px solid var(--hair);margin-top:5px;padding-top:4px}
+#quoteInput{min-height:48px;height:64px}#oneResult{font-weight:600;margin:4px 0 14px}
+#twoRoutes summary{font-size:15px}#useExtracted{margin-top:2px}
 #graph{width:215px;flex-shrink:0;max-width:100%;margin:4px 18px 0;color:var(--blue)}
 #graph .edge{stroke:currentColor;stroke-width:2.6}
 #graph .hit{cursor:pointer;stroke:transparent;stroke-width:14px}

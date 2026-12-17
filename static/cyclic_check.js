@@ -41,5 +41,23 @@
       result.push({a:group[j],b:group[i],distance:distance(group[j],group[i])});
     return result;
   }
-  return {original,alternative,distance,parse,count,edges};
+  function extractGroup(text) {
+    // Accept a single delimited list of exactly five vertex indices, never arbitrary snippets of numbers.
+    const normalized=String(text).normalize('NFKC').replace(/\\([{}])/g,'$1');
+    const candidates=Array.from(normalized.matchAll(/\{([^{}]*)\}|\[([^\[\]]*)\]|\(([^()]*)\)/gu),
+      match=>match[1]??match[2]??match[3]);
+    const valid=candidates.map(s=>s.trim()).filter(s=>/^\d+(?:\s*[,、]\s*\d+){4}$/u.test(s));
+    if(valid.length!==1)return null;
+    const nums=valid[0].split(/[,、]/u).map(Number);
+    if(nums.some(x=>x<0||x>=43)||new Set(nums).size!==5)return null;
+    return nums;
+  }
+  function verify(group,S) {
+    if(group.length!==5||new Set(group).size!==5||group.some(v=>!Number.isInteger(v)||v<0||v>=43))
+      throw new Error('请选择 0 至 42 中五个不同的点。');
+    const pairs=edges(group).map(e=>({...e,red:S.includes(e.distance)}));
+    const red=pairs.filter(i=>i.red).length;
+    return {pairs,red,blue:10-red,mono:red===10||red===0};
+  }
+  return {original,alternative,distance,parse,count,edges,extractGroup,verify};
 });

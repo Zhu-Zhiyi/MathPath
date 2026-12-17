@@ -57,6 +57,17 @@ test('all-blue and all-red extremes and another independently counted case',()=>
   const comp=C.count([1,3,4,9,10,15,16,17,18,20,21]);
   assert.deepEqual([comp.red,comp.blue],[430,688]);assert.equal(C.distance(0,42),1);
 });
+test('extract a single five-point witness and independently verify both recorded proposals',()=>{
+  for(const fifth of [16,21]){
+    const group=C.extractGroup('取 V=\\{0,3,8,13,'+fifth+'\\}，检查十条边。');
+    assert.deepEqual(group,[0,3,8,13,fifth]);
+    assert.equal(C.verify(group,C.original).blue,10);
+  }
+  assert.deepEqual(C.extractGroup('检查（０，３，８，１３，１６）。'),[0,3,8,13,16]);
+  assert.equal(C.verify([0,3,8,13,14],C.original).mono,false);
+  for(const text of ['[1,2,3,4,4]','{0,3,8,13,43}','{0,3,8,13,16,21}','0,3,8,13,21','{1,2,3,4,5} {5,6,7,8,9}'])
+    assert.equal(C.extractGroup(text),null);
+});
 test('distance parser handles Chinese punctuation, invalid ranges, duplicates, decimals and empty sets',()=>{
   assert.deepEqual(C.parse('２，1、３  12'),[1,2,3,12]);assert.deepEqual(C.parse(''),[]);
   for(const bad of ['0','22','-3','1.5','1,a','1,,3','5,5'])assert.throws(()=>C.parse(bad));

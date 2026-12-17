@@ -13,22 +13,36 @@
   function details(parent,label,text){const d=node('details',undefined,parent);node('summary',label,d);if(text)node('p',text,d);return d;}
   const roundForm=$('round-form'),roundStatus=$('round-status');
   const verdicts={gap:'发现缺口',counterexample_candidate:'找到候选反例',survived_check:'本轮有限检查未发现反例'};
-  async function startRound(button,problem,parent=''){
+  const modePicker=$('engine-choice');
+  const pendingRounds=new Set();
+  function displayMode(){
+    const mode=modePicker.value;
+    $('round-mode-hint').textContent=mode==='quick'?'调用当前模型起草一次，再单独复核一次。草稿保存后可继续复核。':
+      mode==='team'?'主攻和探索分别读取原题，合稿比较两路，复核只看原题和合稿。一次新任务需四次生成。':
+      '外部研究工具使用本机 Codex。每轮最多 20 分钟，可随时停止。';
+  }
+  modePicker.addEventListener('change',displayMode);displayMode();
+  async function startRound(button,problem,parent='',mode='quick'){
     if(!problem){roundStatus.textContent='请先写下一个具体问题。';$('round-problem').focus();return;}
     button.disabled=true;
     let id=null;
     try{
       id=await window.mathPathRoundWorkspace(problem);
       if(workspace()===id)$('round-problem').value=problem;
-      roundStatus.textContent='正在尝试推导，再复核关键步骤…';
-      const data=await api(id+'/rounds',{problem,parent});
+      pendingRounds.add(id);submit.disabled=true;
+      roundStatus.textContent=mode==='team'?'正在分别尝试两路推导，随后合稿和复核。已完成的阶段会保存。':'正在尝试推导，再复核关键步骤…';
+      const data=await api(id+'/rounds',{problem,parent,mode});
       if(workspace()===id){++version;render(data);roundStatus.textContent='本轮推演与复核已保存。';}
     }catch(error){
       if(!id||workspace()===id){
         if(id)await refresh();
         if(!id||workspace()===id)roundStatus.textContent=error.message;
       }
-    }finally{button.disabled=false;}
+    }finally{
+      if(id)pendingRounds.delete(id);
+      button.disabled=false;
+      if(workspace()===id)loadEngines();
+    }
   }
   let engineRequest=0, timer=null;
   const engineHistory=$('engine-history'),submit=roundForm.querySelector('button[type=submit]');
@@ -42,7 +56,7 @@
       const openIds=new Set([...engineHistory.querySelectorAll('details[open]')].map(el=>el.dataset.id));
       engineHistory.replaceChildren();
       const busy=data.jobs.some(j=>['starting','running'].includes(j.status));
-      submit.disabled=busy;
+      submit.disabled=busy||pendingRounds.has(id);
       for(const [index,job] of data.jobs.entries()){
         const active=['starting','running'].includes(job.status);
         const box=node('details',undefined,engineHistory);box.className='record';box.dataset.id=job.id;
@@ -64,7 +78,7 @@
   window.addEventListener('mathpath-research-workspace',()=>{engineHistory.replaceChildren();submit.disabled=false;loadEngines();});
   roundForm.onsubmit=async event=>{
     event.preventDefault();const problem=$('round-problem').value.trim(),engine=$('engine-choice').value;
-    if(engine==='quick'){startRound(submit,problem);return;}
+    if(engine==='quick'||engine==='team'){await startRound(submit,problem,'',engine);return;}
     if(!problem){roundStatus.textContent='请写下研究问题。';$('round-problem').focus();return;}
     submit.disabled=true;let id=null;
     try{
@@ -78,7 +92,15 @@
     const out=$('round-history');out.replaceChildren();
     for(const [index,r] of [...(v.rounds||[])].reverse().entries()){
       const box=node('details',undefined,out);box.className='record';box.open=index===0;
-      node('summary',r.problem,box);
+      node('summary',(r.mode==='team'?'四岗协作 · ':'快速推演 · ')+r.problem,box);
+      if(r.roles){
+        const work=details(box,'查看主攻、探索和合稿依据');
+        for(const [role,label] of [['attempt','主攻'],['explore','探索']]){
+          const leg=r.roles[role];node('strong',label,work);node('p',leg.route,work);
+          details(work,'查看'+label+'推导',leg.argument);node('p','限制与依赖：'+leg.dependency,work);
+        }
+        node('strong','合稿取舍',work);node('p',r.roles.decision,work);
+      }
       node('h3',r.audit?verdicts[r.audit.verdict]:'推导已保存，等待复核',box);
       if(r.audit){
         node('p','复核范围仅限本轮草稿，未做形式验证。原题是否成立需另行确认。',box).className='review-scope';
@@ -92,7 +114,7 @@
         node('strong','下一步建议',box);node('p',r.audit.next_step,box);
       }
       if(r.sources.length){const refs=details(box,'参考过的 math-lab 记录');for(const s of r.sources){const a=node('a',s.summary,node('p',undefined,refs));a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';}}
-      const next=node('button',r.audit?'沿这一步继续':'继续复核',box);next.className='secondary-button';next.onclick=()=>startRound(next,r.problem,r.audit?r.id:r.parent);
+      const next=node('button',r.audit?'沿这一步继续':'继续复核',box);next.className='secondary-button';next.onclick=()=>startRound(next,r.problem,r.audit?r.id:r.parent,r.mode||'quick');
       const a=node('a','导出给 do-math',box);a.className='secondary-button';a.download='MathPath-do-math.zip';a.href='/research/lab/'+workspace()+'/rounds/'+r.id+'/do-math.zip';
     }
   }
