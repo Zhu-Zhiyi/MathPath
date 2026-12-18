@@ -4,6 +4,19 @@
 
 **[打开复核工作台](https://zhu-zhiyi.github.io/MathPath/) · [一分钟试用](https://zhu-zhiyi.github.io/MathPath/?trial=1) · [实验与局限](evals/DEFENSE.md) · [完整功能说明](USER_GUIDE.md)**
 
+## 用一条命令复算论文中的检索实验
+
+在仓库根目录运行 `node evals/check_paper.cjs`。需要 Node.js 22 或 24，无需安装依赖、登录或连接网络。脚本从匿名特征重新训练，核对网页所用权重，交换训练和评估的主题，再比较给读者不同数量的候选句时能覆盖多少条原关联。加上 `--json` 可得到逐项数值。复算不会修改网页或模型文件。
+
+| 想核对的内容 | 从哪里开始 |
+|---|---|
+| 四个岗位分别收到哪些材料 | [任务指令和复核输入](research_lab.py) 与[实测记录](evals/DEFENSE.md) |
+| 评语怎样找回原句 | [特征与权重训练](evals/claim_ranking/README.md) 与[原始实验设计](evals/claim_ranking/PROTOCOL.md) |
+| 只在两句难分时提示备选有何作用 | [相同核对句数下的对照](evals/DEFENSE.md#coverage) 与[计算方法](evals/analysis-protocol.md) |
+| 怎样验证课堂视频的两处改动 | [课堂记录入口](static/sidebar_tree.js) 与[连续课时回归测试](tests/test_lecture_sequences.py) |
+
+课堂插件支持选中板书提问，保留问题与课堂条目的关联。见[插件实现](browser-extension/mathpath-canvas/board.js)和[使用说明](USER_GUIDE.md)。
+
 ## 先试一个可以验算的案例
 
 1. 点「定位原句」，观察“没有全红组”对应哪一句。切换「查蓝色」看首选是否改变。
@@ -48,7 +61,7 @@ python evals/verify_defense.py
 python evals/check_circulant.py
 node evals/claim_ranking/evaluate.cjs
 node evals/review_checks.cjs
-node --test tests/review_offline.cjs
+node --test tests/review_offline.cjs tests/paper_coverage.cjs
 node web/build.cjs --check
 .\.venv\Scripts\python.exe -B tests/run_offline.py
 ```
