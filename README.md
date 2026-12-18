@@ -15,6 +15,10 @@
 
 参与者可点「试用反馈」生成匿名回执，自主交给邀请者。邀请者下载 [本地整理页](evals/feedback_review.html) 后在浏览器打开，粘贴回执或选择文件，即可归纳完成情况和原话。重复回执会合并，缺少同意的记录会排除。独立人数需另行核实，请勿上传反馈原文。
 
+## 一句话怎样连到验算
+
+在「43 点案例」点「查点集」。工作台将论断 C 排在首位。点「验算意见中提到的五个点」，浏览器会从意见中提取编号，逐边核对。保持默认染色，把下方输入框里最后一个点从 16 改为 18，点「提取并核对这五个点」。这时 3 和 18 的距离为 15，出现一条红边。也可以回到上方，把同一处改成 18 后重新定位。两次都在讨论全蓝五点组，验算结果却不同。
+
 ## 运行完整应用
 
 在终端中取得这一分支。以下命令在 Windows PowerShell 和 Python 3.14 环境验证。
@@ -43,6 +47,7 @@ Node.js 22 或 24 可直接运行以下指令。训练、计分、离线逻辑�
 python evals/verify_defense.py
 python evals/check_circulant.py
 node evals/claim_ranking/evaluate.cjs
+node evals/review_checks.cjs
 node --test tests/review_offline.cjs
 node web/build.cjs --check
 .\.venv\Scripts\python.exe -B tests/run_offline.py
@@ -63,6 +68,6 @@ node tests/frontend_v04.cjs
 
 ## 分工与来源
 
-本分支基于 MathPath v0.6.16 整理。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助。Gemini 用于一次界面文案审查和固定题目的四岗实测，未作为真人参与者。
+本分支基于 MathPath v0.6.16 整理。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助。模型参与的界面审查、固定题目的四岗实测与用户试用分开记录。
 
 集成包保留上游许可。[do-math](https://github.com/MegasKomnenos/do-math/tree/c8f1c42bd021c1e5330819838dddc44e6b4e9199) 基于 MPL 2.0，包含本地运行修复和中性的数学写作指导。[math-lab](https://github.com/Joe975/math-lab/tree/7a8e964372aa41a133dfa4168cb1f68787d0fdb2) 基于 MIT，固定为该版源代码存档。具体校验值见 [research_engines.py](research_engines.py)。公式展示采用 [KaTeX](static/vendor/katex/LICENSE.txt)。

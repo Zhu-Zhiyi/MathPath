@@ -6,7 +6,8 @@
     '这个候选中存在全蓝的五点组。','考察循环染色，无法排除其他类型的染色。'];
   const prompts={red:'把所有可能的五个点逐一核对，没有找到全红的五点组。',
     blue:'只要找到一个全蓝的五点组，就能排除这份染色方案。',
-    scope:'这里用到循环对称性，不能推广到任意染色。'};
+    scope:'这里用到循环对称性，不能推广到任意染色。',
+    withPoints:'请核对 {0,3,8,13,16} 是不是全蓝的五点组。'};
   const actions={located:false,counted:false,changed:false};
   let custom=false, manual='', demo=prompts.red, ids=[], reviews=[], chosenReview=null,
     last=null, visible=4, selected=-1, reply=null, sessionID=null, ticket=0;
@@ -103,8 +104,8 @@
     }else{
       last=R.rank(q,source,model);
       const prefix=ref?'编号无匹配或不唯一，已改用文字。':'';
-      if(!last.signal)notify(prefix+'缺少共同词组或变量。请补充一个具体对象，例如“全蓝”。',true);
-      else if(!last.highlight)notify(prefix+'线索不足或前两名接近。请对照原文，不自动选定。',true);
+      if(!last.signal)notify(prefix+'缺少共同词组、数字或变量。'+(custom?'请补入一个原文术语再定位。':'请补入原文术语，如“全蓝”，再定位。'),true);
+      else if(!last.highlight)notify(prefix+'线索不足或前两名接近。请对照 '+name(last.items[0].index)+' 和 '+name(last.items[1].index)+'，或补入原文术语再定位。',true);
       else notify(prefix+'先看 '+name(last.items[0].index)+'。共同文字已标出，排序不能判断对错。');
     }
     $('useExtracted').hidden=custom||!C.extractGroup(q);
@@ -224,8 +225,10 @@
     try{
       const test=C.verify(group,C.parse($('distances').value));
       const verdict=test.mono?(test.red?'十条边全红。':'十条边全蓝。'):'有红边也有蓝边，不构成单色组。';
-      out.textContent='点 '+group.join('、')+' 有 '+test.red+' 条红边，'+test.blue+' 条蓝边。'+verdict+
-        ' 逐对距离为 '+test.pairs.map(e=>e.distance).join('、')+'。';
+      const unique=test.red===1||test.blue===1 ? test.pairs.find(e=>e.red===(test.red===1)) : null;
+      const why=unique ? '点 '+unique.a+' 和 '+unique.b+' 的圆周距离是 '+unique.distance+
+        '，它们之间是唯一的'+(unique.red?'红':'蓝')+'边。' : '逐对距离为 '+test.pairs.map(e=>e.distance).join('、')+'。';
+      out.textContent='点 '+group.join('、')+' 有 '+test.red+' 条红边，'+test.blue+' 条蓝边。'+verdict+' '+why;
       scroll(out);
     }catch(e){out.textContent=e.message;}
   }
@@ -235,7 +238,9 @@
   $('tryExplore').onclick=()=>{$('quoteInput').value='另取五点 V={0,3,8,13,16} 也构成全蓝组。';checkGroup();};
   $('useExtracted').onclick=()=>{
     $('twoRoutes').open=true;$('quoteInput').value=$('query').value;checkGroup();
-    $('twoRoutes').scrollIntoView({block:'nearest'});
+    const routes=$('twoRoutes');
+    if(routes.offsetHeight+40<innerHeight)routes.scrollIntoView({block:'center'});
+    else $('oneResult').scrollIntoView({block:'center'});
   };
   $('distances').oninput=invalidate;
   $('distances').onkeydown=e=>{if(e.key==='Enter')compute();};

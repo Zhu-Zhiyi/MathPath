@@ -18,6 +18,17 @@ async function run(browser,width,height){
   await click('#locate');assert.equal(await text('#items .top .tag'),'B');
   await click('#blue');assert.equal(await text('#items .top .tag'),'C');
   await click('#scope');assert.equal(await text('#items .top .tag'),'D');
+  await click('#withPoints');assert.equal(await text('#items .top .tag'),'C');
+  await click('#useExtracted');assert.match(await text('#oneResult'),/十条边全蓝/);
+  await q('#quoteInput').fill('请核对 {0,3,8,13,18} 是不是全蓝的五点组。');
+  assert.equal(await text('#oneResult'),'');
+  await click('#verifyGroup');assert.match(await text('#oneResult'),/1 条红边，9 条蓝边.*3 和 18.*15/);
+  await q('#query').fill('请核对 {0,3,8,13,18} 是不是全蓝的五点组。');
+  await click('#locate');assert.equal(await text('#items .top .tag'),'C');
+  await click('#useExtracted');assert.match(await text('#oneResult'),/唯一的红边/);
+  await q('#query').fill('请核对五点组。');await click('#locate');
+  assert.equal(await q('.top').count(),0);
+  assert.match(await text('#rankStatus'),/请对照 [BC] 和 [BC]/);
   await q('#query').fill('在外面买苹果');assert.equal(await q('.top').count(),0);
   await click('#locate');assert.equal(await q('.top').count(),0);assert.match(await text('#rankStatus'),/缺少/);
   await q('#query').fill('全蓝的五点组为 {0,3,8,13,21}。');await click('#locate');

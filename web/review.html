@@ -51,6 +51,7 @@
         <span class="caption">换一条</span>
         <button class="linkbutton" id="red">查红色</button><button class="linkbutton" id="blue">查蓝色</button>
         <button class="linkbutton" id="scope">查适用范围</button>
+        <button class="linkbutton" id="withPoints">查点集</button>
       </div>
       <div class="actions"><button class="primary" id="locate">定位原句</button><span id="shortcut" class="caption">也可按 Ctrl + Enter</span></div>
       <p id="rankStatus" role="status" class="explain">按文字关联查找。原句是否成立，还需要核对。</p>
@@ -74,7 +75,7 @@
     <div class="actions"><button id="restore" class="linkbutton">恢复原候选</button><button id="change" class="linkbutton">换一组距离</button><button id="invert" class="linkbutton">红蓝互换</button></div>
     <details id="twoRoutes">
       <summary>主攻和探索给出的五个点不同，哪组成立？</summary>
-      <p class="secondary">两路分别找到一组反例，合稿选出一组交给复核。以下是一次 Gemini 实测的推导摘要，全程约 4 分 28 秒。</p>
+      <p class="secondary">以下是一次四岗实测的推导摘要。两路分别找到一组反例，合稿选出一组交给复核。下方验算会随输入即时更新。</p>
       <dl class="routes"><dt>主攻</dt><dd>取 0、3、8、13、21，检查十条边的距离。</dd>
         <dt>探索</dt><dd>先列出蓝边距离，再找到 0、3、8、13、16。</dd>
         <dt>合稿</dt><dd>两组都可用。选末点为 16 的一组，只需核对 6 种不同距离。</dd>
