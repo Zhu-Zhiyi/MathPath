@@ -1,0 +1,52 @@
+<section id="roles" hidden aria-labelledby="rolesTitle">
+  <p class="overline">研究记录　/　43 点循环染色</p>
+  <h1 id="rolesTitle">两路都找到了反例，合稿为什么选第二组？</h1>
+  <p class="lead">把 43 个点排成一圈，等长的边涂同一种颜色。只要找到五个点，彼此之间的十条边同色，就能排除当前方案。</p>
+  <p class="caption">切换岗位，查看 2026 年 12 月 17 日实测的任务和回答摘句。浏览器会重新验算，不会调用模型。</p>
+  <div class="roleSteps" role="group" aria-label="选择岗位查看任务">
+    <button id="roleAttempt" aria-pressed="false"><span>主攻</span><small>独立推导</small></button>
+    <button id="roleExplore" aria-pressed="false"><span>探索</span><small>并行找反例</small></button>
+    <span class="arr" aria-hidden="true">→</span>
+    <button id="roleMerge" aria-pressed="true"><span>合稿</span><small>对照两路</small></button>
+    <span class="arr" aria-hidden="true">→</span>
+    <button id="roleReview" aria-pressed="false"><span>复核</span><small>从头核对</small></button>
+  </div>
+  <div class="sheet roleSheet">
+    <div class="left" id="roleText" aria-live="polite">
+      <p class="overline" id="rolePhase"></p>
+      <h2 id="roleTitle"></h2>
+      <dl>
+        <dt>收到的材料</dt><dd id="roleInput"></dd>
+        <dt>任务指令摘句</dt><dd id="roleJob"></dd>
+        <dt>本岗提交的内容</dt><dd id="roleOutput"></dd>
+      </dl>
+      <details id="roleRecord"><summary>查看本岗输出摘句</summary>
+        <blockquote id="roleQuote"></blockquote>
+      </details>
+      <details id="problemText"><summary>查看这轮的完整原题</summary>
+        <p class="secondary">将 0 至 42 围成一圈，两点的圆周距离为 min(|i-j|,43-|i-j|)。距离属于 S={1,2,4,6,7,9,11,12,14,15,19,20} 的边涂红，其余涂蓝。有人说只要没有全红的五点组，这个候选就完全避免了单色五点组。请判断这个候选能否达到目标，给出可手算的五点见证或严格说明，逐对列出十条边的距离，说明这能否判定其他染色。不要声称实际做过枚举。</p>
+      </details>
+    </div>
+    <div class="right">
+      <div class="sectionbar"><h2>逐边验算</h2><span id="roleOrigin" class="caption"></span></div>
+      <div class="roleGraph">
+        <svg id="rolePlot" viewBox="-125 -125 250 250" role="img" aria-label="五点间十条边的颜色"></svg>
+        <div aria-live="polite">
+          <p id="roleVerdict"></p><p id="roleValues"></p>
+          <p id="roleWhy" class="secondary"></p>
+        </div>
+      </div>
+      <div class="roleChanges">
+        <label for="lastPoint">末点</label><select id="lastPoint"></select>
+        <button id="alterPoint" class="linkbutton">试着换成 18</button>
+        <button id="undoPoint" class="linkbutton">恢复这组点</button>
+      </div>
+      <details id="roleTable"><summary>查看规则与十条边</summary>
+        <p id="roleRule" class="secondary"></p>
+        <table><thead><tr><th>两端</th><th>圆周距离</th><th>颜色</th></tr></thead><tbody id="roleEdges"></tbody></table>
+      </details>
+      <button class="primary" id="fromRole">用这组点定位原句 →</button>
+    </div>
+  </div>
+  <p class="studyNote">主攻和探索彼此看不到对方的推导。复核者只收到原题和合并推导，读者可以另看取舍理由。<a href="https://github.com/Zhu-Zhiyi/MathPath/blob/nlp-defense-2026/evals/DEFENSE.md" target="_blank" rel="noopener noreferrer">查看实测方法</a></p>
+</section>

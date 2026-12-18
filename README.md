@@ -2,16 +2,34 @@
 
 数学学习者读到一段模型生成的证明时，需要知道复核者究竟检查了哪一步。MathPath 保存原题、推导、关键假设和复核意见，让读者定位原句、查看上下文，并在适用时用程序独立验算。
 
-**[打开复核工作台](https://zhu-zhiyi.github.io/MathPath/) · [一分钟试用](https://zhu-zhiyi.github.io/MathPath/?trial=1) · [实验与局限](evals/DEFENSE.md) · [完整功能说明](USER_GUIDE.md)**
+**[四岗实测记录](https://zhu-zhiyi.github.io/MathPath/?round=1) · [意见与原句配对](https://zhu-zhiyi.github.io/MathPath/?align=1) · [复算论文](https://zhu-zhiyi.github.io/MathPath/?align=paper) · [一分钟试用](https://zhu-zhiyi.github.io/MathPath/?trial=1) · [完整功能](USER_GUIDE.md)**
 
-## 用一条命令复算论文中的检索实验
+## 从一条推导开始
 
-在仓库根目录运行 `node evals/check_paper.cjs`。需要 Node.js 22 或 24，无需安装依赖、登录或连接网络。脚本从匿名特征重新训练，核对网页所用权重，交换训练和评估的主题，再比较给读者不同数量的候选句时能覆盖多少条原关联。加上 `--json` 可得到逐项数值。复算不会修改网页或模型文件。
+1. 选「四岗协作」，切换主攻和探索，比较两路提交的五个点。合稿选择了更容易手算的一组。点复核可看到它收到的材料。任务和回答来自一次实测，网页只重算十条边。试把末点改成 18，检查哪条边改变了结论。
+2. 选「整轮配对」。如果每条论断恰有一条意见，另外几条评语也能帮助定位原句。例子里前两条意见都首选 A，为什么把第一条配给 C 更合适？点击相应的一行，再切换到「四句都改写」看它何时会失败。
+3. 在「复算论文」切换打分方法。页面读取本仓库的匿名特征，重新计算 29 份记录的全部配对。点「找一条改错的」可检查整轮方法的失误。完整过程在浏览器里运行，无需登录。下载后双击 [docs/index.html](docs/index.html) 也可离线使用。
+
+**用自己的材料**　可在「自己的材料」逐条查找，或展开「把一整轮意见配回上面的论断」。先填论断，再填同一轮的复核意见，每行一条。若有文件，可导入同一轮的 `record.json` 与 `assessment.json`。编号优先。仅在确定每句恰有一条意见时勾选整轮配对。点「换一句」可以固定正确对应并重算剩余意见。下载的配对表只包含行号、来源和核对标记。编辑输入或清空材料会清除手动固定项。
+
+整轮查找需要额外的结构条件。材料不完整或多条意见都在说同一句时，请保留逐条检索。
+
+## 复算系统论文中的检索实验
+
+在仓库根目录使用 Node.js 22 或 24。以下命令无需 npm 依赖、登录或网络。均支持 `--json`，不会修改网页或模型文件。
+
+```shell
+node evals/check_paper.cjs
+node evals/align_reviews.cjs
+```
+
+第一条命令重训逐条排序器并核对网页权重，比较相同阅读量下的候选覆盖率。第二条命令保持打分不变，比较逐条首选与整轮匹配。比较概率集的 442 条意见中，按原关联计分，整轮方法改对 78 条、改错 19 条。用 Python 3.10 或更新版本运行 `python evals/verify_alignment.py` 可独立核对主测试和教学题的排序器结果。详见[整轮实验](evals/DEFENSE.md#alignment)。
 
 | 想核对的内容 | 从哪里开始 |
 |---|---|
 | 四个岗位分别收到哪些材料 | [任务指令和复核输入](research_lab.py) 与[实测记录](evals/DEFENSE.md) |
 | 评语怎样找回原句 | [特征与权重训练](evals/claim_ranking/README.md) 与[原始实验设计](evals/claim_ranking/PROTOCOL.md) |
+| 同一轮的评语如何互相消除歧义 | [配对条件与预先写定的比较方案](evals/alignment-plan.md)、[浏览器求解器](static/claim_alignment.js) 和[独立复算](evals/verify_alignment.py) |
 | 怎样复查论文里从第三升到第一的例子 | 运行 `node evals/trace.cjs transfer 12 5`，见[逐项分差](evals/DEFENSE.md#trace) |
 | 只在两句难分时提示备选有何作用 | [相同核对句数下的对照](evals/DEFENSE.md#coverage) 与[计算方法](evals/analysis-protocol.md) |
 | 怎样验证课堂视频的两处改动 | [课堂记录入口](static/sidebar_tree.js) 与[连续课时回归测试](tests/test_lecture_sequences.py) |
@@ -25,7 +43,7 @@
 3. 点「检验所有循环染色」。对均匀排在圆周上的 43 个点，只要等长的边涂同一种颜色，就一定有单色五点组。要避开它，就必须允许等长的边有不同颜色。点圆图上的蓝边可以查看与它等长的边。
 4. 「自己的材料」支持逐行粘贴陈述，或选择同一轮的 `record.json`、`assessment.json`。有效引用编号优先，缺少编号时才按文字排序。输入内容不发送给模型。
 
-在线版提供本地检索、独立枚举和自愿反馈。下载本分支后也可双击 [docs/index.html](docs/index.html) 断网使用，无需登录。页面没有反馈服务器，填写者可自行选择是否把匿名文件交给项目作者。代码不包含反馈原件或个人研究记录。
+在线版提供本地检索、独立枚举和自愿反馈。页面没有反馈服务器，填写者可自行选择是否把匿名文件交给项目作者。代码不包含反馈原件或个人研究记录。
 
 参与者可点「试用反馈」生成匿名回执，自主交给邀请者。邀请者下载 [本地整理页](evals/feedback_review.html) 后在浏览器打开，粘贴回执或选择文件，即可归纳完成情况和原话。重复回执会合并，缺少同意的记录会排除。独立人数需另行核实，请勿上传反馈原文。
 
@@ -51,6 +69,7 @@ python -m venv .venv
 - [四岗协作](research_lab.py) 让主攻和探索并行生成，合稿给出取舍依据，复核只读原题和合稿。新任务共四次生成。可在研究页查看每路的输出或导出 Markdown。见 [真实调用与手算验证](evals/DEFENSE.md)。
 - [复核工具](static/review_tools.js) 标明有限检查的范围，按文字定位原句，重复引文支持逐处看原文。过去的记录仍可读。
 - [研究引擎](research_engines.py) 提供可选的本机工具。math-lab 需要 Codex CLI，do-math 还需要 Git 和 Lean。已安装与登录的工具由用户本机提供。两个外部引擎均无需参与浏览器演示。
+- 接入 do-math 后，智能体通过共享任务板和消息协调分工，并保留工作报告。内置四岗单独调度，主攻和探索彼此隔离。按岗选模型和申请续研属于独立研究环境的扩展，未打入课程分支的引擎存档。
 - 其他功能包括学习地图、课堂回放、笔记和文献工作区。详见 [预览版使用说明](USER_GUIDE.md)，其中历史发行包与本答辩分支的源码分开维护。
 
 ## 复测
@@ -62,7 +81,7 @@ python evals/verify_defense.py
 python evals/check_circulant.py
 node evals/claim_ranking/evaluate.cjs
 node evals/review_checks.cjs
-node --test tests/review_offline.cjs tests/paper_coverage.cjs
+node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs
 node web/build.cjs --check
 .\.venv\Scripts\python.exe -B tests/run_offline.py
 ```
@@ -76,6 +95,8 @@ npm install --no-save --package-lock=false playwright@1.62.1
 $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 $env:MATHPATH_TEST_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 node tests/frontend_review.cjs
+node tests/frontend_alignment.cjs
+node tests/frontend_recent_lectures.cjs
 node tests/frontend_v03.cjs
 node tests/frontend_v04.cjs
 ```

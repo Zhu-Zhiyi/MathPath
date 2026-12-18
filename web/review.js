@@ -2,8 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const C=globalThis.MathPathCyclic, R=globalThis.MathPathRank, model=globalThis.MathPathClaimModel;
-  const claims=['两点的圆周距离决定了这条边的颜色。','这个候选中不存在全红的五点组。',
-    '这个候选中存在全蓝的五点组。','考察循环染色，无法排除其他类型的染色。'];
+  const {claims}=globalThis.MathPathExamples;
   const prompts={red:'把所有可能的五个点逐一核对，没有找到全红的五点组。',
     blue:'只要找到一个全蓝的五点组，就能排除这份染色方案。',
     scope:'这里用到循环对称性，不能推广到任意染色。',
@@ -76,13 +75,17 @@
     last=null;visible=4;selected=-1;$('useExtracted').hidden=true;
     notify('按文字关联查找。原句是否成立，还需要核对。');draw();
   }
-  function chooseMode(useCustom){
+  function chooseMode(useCustom,mode=useCustom?'personal':'example',lab=false){
     ticket++;
+    if($('assign').disabled)cancelBatch(false);
     if(custom)manual=$('query').value;else demo=$('query').value;
     custom=useCustom;
-    $('example').setAttribute('aria-pressed',String(!custom));
-    $('personal').setAttribute('aria-pressed',String(custom));
-    $('lesson').hidden=$('presets').hidden=$('countArea').hidden=$('family').hidden=custom;
+    const study=mode==='round'||mode==='pair';
+    for(const id of ['example','personal','round','pair']) $(id).setAttribute('aria-pressed',String(id===mode));
+    $('roles').hidden=mode!=='round';$('pairs').hidden=mode!=='pair';
+    $('lesson').hidden=$('presets').hidden=$('countArea').hidden=$('family').hidden=custom||study;
+    $('lookup').hidden=$('about').hidden=$('feedback').hidden=study;
+    if(mode==='pair') pairs.show(lab);
     $('own').hidden=!custom;
     $('query').value=custom?manual:demo;
     resetRank();
@@ -121,9 +124,10 @@
   $('query').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();locate();}};
   $('locate').onclick=locate;
   $('showAll').onclick=()=>{visible+=8;draw();};
-  $('statements').oninput=()=>{ids=[];$('importStatus').textContent='内容已编辑，后续按文字查找。';resetRank();};
+  $('statements').oninput=()=>{ticket++;ids=[];cancelBatch();$('importStatus').textContent='内容已编辑，后续按文字查找。';resetRank();};
   $('clear').onclick=()=>{
     ticket++;manual='';$('query').value='';$('statements').value='';ids=[];reviews=[];chosenReview=null;
+    manualBatch();$('batchPanel').open=false;
     $('reviews').replaceChildren();$('reviewSelect').hidden=true;$('importStatus').textContent='已清空材料。';resetRank();
   };
   function selectReview(){
@@ -146,12 +150,16 @@
         const raw=rows.map(r=>r.statement.trim().replace(/[\r\n]+/g,' ')).join('\n');
         if(raw.length>64000)throw new Error('材料过长，请改为粘贴关键句。');
         ids=rows.map(r=>typeof r.id==='string'?r.id.trim():'');
-        $('statements').value=raw;resetRank();
+        $('statements').value=raw;cancelBatch();resetRank();
         $('importStatus').textContent='已读取 '+rows.length+' 条陈述。配对时请用同一轮的复核文件。';
       }else{
         if(rows.some(t=>!t||typeof t.reason!=='string'||!t.reason.trim()||t.reason.length>4000))
           throw new Error('每条意见需要有效的 reason，长度不超过 4,000 字。');
         reviews=rows.map(t=>({claim:typeof t.claim==='string'?t.claim.trim():'',reason:t.reason.trim()}));
+        cancelBatch();
+        $('batchReasons').value=reviews.map(t=>t.reason.replace(/[\r\n]+/g,' ')).join('\n');
+        $('batchReasons').readOnly=true;$('useManual').hidden=false;
+        $('batchSource').textContent='取自复核文件，保留编号';
         $('reviews').replaceChildren(...reviews.map((t,i)=>new Option((i+1)+' · '+t.reason.slice(0,65),String(i))));
         $('reviewSelect').hidden=false;selectReview();
         $('importStatus').textContent='已读取 '+rows.length+' 条意见。若编号唯一，则优先按编号定位。';
@@ -305,7 +313,10 @@
   $('compute').onclick=compute;setDistances(C.original);resetRank();
   const trial=new URLSearchParams(location.search).get('trial')==='1';
   $('task').hidden=$('toFeedback').hidden=!trial;
-  $('feedbackLink').onclick=$('toFeedback').onclick=()=>{$('feedback').open=true;$('feedback').scrollIntoView({block:'start'});};
+  $('feedbackLink').onclick=$('toFeedback').onclick=()=>{
+    if($('feedback').hidden)chooseMode(false);
+    $('feedback').open=true;$('feedback').scrollIntoView({block:'start'});
+  };
   function invalidateReply(){reply=null;$('receipt').hidden=true;$('copyText').value='';$('formStatus').textContent='';}
   $('response').oninput=invalidateReply;
   $('response').onsubmit=e=>{
@@ -333,10 +344,72 @@
   $('another').onclick=()=>{
     $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
     $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
+    roles.reset();pairs.reset();
     $('twoRoutes').open=false;$('quoteInput').value=$('quoteInput').defaultValue;
     $('familyResult').hidden=true;$('familyError').textContent='';$('ring').replaceChildren();$('totals').open=false;
     setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
   };
+  let generation=0;
+  const batch=globalThis.MathPathBatch({$,item,mark});
+  function cancelBatch(clearCheck=true) {
+    generation++;$('assign').disabled=false;
+    if(clearCheck)$('confirmBatch').checked=false;
+    batch.clear();$('batchStatus').textContent='';
+  }
+  function manualBatch() {
+    cancelBatch();$('batchReasons').readOnly=false;$('batchReasons').value='';
+    $('useManual').hidden=true;$('batchSource').textContent='每行一条，顺序不限';
+  }
+  $('confirmBatch').onchange=()=>cancelBatch(false);
+  $('useManual').onclick=()=>{manualBatch();$('batchReasons').focus();};
+  $('batchReasons').oninput=()=>cancelBatch();
+  $('assign').onclick=async()=>{
+    cancelBatch(false);
+    const id=generation, status=$('batchStatus');
+    status.className='issue';
+    if(!$('confirmBatch').checked){
+      status.textContent='请先核实一一对应条件。不确定时，请在下方逐条查找。';
+      $('confirmBatch').focus();return;
+    }
+    const source=lines(), records=$('batchReasons').readOnly?reviews:
+      $('batchReasons').value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean).map(reason=>({reason}));
+    try {
+      $('assign').disabled=true;
+      const iterator=globalThis.MathPathAlign.prepare(source,records,ids,model);
+      let step=iterator.next(),start=performance.now();
+      status.className='secondary';
+      while(!step.done){
+        if(performance.now()-start>30){
+          status.textContent='正在本机计算第 '+step.value+' 条意见…';
+          await new Promise(done=>setTimeout(done,0));
+          if(id!==generation)return;
+          start=performance.now();
+        }
+        step=iterator.next();
+      }
+      batch.render(step.value,source,records,i=>{
+        if($('batchReasons').readOnly){$('reviews').value=String(i);selectReview();}
+        else {chosenReview=null;$('query').value=records[i].reason;resetRank();}
+        locate();$('query').focus();
+      });
+    }catch(e){status.textContent=e.message;status.className='issue';}
+    finally{if(id===generation)$('assign').disabled=false;}
+  };
+  const lookup=text=>{
+    chooseMode(false);$('query').value=demo=text;resetRank();locate();
+    $('query').focus();$('lookup').scrollIntoView({block:'center'});
+  };
+  const own=()=>{
+    chooseMode(true);$('batchPanel').open=true;$('statements').focus();
+    $('own').scrollIntoView({block:'start'});
+  };
+  const roles=globalThis.MathPathRoles({$,item,C,lookup});
+  const pairs=globalThis.MathPathPairs({$,item,model,R,lookup,own});
+  $('pair').onclick=()=>chooseMode(false,'pair');
+  $('round').onclick=$('viewRoles').onclick=()=>{chooseMode(false,'round');window.scrollTo(0,0);};
+  const url=new URLSearchParams(location.search);
+  if(!trial && url.get('round')==='1')chooseMode(false,'round');
+  else if(!trial && ['1','paper'].includes(url.get('align')))chooseMode(false,'pair',url.get('align')==='paper');
   // Do not restore personal text into a new trial.
   $('response').reset();
 })();

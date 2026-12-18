@@ -1,4 +1,10 @@
-# MathPath 数学内容与教学决策评测（v0.5）
+# MathPath 评测入口
+
+系统论文的实验见[实测过程与结果](DEFENSE.md)。在仓库根目录运行 `node evals/check_paper.cjs` 复算逐条检索与备选覆盖率，运行 `node evals/align_reviews.cjs` 复算整轮配对，运行 `python evals/verify_alignment.py` 做独立核对。也可以[在浏览器重算主测试](https://zhu-zhiyi.github.io/MathPath/?align=paper)。
+
+## 早期教学功能评测（v0.5）
+
+以下材料用于学习路径和教学决策评测，与系统论文中复核意见定位所用的研究记录分开。
 
 这里准备了 **20 个数学目标、40 个模拟自报状态**：线性代数、基础群论、同调、拓扑各 5 个目标。案例由人工编写，用于发现错误和比较后续版本；不是经过独立专家标定的基准，也没有证明 MathPath 能提高学习效果。
 

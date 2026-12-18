@@ -1,0 +1,148 @@
+/* Reading paths share the workbench type, palette and breakpoints. */
+.roleSteps,.roleChanges,.roleGraph,.studyTabs,.switches,.storyTop,.labPick,.labButtons{
+  display:flex;align-items:center;gap:12px
+}
+.roleSteps{display:grid;grid-template-columns:1fr 1fr auto 1fr auto 1fr;margin:21px 0 0}
+.roleSteps button{display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 5px;
+  background:#fff;border:1px solid #b6c8e0;border-radius:7px;font-size:18px;color:var(--navy)}
+.roleSteps small{font-size:14px;font-weight:400;color:var(--sub)}
+.roleSteps [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.roleSteps [aria-pressed=true] small{color:#f1f6ff}
+.arr{font-size:20px;color:var(--sub)}
+.roleSheet{grid-template-columns:1fr 1fr;margin-top:16px}
+.roleSheet .overline{display:block}
+#roleTitle{margin:4px 0 16px;font-size:clamp(19px,2vw,25px)}
+.roleSheet dl,#storyClaims{margin:0}
+.roleSheet dt,#storyClaims dt{font-weight:650;color:var(--blue);font-size:14px;margin-top:11px}
+.roleSheet dd,#storyClaims dd{margin:2px 0}
+.roleSheet blockquote{margin:4px 0;padding:6px 15px;border-left:3px solid #8aaad2;color:var(--sub);overflow-wrap:anywhere}
+.roleSheet details{margin-top:9px;border-top:1px solid var(--hair)}
+.roleSheet summary{font-size:15px}
+#problemText p{overflow-wrap:anywhere}
+#roleJob{color:#2e4866}
+#storyNote{padding:8px 10px;font-size:14px}
+#roles h1,#pairs h1{text-wrap:balance}
+#roleTable table,#roleTable p{font-size:14px;overflow-wrap:anywhere}
+.roleGraph{margin:8px 0;gap:16px}
+#rolePlot{display:block;width:min(42%,212px);flex:none}
+#rolePlot circle{fill:var(--navy)}
+#rolePlot text{dominant-baseline:central;text-anchor:middle;font:600 18px "Segoe UI",sans-serif;fill:white}
+.blueLine{stroke:#2d64ad;stroke-width:2.5}
+.redLine{stroke:#b33124;stroke-width:4;stroke-dasharray:8 3}
+#roleVerdict{font-size:clamp(19px,1.9vw,24px);font-weight:650}
+#roleValues{margin:5px 0;font-variant-numeric:tabular-nums}
+.roleChanges{gap:6px 14px;flex-wrap:wrap}
+.roleChanges select,.storyTop select,.labPick select{padding:6px 10px}
+.roleChanges button:disabled{cursor:default;text-decoration:none}
+#fromRole{margin-top:8px}
+.studyNote{font-size:14px;line-height:1.7;padding:13px 0;color:var(--sub)}
+.studyTabs{margin:21px 0 12px;gap:24px;justify-content:space-between}
+.switches{gap:0;border:1px solid #a4b6cf;border-radius:6px;background:white;padding:3px}
+.switches button{padding:6px 21px;border-radius:4px}
+.switches [aria-pressed=true]{background:var(--blue);color:#fff}
+.storyFrame{background:#fff;border:1px solid var(--hair);border-radius:10px;border-top:3px solid var(--blue);overflow:hidden}
+.storyTop{padding:16px 26px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.storyTop h2{margin-right:auto}
+.storyTop label,.labPick label{color:var(--sub);font-size:15px}
+.storyBody,#labDetail{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr)}
+.storyBody>div{padding:20px 26px}
+.storyBody>div+div,#labDetail>div+div{border-left:1px solid var(--hair)}
+#storyHead,#labHead{font-size:21px;color:var(--navy);margin-bottom:8px}
+#storyClaims{margin:15px 0;border-block:1px solid var(--hair);padding-bottom:12px}
+#storyClaims dd{font-size:17px}
+#storyCaution{margin:0 0 3px}
+#storyRows button,.scoreHeader{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 3em 3em;gap:4px;
+  padding:13px 10px;align-items:center;text-align:left;color:#193751;font-weight:400;line-height:1.6}
+.scoreHeader{color:var(--sub);font-size:14px;padding-block:2px 8px}
+.scoreHeader span+span,#storyRows strong{text-align:center}
+#storyRows button{border-top:1px solid #e1e8f2}
+#storyRows button[aria-pressed=true]{background:#edf4ff;box-shadow:inset 3px 0 0 #2666b2;color:#103d82}
+#storyRows button:hover{background:#f2f6fa}
+#storyRows strong:last-child{color:#144c9c}
+.labBody{padding:22px 26px}
+.barLine{display:grid;grid-template-columns:5em minmax(0,1fr) 9em;align-items:center;gap:10px;margin-bottom:10px}
+.barLine strong{font-variant-numeric:tabular-nums;text-align:right}
+.track{display:block;background:#edf1f7;height:17px;border-radius:3px}
+.track span{display:block;height:100%;background:#214f9a;border-radius:3px}
+#singleBar{background:#7489a3}
+#labCounts{font-size:18px;font-weight:600;margin:15px 0 3px}
+.labPick{border-top:1px solid var(--hair);margin-top:18px;padding:16px 0;flex-wrap:wrap;gap:6px 18px}
+#labDetail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+#labDetail>div+div{padding-left:24px}
+#labWhy{margin-top:6px}
+.labButtons{flex-wrap:wrap;gap:7px;margin-top:10px}
+.labButtons button{padding:5px 8px;font-size:15px;border:1px solid #bccde3;border-radius:5px;min-width:36px}
+.labButtons button[aria-pressed=true]{color:#fff;background:var(--blue);border-color:var(--blue)}
+.labButtons button span{font-size:12px;margin-left:5px}
+#batchPanel{margin-top:8px;border-top:1px solid var(--hair)}
+#batchPanel label{display:block;margin:10px 0 6px;font-weight:600}
+#batchPanel .batchCondition{font-weight:400}
+#batchPanel textarea:read-only{background:#f5f8fd}
+#batchStatus{margin:10px 0}
+#batchList{list-style:none;padding:0;overflow-wrap:anywhere}
+#batchList li{border-top:1px solid var(--hair);padding:12px 0}
+.switchClaim{padding:13px 15px;border-left:3px solid var(--blue);background:#f2f6fb}
+.switchClaim select{width:100%}
+.switchClaim p{overflow-wrap:anywhere}
+#batchList li[data-source=manual] strong{color:#10644e}
+#batchList li[data-source=manual] small{color:#10644e}
+#batchList small{display:inline-block;margin-left:14px}
+#batchList p{margin-top:3px}
+@media(max-width:970px){
+  nav{gap:17px}
+  .roleSteps button{flex-direction:column;gap:0}
+  .roleGraph{gap:8px}
+  .storyBody>div,.storyTop,.labBody{padding:15px}
+  .roleSheet{grid-template-columns:1fr 1fr}
+  #rolePlot{width:41%}
+  #roleValues{font-size:14px}
+  .roleChanges{column-gap:10px}
+}
+@media(max-width:820px){
+  nav{gap:13px}nav button{font-size:14px}
+  .brand span{font-size:14px}
+  #storyRows button,.scoreHeader{grid-template-columns:minmax(0,1fr) 2.25em 2.25em;padding:9px}
+}
+@media(max-width:700px){
+  .bar{position:relative}
+  nav{width:100%;justify-content:space-between;gap:3px;margin-top:4px}
+  nav button{padding:7px 0 9px;font-size:clamp(13px,3.8vw,15px)}
+  #feedbackLink{position:absolute;right:0;top:8px;font-size:13px}
+  .brand span{font-size:13px;letter-spacing:.01em;margin-left:5px;padding-left:9px}
+  .roleSteps{gap:6px;margin-top:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .roleSteps .arr{display:none}
+  .roleSteps button{font-size:16px;padding:7px 1px}
+  .roleSteps small{font-size:clamp(11px,3.2vw,13px)}
+  .roleSheet,.storyBody,#labDetail{display:block}
+  .roleSheet .left,.roleSheet .right{padding:14px}
+  .roleGraph{gap:14px}
+  .roleChanges{column-gap:12px}
+  #fromRole{width:100%}
+  #roleTitle{font-size:19px;margin-bottom:8px}
+  .roleSheet dd{font-size:15px}
+  .studyTabs{gap:4px 12px;flex-wrap:wrap;margin:14px 0 10px}
+  .switches button{padding:5px 10px;font-size:14px}
+  #toBatch{font-size:14px}
+  .storyBody>div+div,#labDetail>div+div{border-left:none;border-top:1px solid var(--hair)}
+  #labDetail>div+div{margin-top:14px;padding:14px 0 0}
+  .storyTop{gap:6px 10px}
+  .storyTop select{font-size:15px}
+  .storyTop h2{width:100%}
+  #storyRows button{font-size:15px}
+  .storyBody>div{padding:11px}
+  #storyHead,#labHead{font-size:18px}
+  .barLine{font-size:14px;grid-template-columns:4.5em minmax(0,1fr) 7.8em;gap:5px}
+  .barLine strong{font-size:13px;line-height:1.35}
+  #labCounts{font-size:16px}
+  .labPick{gap:4px 12px}
+  .labBody{padding:12px}
+  #batchList small{display:block;margin-left:0}
+}
+@media(max-width:360px){
+  .brand{font-size:21px}
+  .roleGraph{gap:6px}#rolePlot{width:39%}
+  .roleChanges{column-gap:9px}.roleChanges select{padding:4px 3px}
+  .roleSteps small{font-size:11px}
+  .switches button{padding:4px 7px;font-size:13px}
+  #toBatch{font-size:13px}
+}

@@ -33,6 +33,8 @@ MRR 是正确目标名次倒数的均值。完整排序器在主测试中相对 
 
 ## 补充分析
 
+若已知每条论断恰有一条复核意见，可在同一份数值特征上比较逐条查找和整轮配对。详见[整轮分析设计](../alignment-plan.md)与[结果](../DEFENSE.md#alignment)。运行 `node evals/align_reviews.cjs` 或[在浏览器复算](https://zhu-zhiyi.github.io/MathPath/?align=paper)。这项分析使用同一评分器，额外利用一一对应条件，不参与原有模型选择。
+
 在仓库根目录运行 `node evals/check_paper.cjs` 或 `node evals/check_paper.cjs --json`。命令会校验现有计分与模型文件，另做主题互换、按记录统计、按提示核对候选和同等句数的期望对照。见[分析说明](../analysis-protocol.md)与[结果表](../DEFENSE.md#coverage)。
 
 ## 特征和复现边界

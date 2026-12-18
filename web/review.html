@@ -13,11 +13,15 @@
   <div class="brand">MathPath <span>复核工作台</span></div>
   <nav aria-label="切换任务">
     <button id="example" aria-pressed="true">43 点案例</button>
+    <button id="round" aria-pressed="false">四岗协作</button>
+    <button id="pair" aria-pressed="false">整轮配对</button>
     <button id="personal" aria-pressed="false">自己的材料</button>
     <button id="feedbackLink">试用反馈</button>
   </nav>
 </div></header>
 <main class="wrap">
+  <!-- ROLES -->
+  <!-- PAIRS -->
   <section id="lesson">
     <p class="overline">数学研究 · 图论</p>
     <p id="task" hidden>试用任务　请定位一条复核意见，枚举五点组，再到「试用反馈」记录你的判断。</p>
@@ -41,6 +45,22 @@
       </div>
       <div id="reviewSelect" hidden><label for="reviews">选择复核意见</label><select id="reviews"></select></div>
       <p id="importStatus" role="status"></p>
+      <details id="batchPanel">
+        <summary>把一整轮意见配回上面的论断</summary>
+        <p class="secondary">适合每条论断恰有一条意见的完整记录。导入文件后优先按编号对应，其余意见再按文字配对。意见不全或有多条意见在说同一句，请在下方逐条定位。</p>
+        <label for="batchReasons">本轮意见 <span class="caption" id="batchSource">每行一条，顺序不限</span></label>
+        <textarea id="batchReasons" rows="4" autocomplete="off" maxlength="64000" placeholder="每条意见占一行，或在上方读取 assessment.json"></textarea>
+        <label class="batchCondition"><input type="checkbox" id="confirmBatch">我确认这轮材料完整，每条论断恰有一条意见。</label>
+        <div class="actions">
+          <button id="assign" class="primary">整轮配对</button>
+          <button type="button" id="useManual" class="linkbutton" hidden>改为手动输入意见</button>
+          <button type="button" id="releaseAll" class="linkbutton" hidden>解除所有手动固定</button>
+          <button type="button" id="saveMap" class="linkbutton" hidden>下载配对表</button>
+        </div>
+        <p id="batchStatus" role="status"></p>
+        <p id="batchHint" class="secondary" hidden>确认或更换一条意见的原句后，系统只重排未固定的部分。下载的 JSON 只含行号、配对来源和检查提示，不含原文。</p>
+        <ol id="batchList" aria-label="逐条配对结果"></ol>
+      </details>
     </div>
   </section>
   <section id="lookup" class="sheet" aria-label="文字定位">
@@ -76,6 +96,7 @@
     <details id="twoRoutes">
       <summary>主攻和探索给出的五个点不同，哪组成立？</summary>
       <p class="secondary">以下是一次四岗实测的推导摘要。两路分别找到一组反例，合稿选出一组交给复核。下方验算会随输入即时更新。</p>
+      <button class="linkbutton" id="viewRoles">查看各岗收到的任务和提交的内容 →</button>
       <dl class="routes"><dt>主攻</dt><dd>取 0、3、8、13、21，检查十条边的距离。</dd>
         <dt>探索</dt><dd>先列出蓝边距离，再找到 0、3、8、13、16。</dd>
         <dt>合稿</dt><dd>两组都可用。选末点为 16 的一组，只需核对 6 种不同距离。</dd>
@@ -128,7 +149,7 @@
       <svg id="ring" viewBox="-185 -185 370 370" role="group" aria-label="圆周上四十三个等距点和其中一组全蓝五点"></svg>
     </div>
   </section>
-  <details class="about"><summary>排序是怎么算的？</summary>
+  <details class="about" id="about"><summary>排序是怎么算的？</summary>
     <p>当复核文件带有效编号时，直接找出对应的论断。没有编号时，比较字词片段、数字、变量和符号等 12 项特征，用历史记录训练的线性排序器给候选排次。意见不明确时，会提示同时检查多条。标记只提示共同文字，不是整句语义解释。</p>
     <p>在比较概率研究的 442 条复核意见中，排序器把对应原句排在第一位的有 318 条（71.9%），比字符 TF-IDF 多 19 条。查看前两位可找到 368 条（83.3%）。这里按原模型复核记录里的关联评估文字定位，数学结论另行验算。</p>
     <p><a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026/evals/claim_ranking" rel="noreferrer noopener" target="_blank">查看实验协议、代码与结果</a></p>

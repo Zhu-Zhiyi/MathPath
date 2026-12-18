@@ -1,0 +1,64 @@
+<section id="pairs" hidden aria-labelledby="pairTitle">
+  <p class="overline">文字检索　/　整轮复核</p>
+  <h1 id="pairTitle">两条意见都指向同一句，怎么选？</h1>
+  <p class="lead">如果每条论断恰有一条评语，整轮配对能利用其他评语提供的线索。每句只用一次，选择总分最高的方案。</p>
+  <div class="studyTabs">
+    <div class="switches" role="group" aria-label="整轮配对视图">
+      <button id="pairStory" aria-pressed="true">看原文</button>
+      <button id="pairExperiment" aria-pressed="false">复算论文</button>
+    </div>
+    <button id="toBatch">用自己的材料配对 →</button>
+  </div>
+  <div id="story">
+    <div class="storyFrame">
+      <div class="storyTop">
+        <h2>复核意见与候选原句</h2>
+        <label for="wording">措辞</label>
+        <select id="wording"><option value="4">改写蓝边这一句</option><option value="0">都保留原词</option><option value="15">四句都改写</option></select>
+      </div>
+      <div class="storyBody">
+        <div>
+          <div class="scoreHeader" aria-hidden="true"><span>点一行看配对理由</span><span>逐条</span><span>整轮</span></div>
+          <div id="storyRows" role="group" aria-label="选择评语比较查法"></div>
+          <p id="storyNote" class="secondary" hidden>“—” 表示缺少共同的字对、数字或变量，逐条查找不推荐首选。</p>
+        </div>
+        <div id="storyEvidence" aria-live="polite">
+          <h3 id="storyHead"></h3>
+          <p id="storyExplain"></p>
+          <dl id="storyClaims"></dl>
+          <p class="secondary" id="storyCaution"></p>
+          <button id="fromStory" class="linkbutton">单独查这条意见 →</button>
+        </div>
+      </div>
+    </div>
+    <p class="studyNote">这里用四条公开论断和八条模型编写的中文评语演示。字母指向原句，分数由本机排序器计算。例句不计入论文的跨主题测试。</p>
+  </div>
+  <div id="lab" hidden>
+    <div class="storyFrame">
+      <div class="storyTop">
+        <h2>比较概率研究中的复核意见</h2>
+        <label for="labMethod">打分</label>
+        <select id="labMethod"><option value="pairwise">训练的排序器</option><option value="tfidf">字符 TF-IDF</option></select>
+      </div>
+      <div class="labBody">
+        <div id="labSummary" aria-live="polite">
+          <div class="barLine"><span>逐条查找</span><span class="track"><span id="singleBar"></span></span><strong id="singleRate"></strong></div>
+          <div class="barLine"><span>整轮配对</span><span class="track"><span id="jointBar"></span></span><strong id="jointRate"></strong></div>
+          <p id="labCounts"></p>
+        </div>
+        <p class="secondary">在完整的一一对应记录中，先遮住目标编号，仅根据文字特征配对，再与原关联比较。命中表示找回了原记录中的那一句。</p>
+        <div class="labPick">
+          <label for="labRecord">查看记录</label><select id="labRecord"></select>
+          <button id="labGain" class="linkbutton">找一条改对的</button>
+          <button id="labLoss" class="linkbutton">找一条改错的</button>
+        </div>
+        <div id="labDetail">
+          <div><p id="labScope"></p><div id="labButtons" class="labButtons" role="group" aria-label="选择这份记录中的意见"></div></div>
+          <div aria-live="polite"><h3 id="labHead"></h3><p id="labRow"></p><p id="labWhy" class="secondary"></p></div>
+        </div>
+      </div>
+    </div>
+    <p class="studyNote">所有结果都从公开的匿名特征重新计算，显示顺序与复算脚本一致。记录不含研究原文。<a href="https://github.com/Zhu-Zhiyi/MathPath/blob/nlp-defense-2026/evals/alignment-plan.md" target="_blank" rel="noopener noreferrer">实验设计</a> · <a href="https://github.com/Zhu-Zhiyi/MathPath/blob/nlp-defense-2026/evals/verify_alignment.py" target="_blank" rel="noopener noreferrer">独立复算程序</a></p>
+  </div>
+  <script id="paperData" type="application/json">/* DATA */</script>
+</section>
