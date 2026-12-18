@@ -233,6 +233,18 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
 #batchList li[data-source=manual] small{color:#10644e}
 #batchList small{display:inline-block;margin-left:14px}
 #batchList p{margin-top:3px}
+#batchFilters{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:12px}
+#batchFilters button{padding:6px 12px;border-radius:5px;border:1px solid #b1c3db;font-variant-numeric:tabular-nums}
+#batchFilters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+#batchSummary{margin:8px 0}
+#batchList li[data-different] small{font-weight:600}
+.comparePair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));
+  margin:10px 0 4px;border:1px solid var(--hair);border-radius:6px;overflow:hidden;gap:1px;background:var(--hair)}
+.comparePair>div{background:white;display:flex;flex-direction:column;align-items:flex-start;padding:12px 16px}
+.comparePair>div:first-child{background:#f2f6fb}
+.comparePair span{font-size:14px;color:var(--navy);font-weight:650}
+.comparePair p{flex-grow:1;max-width:100%;white-space:pre-wrap}
+.comparePair button{margin-top:6px}
 @media(max-width:970px){
   nav{gap:17px}
   .roleSteps button{flex-direction:column;gap:0}
@@ -460,6 +472,8 @@ footer{padding:16px 0 36px;border-top:1px solid var(--hair);font-size:13px}
         </div>
         <p id="batchStatus" role="status"></p>
         <p id="batchHint" class="secondary" hidden>确认或更换一条意见的原句后，系统只重排未固定的部分。下载的 JSON 只含行号、配对来源和检查提示，不含原文。</p>
+        <div id="batchFilters" role="group" aria-label="筛选待核对的意见" hidden></div>
+        <p id="batchSummary" class="secondary" role="status" hidden></p>
         <ol id="batchList" aria-label="逐条配对结果"></ol>
       </details>
     </div>
@@ -809,7 +823,7 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     const candidates = new Map();
     for (const [i,link] of links.entries()) if (link<0) {
       candidates.set(i,R.features(reviews[i].reason,statements).filter(t=>free.includes(t.index))
-        .map(t=>({index:t.index,words:t.words,score:R.score(t.x,model),signal:R.hasSignal(t.x)})));
+        .map(t=>({index:t.index,words:t.words,score:R.score(t.x,model),tfidf:t.x[1],signal:R.hasSignal(t.x)})));
       yield candidates.size;
     }
     return {links,candidates};
@@ -831,12 +845,17 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     }
     if (missing.length) {
       const match = maximize(missing.map(row => row.scores));
+      // Apply the same remaining columns and pin constraints to both cost matrices.
+      // An alternative is a review cue only. It never replaces the learned assignment.
+      const other = maximize(missing.map(row => row.features.map(f => f.tfidf)));
       missing.forEach(({i,features,order,scores},row) => {
         const chosen = match.assignment[row], best = order[0], original = features[best];
         const {index,words,signal} = features[chosen];
         result[i] = {direct:false,index,words,signal,hasSignal:features.some(t=>t.signal),
           independent:original.index, rank:order.indexOf(chosen)+1, tie:match.penalties[row]===0,
           forced:missing.length===1, penalty:match.penalties[row],
+          lexical:features[other.assignment[row]].index, lexicalTie:other.penalties[row]===0,
+          lexicalWords:features[other.assignment[row]].words,
           loss:scores[best]-scores[chosen]};
       });
     }
@@ -853,7 +872,16 @@ globalThis.MathPathClaimModel = {"name":"pairwise","weights":[5.22002661,7.98297
     do { step = iterator.next(); } while (!step.done);
     return step.value;
   }
-  return {maximize,plan,prepare,solve,rows,align};
+  // A single definition for the inspector, its export, and the held-out evaluation.
+  function flags(t) {
+    if(t.direct || t.pinned) return {existing:null, different:false, additional:false, issue:null};
+    const existing = t.forced ? 'last_remaining' : t.tie ? 'tie' :
+      !t.signal ? 'weak_overlap' : t.index!==t.independent ? 'changed' : null;
+    const different = Number.isInteger(t.lexical) && t.index!==t.lexical;
+    return {existing, different, additional:different && !existing,
+      issue:existing || (different ? 'method_disagreement' : null)};
+  }
+  return {maximize,plan,prepare,solve,rows,align,flags};
 });
 
 /* Exact counts for a 43-vertex circulant, independent of text retrieval. */
@@ -1212,18 +1240,26 @@ globalThis.MathPathBatch = function (view) {
   const {$,item,mark} = view;
   const A = globalThis.MathPathAlign;
   const list=$('batchList'), save=$('saveMap'), release=$('releaseAll');
+  const filters=$('batchFilters'), summary=$('batchSummary');
   function clear(){
     list.replaceChildren();
+    filters.replaceChildren();summary.textContent='';filters.hidden=summary.hidden=true;
     save.onclick=release.onclick=null;
     save.hidden=release.hidden=$('batchHint').hidden=true;
     $('assign').hidden=false;
   }
   function render(state,statements,records,openQuery){
     const pins=new Map();
-    let matches = [];
+    let matches = [], filter='all';
     const provenance=t=>t.direct?'reference':t.pinned?'manual':'suggestion';
-    const issue=t=>t.direct||t.pinned?null:t.forced?'last_remaining':t.tie?'tie':
-      !t.signal?'weak_overlap':t.index!==t.independent?'changed':null;
+    const issue=t=>A.flags(t).issue;
+    const views=[
+      ['all','全部',()=>true],
+      ['checks','待核对',t=>!!issue(t)],
+      ['compare','两法分歧',t=>A.flags(t).different],
+      ['extra','新增提醒',t=>A.flags(t).additional],
+      ['locked','已固定',t=>t.pinned]
+    ];
     const note=t=>t.direct?'编号直连':t.pinned?'已手动固定':t.forced?'只剩这一句，请核对':
       t.tie?'有同分方案，请核对':!t.signal?'缺少共同线索，请核对':
       t.index===t.independent?'与逐条首选一致':'剩余候选中逐条首选为第 '+(t.independent+1)+' 句';
@@ -1231,6 +1267,36 @@ globalThis.MathPathBatch = function (view) {
       const button=item('button',label,parent);
       button.className='linkbutton';button.type='button';button.onclick=handler;
       return button;
+    }
+    function filterList(focusIndex=-1) {
+      const counts=views.map(([,,accept])=>matches.filter(accept).length);
+      const prior=filter;
+      if(!counts[views.findIndex(v=>v[0]===filter)])filter='all';
+      const [,label,accept]=views.find(v=>v[0]===filter);
+      filters.replaceChildren();
+      filters.hidden=!counts[1] && !counts[4];
+      views.forEach(([key,name],n)=>{
+        if(!counts[n])return;
+        const tab=control(filters,name+' '+counts[n],()=>{
+          filter=key;filterList();filters.querySelector('[aria-pressed=true]').focus();
+        });
+        tab.setAttribute('aria-controls','batchList');
+        tab.setAttribute('aria-pressed',String(key===filter));
+        tab.dataset.view=key;
+      });
+      let current=null;
+      Array.from(list.children).forEach((li,i)=>{
+        li.hidden=!accept(matches[i]);
+        if(!li.hidden && (i===focusIndex || current===null)) current=li;
+      });
+      summary.hidden=!counts[2] && filter==='all' && prior===filter;
+      summary.textContent=(prior!==filter?'当前筛选已无结果，已显示全部。':'')+
+        (filter==='all'?'':'只看“'+label+'”，保留原行号。')+
+        (filter==='extra'?'这些配对通过了原有检查，但两种方法选了不同的句子。':
+          counts[2]?'两种方法的选择有 '+counts[2]+' 处不同。'+
+            (counts[3]?'其中 '+counts[3]+' 处此前没有提醒。':'')+'请对照原文判断。':'')+
+        (filter==='all'?'':'下载仍含整轮配对。');
+      if(focusIndex>=0 && current)current.querySelector('strong').focus();
     }
     function draw(focusIndex=-1) {
       const previous=matches;
@@ -1244,21 +1310,32 @@ globalThis.MathPathBatch = function (view) {
         (moves?'另有 '+moves+' 条配对发生变化。':'');
       release.hidden=pins.size===0;
       list.replaceChildren();
-      let focus=null;
+      // Keep the original item order and stable, one-based labels even when filtered.
       for(const [i,t] of matches.entries()) {
         const li=item('li',undefined,list);
         li.dataset.source=provenance(t);
         const heading=item('strong','意见 '+(i+1)+' → 第 '+(t.index+1)+' 句',li);
         heading.tabIndex=-1;
-        if(i===focusIndex)focus=heading;
+        const {different,additional}=A.flags(t);
+        if(different)li.dataset.different='true';
         const moved=previous[i] && t.index!==previous[i].index && i!==focusIndex;
-        item('small',(moved?'已重排 · ':'')+note(t),li).className=issue(t)?'issue':'secondary';
+        const flag=different ? (additional?'两法分歧 · 新增提醒':'两法分歧 · '+note(t)) : note(t);
+        item('small',(moved?'已重排 · ':'')+flag,li).className=issue(t)?'issue':'secondary';
         item('p',records[i].reason,li).className='secondary';
-        mark(item('p',undefined,li),statements[t.index],t.words||[]);
+        if(different){
+          const compare=item('div',undefined,li);compare.className='comparePair';
+          for(const [j,name] of [[t.index,'排序器'],[t.lexical,'字符匹配']]){
+            const col=item('div',undefined,compare);
+            item('span',name+' · 第 '+(j+1)+' 句',col);
+            mark(item('p',undefined,col),statements[j],j===t.index?t.words:t.lexicalWords);
+            control(col,'固定第 '+(j+1)+' 句',()=>{pins.set(i,j);draw(i);});
+          }
+          if(t.lexicalTie)item('p','字符匹配还有同分方案，换序可能改变结果。',li).className='secondary';
+        }else mark(item('p',undefined,li),statements[t.index],t.words||[]);
         const actions=item('div',undefined,li);actions.className='actions';
         if(t.pinned) control(actions,'解除固定',()=>{pins.delete(i);draw(i);});
         else if(!t.direct) {
-          control(actions,'固定这句',()=>{pins.set(i,t.index);draw(i);});
+          if(!different)control(actions,'固定这句',()=>{pins.set(i,t.index);draw(i);});
           const details=item('div',undefined,li);details.className='switchClaim';
           const toggle=control(actions,'换一句',null);
           details.hidden=true;
@@ -1283,7 +1360,7 @@ globalThis.MathPathBatch = function (view) {
         }
         control(actions,'单独查这条意见',()=>openQuery(i));
       }
-      if(focus)focus.focus();
+      filterList(focusIndex);
     }
     $('assign').hidden=true;
     $('batchHint').hidden=save.hidden=false;
@@ -1291,7 +1368,8 @@ globalThis.MathPathBatch = function (view) {
     release.onclick=()=>{pins.clear();draw();$('batchStatus').scrollIntoView({block:'nearest'});};
     save.onclick=()=>{
       const data={schema:'mathpath-alignment-1',rowBase:1,
-        pairs:matches.map((t,i)=>({review:i+1,statement:t.index+1,source:provenance(t),flag:issue(t)}))};
+        pairs:matches.map((t,i)=>({review:i+1,statement:t.index+1,source:provenance(t),flag:issue(t),
+          ...(A.flags(t).different?{alternative:t.lexical+1,alternativeTie:t.lexicalTie}:{})}))};
       const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
       const a=item('a');a.href=url;a.download='MathPath-alignment.json';a.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);

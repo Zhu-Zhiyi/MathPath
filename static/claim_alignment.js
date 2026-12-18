@@ -102,7 +102,7 @@
     const candidates = new Map();
     for (const [i,link] of links.entries()) if (link<0) {
       candidates.set(i,R.features(reviews[i].reason,statements).filter(t=>free.includes(t.index))
-        .map(t=>({index:t.index,words:t.words,score:R.score(t.x,model),signal:R.hasSignal(t.x)})));
+        .map(t=>({index:t.index,words:t.words,score:R.score(t.x,model),tfidf:t.x[1],signal:R.hasSignal(t.x)})));
       yield candidates.size;
     }
     return {links,candidates};
@@ -124,12 +124,17 @@
     }
     if (missing.length) {
       const match = maximize(missing.map(row => row.scores));
+      // Apply the same remaining columns and pin constraints to both cost matrices.
+      // An alternative is a review cue only. It never replaces the learned assignment.
+      const other = maximize(missing.map(row => row.features.map(f => f.tfidf)));
       missing.forEach(({i,features,order,scores},row) => {
         const chosen = match.assignment[row], best = order[0], original = features[best];
         const {index,words,signal} = features[chosen];
         result[i] = {direct:false,index,words,signal,hasSignal:features.some(t=>t.signal),
           independent:original.index, rank:order.indexOf(chosen)+1, tie:match.penalties[row]===0,
           forced:missing.length===1, penalty:match.penalties[row],
+          lexical:features[other.assignment[row]].index, lexicalTie:other.penalties[row]===0,
+          lexicalWords:features[other.assignment[row]].words,
           loss:scores[best]-scores[chosen]};
       });
     }
@@ -146,5 +151,14 @@
     do { step = iterator.next(); } while (!step.done);
     return step.value;
   }
-  return {maximize,plan,prepare,solve,rows,align};
+  // A single definition for the inspector, its export, and the held-out evaluation.
+  function flags(t) {
+    if(t.direct || t.pinned) return {existing:null, different:false, additional:false, issue:null};
+    const existing = t.forced ? 'last_remaining' : t.tie ? 'tie' :
+      !t.signal ? 'weak_overlap' : t.index!==t.independent ? 'changed' : null;
+    const different = Number.isInteger(t.lexical) && t.index!==t.lexical;
+    return {existing, different, additional:different && !existing,
+      issue:existing || (different ? 'method_disagreement' : null)};
+  }
+  return {maximize,plan,prepare,solve,rows,align,flags};
 });

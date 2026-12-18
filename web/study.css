@@ -88,6 +88,18 @@
 #batchList li[data-source=manual] small{color:#10644e}
 #batchList small{display:inline-block;margin-left:14px}
 #batchList p{margin-top:3px}
+#batchFilters{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:12px}
+#batchFilters button{padding:6px 12px;border-radius:5px;border:1px solid #b1c3db;font-variant-numeric:tabular-nums}
+#batchFilters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+#batchSummary{margin:8px 0}
+#batchList li[data-different] small{font-weight:600}
+.comparePair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));
+  margin:10px 0 4px;border:1px solid var(--hair);border-radius:6px;overflow:hidden;gap:1px;background:var(--hair)}
+.comparePair>div{background:white;display:flex;flex-direction:column;align-items:flex-start;padding:12px 16px}
+.comparePair>div:first-child{background:#f2f6fb}
+.comparePair span{font-size:14px;color:var(--navy);font-weight:650}
+.comparePair p{flex-grow:1;max-width:100%;white-space:pre-wrap}
+.comparePair button{margin-top:6px}
 @media(max-width:970px){
   nav{gap:17px}
   .roleSteps button{flex-direction:column;gap:0}
