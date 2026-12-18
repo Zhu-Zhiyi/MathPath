@@ -12,6 +12,7 @@
 |---|---|
 | 四个岗位分别收到哪些材料 | [任务指令和复核输入](research_lab.py) 与[实测记录](evals/DEFENSE.md) |
 | 评语怎样找回原句 | [特征与权重训练](evals/claim_ranking/README.md) 与[原始实验设计](evals/claim_ranking/PROTOCOL.md) |
+| 怎样复查论文里从第三升到第一的例子 | 运行 `node evals/trace.cjs transfer 12 5`，见[逐项分差](evals/DEFENSE.md#trace) |
 | 只在两句难分时提示备选有何作用 | [相同核对句数下的对照](evals/DEFENSE.md#coverage) 与[计算方法](evals/analysis-protocol.md) |
 | 怎样验证课堂视频的两处改动 | [课堂记录入口](static/sidebar_tree.js) 与[连续课时回归测试](tests/test_lecture_sequences.py) |
 

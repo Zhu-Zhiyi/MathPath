@@ -42,3 +42,29 @@ test('A gap equal to the threshold requests the second sentence. Preserve within
   assert.equal(b.extraExpected,.33333333);
   assert.equal(b.extraExpectedWithinRecords,1);
 });
+
+const {trace}=require('../evals/trace.cjs');
+test('The item in the paper moves from third to first. The trace names the competing candidate.',()=>{
+  const r=trace('transfer',12,5);
+  assert.deepEqual([r.count,r.target,r.other,r.tfidfRank,r.pairwiseRank],[16,13,7,3,1]);
+  assert.equal(r.gap,.89346975);
+  for(const args of [['train',1,1],['transfer',0,1],['teaching',1,-1],['transfer',12,1.5]])
+    assert.throws(()=>trace(...args),RangeError);
+});
+test('Tracing every test item recovers both rankings and decomposes positive and negative gaps',()=>{
+  const corpus=require('../evals/claim_ranking/features.json');
+  const saved=require('../evals/claim_ranking/results.json');
+  for(const key of ['transfer','teaching']){
+    let a=0,b=0;
+    for(const [i,g] of corpus[key].groups.entries()) for(const [j,row] of g.entries()){
+      const t=trace(key,i+1,j+1);
+      assert.equal(t.target,row[0]+1);
+      assert.notEqual(t.target,t.other);
+      assert.ok(Math.abs(t.terms.reduce((s,f)=>s+f.contribution,0)-t.gap)<1e-6);
+      assert.ok(t.pairwiseRank===1?t.gap>=0:t.gap<=0);
+      a+=Number(t.tfidfRank===1);
+      b+=Number(t.pairwiseRank===1);
+    }
+    assert.deepEqual([a,b],[saved[key].tfidf.hits,saved[key].pairwise.hits]);
+  }
+});
