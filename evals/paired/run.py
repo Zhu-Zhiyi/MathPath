@@ -49,7 +49,10 @@ def format_prompt(instructions, raw, schema, role):
             "\n角色要求\n"+instructions+"\n输入材料\n"+raw+"\n输出结构\n"+json.dumps(schema,ensure_ascii=False))
 
 
-def run(out):
+def run(out, *, jobs=None, formatter=None):
+    """With default arguments, reproduce the frozen 48-round protocol."""
+    jobs=list(schedule() if jobs is None else jobs)
+    formatter=formatter or format_prompt
     from fastapi.testclient import TestClient
     import main
     import canvas_companion as cc
@@ -57,7 +60,7 @@ def run(out):
     cfg = SimpleNamespace(provider='gemini-cli',base_url='',model=MODEL,api_format='cli',
                           output_mode='json_schema', revision='paired-1')
     with TestClient(main.app,base_url='http://127.0.0.1') as client:
-        for index,item in enumerate(schedule(),1):
+        for index,item in enumerate(jobs,1):
             mode = item['mode']
             folder = out/(item['id']+"-"+mode)
             target = folder/'result.json'
@@ -67,7 +70,7 @@ def run(out):
                 continue
             if folder.exists() and any(folder.glob('*.calls.json')):
                 raise RuntimeError("Interrupted run. Preserve the folder separately before restarting: "+folder.name)
-            print(f"Round {index}/48",folder.name,flush=True)
+            print(f"Round {index}/{len(jobs)}",folder.name,flush=True)
             folder.mkdir(parents=True,exist_ok=True)
             ledger = {}
             def generate(raw, *, instructions, json_schema, configuration):
@@ -81,7 +84,7 @@ def run(out):
                     assert set(sent)=={'exact_problem','proposed_argument'}
                 if role in ('attempt','explore','draft'):
                     assert not any(v for k,v in sent.items() if k!='problem')
-                prompt = format_prompt(instructions,raw,json_schema,role)
+                prompt = formatter(instructions,raw,json_schema,role)
                 typ = {'review':lab.Audit,'merge':lab.MergedDraft}.get(role,lab.Draft)
                 def validate(data):
                     return all(t.strip() for t in typ.model_validate(data).model_dump().values())

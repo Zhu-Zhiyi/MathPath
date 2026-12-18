@@ -1,0 +1,6 @@
+# Optional replay environment used for the collected runs (CPython 3.14.8).
+# The standalone score.py needs standard Python only.
+-r ../../requirements.txt
+pydantic==2.14.4
+starlette==1.10.0
+httpx2==2.18.1
