@@ -72,6 +72,12 @@ python evals/source_check/verify.py
 
 **保存与导入**　「下载配对表」只记录行号、来源与提示，不能据此恢复原文。「保存进度」保存正文、原始编号和手动选择。可在另一台机器打开同一页面，点「读取推演或进度文件」继续。请妥善保管含正文的文件。工作台不会自动上传材料。
 
+## 从复核意见追到推导依据
+
+[打开逐句实验与核对说明](evals/record_audit/README.md)。48 轮应用输出中，334 条复核意见有对应原句，完整排序器前两句命中至少一个目标 309 次。对照实验另外区分了打分与一一配对的贡献。两路初稿都给出的证明依据，也可能在合稿中被省略。
+
+在仓库根目录运行 `node evals/record_audit/evaluate.cjs --check` 和 `python -B evals/record_audit/verify.py`。前者使用产品代码，后者独立复算数值。单独查看一例可运行 `node evals/record_audit/references.cjs C3vb`。这些是对已公开材料的补充分析，Windows 预览版与离线页面没有改动。
+
 ## 复算系统论文中的检索实验
 
 在仓库根目录使用 Node.js 22 或 24。以下命令无需 npm 依赖、登录或网络。均支持 `--json`，不会修改网页或模型文件。
