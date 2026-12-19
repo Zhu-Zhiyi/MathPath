@@ -80,8 +80,12 @@
     if($('assign').disabled)cancelBatch(false);
     if(custom)manual=$('query').value;else demo=$('query').value;
     custom=useCustom;
-    const study=mode==='round'||mode==='pair';
-    for(const id of ['example','personal','round','pair']) $(id).setAttribute('aria-pressed',String(id===mode));
+    const reports=mode==='compare'||mode==='priority';
+    const study=mode==='round'||mode==='pair'||reports;
+    const active=mode==='compare'?'round':mode==='priority'?'pair':mode;
+    for(const id of ['example','personal','round','pair']) $(id).setAttribute('aria-pressed',String(id===active));
+    $('studies').hidden=!reports;
+    if(reports)experiments.show(mode);
     $('roles').hidden=mode!=='round';$('pairs').hidden=mode!=='pair';
     $('lesson').hidden=$('presets').hidden=$('countArea').hidden=$('family').hidden=custom||study;
     $('lookup').hidden=$('about').hidden=$('feedback').hidden=study;
@@ -344,7 +348,7 @@
   $('another').onclick=()=>{
     $('response').reset();invalidateReply();sessionID=null;Object.keys(actions).forEach(k=>actions[k]=false);
     $('clear').click();demo=prompts.red;custom=true;chooseMode(false);
-    roles.reset();pairs.reset();
+    roles.reset();pairs.reset();experiments.reset();
     $('twoRoutes').open=false;$('quoteInput').value=$('quoteInput').defaultValue;
     $('familyResult').hidden=true;$('familyError').textContent='';$('ring').replaceChildren();$('totals').open=false;
     setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
@@ -405,10 +409,20 @@
   };
   const roles=globalThis.MathPathRoles({$,item,C,lookup});
   const pairs=globalThis.MathPathPairs({$,item,model,R,lookup,own});
+  function select(mode) {
+    chooseMode(false,mode);
+    window.scrollTo(0,0);
+    if(mode==='compare'||mode==='priority')$('studyTitle').focus({preventScroll:true});
+  }
+  const experiments=globalThis.MathPathExperiments({$,item,model,select,own,mark});
+  $('openComparison').onclick=()=>select('compare');
+  $('openPriority').onclick=()=>select('priority');
   $('pair').onclick=()=>chooseMode(false,'pair');
   $('round').onclick=$('viewRoles').onclick=()=>{chooseMode(false,'round');window.scrollTo(0,0);};
   const url=new URLSearchParams(location.search);
-  if(!trial && url.get('round')==='1')chooseMode(false,'round');
+  if(!trial && url.get('round')==='compare')chooseMode(false,'compare');
+  else if(!trial && url.get('align')==='priority')chooseMode(false,'priority');
+  else if(!trial && url.get('round')==='1')chooseMode(false,'round');
   else if(!trial && ['1','paper'].includes(url.get('align')))chooseMode(false,'pair',url.get('align')==='paper');
   // Do not restore personal text into a new trial.
   $('response').reset();

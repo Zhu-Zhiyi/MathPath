@@ -4,6 +4,28 @@
 
 **[四岗实测记录](https://zhu-zhiyi.github.io/MathPath/?round=1) · [意见与原句配对](https://zhu-zhiyi.github.io/MathPath/?align=1) · [复算论文](https://zhu-zhiyi.github.io/MathPath/?align=paper) · [一分钟试用](https://zhu-zhiyi.github.io/MathPath/?trial=1) · [完整功能](USER_GUIDE.md)**
 
+## 论文中的两项新实验
+
+| 读者可以核对的问题 | 数据与结果 |
+|---|---|
+| [哪一步开始出错？](https://zhu-zhiyi.github.io/MathPath/?round=compare) | 同一模型经应用接口运行 48 轮。快速和四岗均命中 24/24 份，平均等待分别为 84.3 秒和 132.6 秒。[逐稿记录与复算](evals/paired/README.md) |
+| [两条意见为什么配错了？](https://zhu-zhiyi.github.io/MathPath/?align=priority&item=T19-8) | 在 24 个新主题上，逐条排序找回 211/288 个来源，整轮配对找回 249/288 个。旧提醒之外再看 6 条分歧，可多看到 1 处错配。[材料与等量对照](evals/triage/README.md) |
+
+打开随机游走例子，先比较到达概率与吸收时间两句原文。点「对照原关联」再改写分数，页面会重算整轮。也可看[陪集例子](https://zhu-zhiyi.github.io/MathPath/?align=priority&item=T14-4)理解为什么两种方法有分歧时，需要读者来判断。
+
+以下命令只读仓库里的材料。Python 3.10 及以上、Node.js 22 或 24 即可，无需安装额外包或填写密钥。
+
+```sh
+python evals/paired/score.py
+python evals/paired/constructions.py
+node evals/triage/evaluate.cjs --check
+python evals/triage/verify.py
+python evals/triage/audit.py
+node evals/triage/diagnostics.cjs
+```
+
+另有[构造题补充检验](https://zhu-zhiyi.github.io/MathPath/?round=compare&case=construction)，用同样四个请求比较一次四岗和两次快速。点击点集，逐边核对红蓝、旋转与镜像。
+
 ## 从一条推导开始
 
 1. 选「四岗协作」，切换主攻和探索，比较两路提交的五个点。合稿选择了更容易手算的一组。点复核可看到它收到的材料。任务和回答来自一次实测，网页只重算十条边。试把末点改成 18，检查哪条边改变了结论。
@@ -83,7 +105,7 @@ python evals/verify_defense.py
 python evals/check_circulant.py
 node evals/claim_ranking/evaluate.cjs
 node evals/review_checks.cjs
-node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs
+node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs tests/triage.cjs tests/paired_witness.cjs
 node web/build.cjs --check
 .\.venv\Scripts\python.exe -B tests/run_offline.py
 ```
@@ -98,6 +120,8 @@ $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 $env:MATHPATH_TEST_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 node tests/frontend_review.cjs
 node tests/frontend_alignment.cjs
+node tests/frontend_triage.cjs
+node tests/frontend_experiments.cjs
 node tests/frontend_recent_lectures.cjs
 node tests/frontend_v03.cjs
 node tests/frontend_v04.cjs

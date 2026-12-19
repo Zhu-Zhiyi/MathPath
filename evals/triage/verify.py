@@ -163,15 +163,31 @@ def verify(source,results):
     report=json.loads(results.read_text('utf-8'))['fresh']
     assert len(samples)==len(report['records'])==len(report['predictions'])==24
     total=Counter()
+    improvements=[]
     for s,p,r in zip(samples,report['predictions'],report['records']):
         assert s['id']==p['id']
         counts=measure(s,p)
         total.update(counts)
+        improvements.append(counts['added']-counts['expected'])
         assert set(counts)==set(r)
         for k,v in counts.items():
             assert abs(float(v)-r[k])<1e-7,(s['id'],k,v,r[k])
     for k,v in total.items():
         assert abs(float(v)-report['primary'][k])<1e-7,(k,v)
+    # Independent replay of the fixed record-level resampling using exact fractions.
+    state=20261218
+    n=len(improvements)
+    distribution=[]
+    for _ in range(5000):
+        delta=Fraction()
+        for _ in range(n):
+            state=(1664525*state+1013904223)%(2**32)
+            delta+=improvements[(state*n)//(2**32)]
+        distribution.append(delta)
+    distribution.sort()
+    assert abs(float(sum(improvements))-report['primary']['gain'])<1e-7
+    assert all(abs(float(distribution[j])-x)<1e-7 for j,x in
+               zip((125,4874),report['primary']['gainBootstrap95'],strict=True))
     print("24 records, 288 alignments checked from text by subset DP.")
     print("Additional checks:",total['extra'],"mismatches:",total['added'],
           "within-record random expectation:",float(total['expected']),"by exclusion loss:",total['closest'])

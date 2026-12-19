@@ -1,0 +1,75 @@
+.studyNav,.studyOptions,.methodHead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.studyNav,.methodHead{justify-content:space-between}
+.studyNav{margin-bottom:10px}
+.studyOptions{margin:18px 0 12px}
+.studyOptions select{max-width:100%;padding:6px 10px}
+.studyOptions label,.methodHead small{color:var(--sub);font-size:15px}
+#ownTriage,#showProof{margin-left:auto}
+.studyPages{display:flex;gap:12px;align-items:center;white-space:nowrap}
+#priorityClaims mark{background:#ffedaf;color:#1e3352}
+.priorityRecall{border-top:1px solid var(--hair);margin-top:22px;padding-top:18px}
+#priorityExample{scroll-margin-top:18px}
+#priorityPos{font-variant-numeric:tabular-nums}
+.studyFrame{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--hair);
+  border-top:3px solid var(--blue);border-radius:9px;background:white;overflow-wrap:anywhere}
+.studyFrame>div{padding:22px 24px}
+.studyFrame>div+div{border-left:1px solid var(--hair)}
+.studyFrame h2{font-size:19px;margin:2px 0 12px;color:var(--navy);line-height:1.6}
+.studyFrame p{margin:5px 0 8px}
+.studyFrame details{margin-top:10px;font-size:15px}
+.studyFrame summary{font-size:15px;line-height:1.55}
+.studyFrame .agreed{color:#086548}
+#proofSteps{margin:10px 0}
+#proofSteps button{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:10px;padding:12px 10px;
+  width:100%;border-top:1px solid #e3e9f2;line-height:1.6;text-align:left;font-weight:400;color:var(--navy)}
+#proofSteps button>span:first-child{color:var(--blue);font-weight:650}
+#proofSteps button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--blue)}
+#proofSteps button:hover{background:#f3f7fc}
+#proofSteps .selectedError{background:#ffefd9;color:#77390b}
+#proofOut aside.checkNote{background:var(--pale,#f3f7f6);border-left:3px solid var(--accent,#146458);padding:9px 12px;margin:8px 0 12px;font-size:15px;line-height:1.6}
+#proofOut>div{border-top:1px solid var(--hair);padding:14px 0 8px}
+#proofOut p,#proofSteps button{font-size:16px;white-space:pre-wrap}
+#proofWitness{padding:10px 13px;background:#edf4ff}
+#proofOk{padding:7px 14px;border:1px solid var(--hair);border-radius:6px}
+#proofOk[aria-pressed=true]{background:var(--blue);color:white}
+#priorityClaims{margin:12px 0 6px}
+#priorityClaims dt{font-size:14px;color:var(--blue);font-weight:650;padding-top:12px;border-top:1px solid var(--hair)}
+#priorityClaims dd{margin:2px 0 13px;line-height:1.7}
+#priorityTruth{background:#edf4ff;padding:12px 15px;margin-top:4px}
+#priorityTruth p{margin-bottom:0}
+#priorityTruth small,#wordingOut small{font-size:14px;color:var(--sub);display:block;margin-top:8px}
+#wordingStudy{margin-top:12px}
+#wordingOut{margin-top:10px;padding:10px 14px;background:#f2f7f5;border-left:3px solid #3b776f}
+#wordingOut p{margin:6px 0 0;font-size:16px}
+#priorityBars{margin:18px 0}
+#priorityBars .barLine{grid-template-columns:4.3em minmax(0,1fr) 5em}
+#priorityBars .barLine:nth-child(2) .track span{background:#3b776f}
+#priorityBars .barLine:nth-child(3) .track span{background:#687f9e}
+#priorityBars strong{text-align:right}
+#openComparison{margin-left:10px}
+#witnessStudy{border-top:1px solid var(--hair);margin:15px 0 0}
+#witnessStudy>summary{color:var(--blue);font-size:17px;padding:10px 0}
+#witnessPlot{display:block;width:min(212px,100%);margin:auto}
+#witnessPlot circle{fill:var(--navy)}
+#witnessPlot text{dominant-baseline:central;text-anchor:middle;fill:white;font:600 18px "Segoe UI",sans-serif}
+#witnessChoices>div{padding:12px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--hair)}
+#witnessChoices>div>span{width:4em;color:var(--sub);font-size:14px}
+#witnessChoices button{font-size:15px;padding:6px 10px;border:1px solid var(--hair);border-radius:6px}
+#witnessChoices button.sameWitness{border-color:var(--blue);background:#eef4ff}
+#witnessChoices button[aria-pressed=true]{background:var(--blue);color:white}
+#witnessCount,#witnessGaps,#witnessDistances{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .studyFrame{display:block}
+  .studyFrame>div{padding:14px}
+  .studyFrame>div+div{border-left:none;border-top:1px solid var(--hair)}
+  .studyFrame h2{font-size:17px}
+  .studyNav{gap:8px}
+  .studyOptions{gap:5px 12px;margin-top:12px}
+  #ownTriage,#showProof,#openComparison{margin-left:0}
+  #openComparison{display:block}
+  #proofHeading{scroll-margin-top:16px}
+  #priorityBars .barLine{gap:7px}
+  #pairs .switches{flex-wrap:wrap}
+  #pairs .switches button{font-size:13px;padding:6px 8px}
+}
+@media(max-width:370px){#pairs .switches button{font-size:12px;padding:6px 5px}.studyOptions{font-size:14px}}

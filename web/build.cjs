@@ -3,7 +3,7 @@
 const fs = require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read = name => fs.readFileSync(path.resolve(__dirname,name),'utf8').replace(/\r\n/g,'\n');
 const js = ['../static/claim_ranker.js','../static/claim_model.js','../static/claim_alignment.js',
-  '../static/cyclic_check.js','roles.js','examples.js','pairs.js','batch.js','review.js']
+  '../static/cyclic_check.js','../static/claim_priority.js','../static/witness_check.js','witness.js','roles.js','examples.js','pairs.js','batch.js','experiments.js','review.js']
   .map(read).join('\n');
 assert(!/<\/script/i.test(js));
 new (require('node:vm').Script)(js); // Catch syntax errors before writing either copy.
@@ -11,9 +11,40 @@ new (require('node:vm').Script)(js); // Catch syntax errors before writing eithe
 const publicRows = JSON.parse(read('../evals/claim_ranking/features.json'));
 const sample = JSON.stringify(publicRows.transfer.groups);
 assert(publicRows.scale===1000 && /^[\d,[\]]+$/.test(sample));
+// Embed only public text, row labels and measured response sizes. Never insert user HTML.
+const cases=JSON.parse(read('../evals/paired/cases.json'));
+const responses=JSON.parse(read('../evals/paired/responses.json'));
+const {rounds}=JSON.parse(read('../evals/triage/samples.json'));
+assert(cases.length===12 && responses.length===48 && rounds.length===24);
+const proofs=cases.map(({key,question,title,steps,changed,variant,witness})=>{
+  const g={key,question,title};
+  for(const v of ['r','v']){
+    const lines=steps.slice();
+    if(v==='v')lines[changed-1]=variant;
+    const part=g[v]={target:v==='r'?0:changed,lines,witness};
+    for(const mode of ['quick','team']){
+      const trials=responses.filter(t=>t.id===key+v && t.mode===mode);
+      assert.equal(trials.length,1);
+      const {wall,audit,ledger,draft}=trials[0];
+      const tokens=Object.values(ledger).reduce((s,r)=>s+r.calls.at(-1).usage.total_tokens,0);
+      part[mode]={finding:audit.finding,check:audit.check,verdict:audit.verdict,
+        draft:draft.argument,seconds:wall,tokens};
+    }
+  }
+  return g;
+});
+const trials=JSON.parse(read('../evals/paired/witnesses.json'));
+const rules=JSON.parse(read('../evals/paired/rules.json'));
+assert.equal(rules.length,6);assert.equal(trials.length,18);
+for(const r of rules)for(const role of ['quick1','quick2','team']){
+  const t=trials.find(row=>row.id===r.key+'-'+role);r[role]=t.audit.finding;
+}
+const records=JSON.stringify({proofs,rounds,rules}).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+assert.deepEqual(JSON.parse(records),{proofs,rounds,rules});
 const out=read('review.html').replace('<!-- ROLES -->',()=>read('roles.html'))
+  .replace('<!-- EXPERIMENTS -->',()=>read('experiments.html')).replace('/* STUDY_DATA */',()=>records)
   .replace('<!-- PAIRS -->',()=>read('pairs.html')).replace('/* DATA */',()=>sample)
-  .replace('/* STYLE */',()=>read('review.css')+'\n'+read('study.css')).replace('/* SCRIPT */',()=>js);
+  .replace('/* STYLE */',()=>read('review.css')+'\n'+read('study.css')+'\n'+read('experiments.css')).replace('/* SCRIPT */',()=>js);
 for(const dest of ['../docs/index.html','../static/review.html']){
   if(process.argv.includes('--check')) assert.equal(read(dest),out,dest+' needs rebuilding');
   else fs.writeFileSync(path.resolve(__dirname,dest),out);

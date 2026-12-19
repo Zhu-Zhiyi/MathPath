@@ -1,0 +1,2686 @@
+{
+  "overall": {
+    "quick1": {
+      "total": 12,
+      "atLeastOne": 6,
+      "both": 6,
+      "tokens": 268999,
+      "calls": 12,
+      "retries": 0,
+      "seconds": 667.707,
+      "unreadable": 0,
+      "invalid": 0
+    },
+    "quick2": {
+      "total": 12,
+      "atLeastOne": 6,
+      "both": 6,
+      "tokens": 287714,
+      "calls": 12,
+      "retries": 0,
+      "seconds": 674.629,
+      "unreadable": 0,
+      "invalid": 0
+    },
+    "pooled": {
+      "total": 12,
+      "atLeastOne": 6,
+      "both": 6,
+      "tokens": 556713,
+      "calls": 24,
+      "retries": 0,
+      "seconds": 1342.336,
+      "unreadable": 0,
+      "invalid": 0
+    },
+    "team": {
+      "total": 12,
+      "atLeastOne": 6,
+      "both": 6,
+      "tokens": 547145,
+      "calls": 24,
+      "retries": 0,
+      "seconds": 920.177,
+      "unreadable": 0,
+      "invalid": 0
+    }
+  },
+  "trials": [
+    {
+      "key": "G1",
+      "orbits": 2,
+      "quick1": 2,
+      "quick2": 2,
+      "team": 2,
+      "pooled": 2,
+      "quickRepeatOverlap": 2,
+      "uncappedPool": 2
+    },
+    {
+      "key": "G2",
+      "orbits": 10,
+      "quick1": 2,
+      "quick2": 2,
+      "team": 2,
+      "pooled": 2,
+      "quickRepeatOverlap": 2,
+      "uncappedPool": 2
+    },
+    {
+      "key": "G3",
+      "orbits": 4,
+      "quick1": 2,
+      "quick2": 2,
+      "team": 2,
+      "pooled": 2,
+      "quickRepeatOverlap": 2,
+      "uncappedPool": 2
+    },
+    {
+      "key": "G4",
+      "orbits": 13,
+      "quick1": 2,
+      "quick2": 2,
+      "team": 2,
+      "pooled": 2,
+      "quickRepeatOverlap": 0,
+      "uncappedPool": 4
+    },
+    {
+      "key": "G5",
+      "orbits": 4,
+      "quick1": 2,
+      "quick2": 2,
+      "team": 2,
+      "pooled": 2,
+      "quickRepeatOverlap": 1,
+      "uncappedPool": 3
+    },
+    {
+      "key": "G6",
+      "orbits": 14,
+      "quick1": 2,
+      "quick2": 2,
+      "team": 2,
+      "pooled": 2,
+      "quickRepeatOverlap": 1,
+      "uncappedPool": 3
+    }
+  ],
+  "rows": [
+    {
+      "id": "G1-quick1",
+      "leg": "quick1",
+      "case": "G1",
+      "wall": 106.855,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 48202,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              13,
+              19,
+              25
+            ],
+            "distances": [
+              5,
+              13,
+              12,
+              6,
+              8,
+              14,
+              11,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              11,
+              19,
+              25
+            ],
+            "distances": [
+              5,
+              11,
+              12,
+              6,
+              6,
+              14,
+              11,
+              8,
+              14,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              25
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              13,
+              19,
+              25
+            ],
+            "distances": [
+              5,
+              13,
+              12,
+              6,
+              8,
+              14,
+              11,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              11,
+              19,
+              25
+            ],
+            "distances": [
+              5,
+              11,
+              12,
+              6,
+              6,
+              14,
+              11,
+              8,
+              14,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              25
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G1-team",
+      "leg": "team",
+      "case": "G1",
+      "wall": 147.477,
+      "calls": 4,
+      "retries": 0,
+      "tokens": 90529,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              13,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              13,
+              12,
+              6,
+              5,
+              11,
+              14,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              14,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              14,
+              12,
+              6,
+              6,
+              11,
+              14,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              25
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              13,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              13,
+              12,
+              6,
+              5,
+              11,
+              14,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              14,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              14,
+              12,
+              6,
+              6,
+              11,
+              14,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              25
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G1-quick2",
+      "leg": "quick2",
+      "case": "G1",
+      "wall": 104.418,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 42856,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              13,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              13,
+              12,
+              6,
+              5,
+              11,
+              14,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              14,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              14,
+              12,
+              6,
+              6,
+              11,
+              14,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              25
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              13,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              13,
+              12,
+              6,
+              5,
+              11,
+              14,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              8,
+              14,
+              19,
+              25
+            ],
+            "distances": [
+              8,
+              14,
+              12,
+              6,
+              6,
+              11,
+              14,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              5,
+              11,
+              17,
+              25
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G2-quick1",
+      "leg": "quick1",
+      "case": "G2",
+      "wall": 115.173,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 43964,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              15,
+              2,
+              4,
+              14,
+              2,
+              12,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              14,
+              16
+            ],
+            "distances": [
+              2,
+              4,
+              14,
+              15,
+              2,
+              12,
+              14,
+              10,
+              12,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              14,
+              16
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              15,
+              2,
+              4,
+              14,
+              2,
+              12,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              14,
+              16
+            ],
+            "distances": [
+              2,
+              4,
+              14,
+              15,
+              2,
+              12,
+              14,
+              10,
+              12,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              14,
+              16
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G2-quick2",
+      "leg": "quick2",
+      "case": "G2",
+      "wall": 110.979,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 53456,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              10,
+              12,
+              14,
+              16
+            ],
+            "distances": [
+              10,
+              12,
+              14,
+              15,
+              2,
+              4,
+              6,
+              2,
+              4,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              12,
+              14,
+              16
+            ],
+            "distances": [
+              2,
+              12,
+              14,
+              15,
+              10,
+              12,
+              14,
+              2,
+              4,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              14,
+              16
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              10,
+              12,
+              14,
+              16
+            ],
+            "distances": [
+              10,
+              12,
+              14,
+              15,
+              2,
+              4,
+              6,
+              2,
+              4,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              12,
+              14,
+              16
+            ],
+            "distances": [
+              2,
+              12,
+              14,
+              15,
+              10,
+              12,
+              14,
+              2,
+              4,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              14,
+              16
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G2-team",
+      "leg": "team",
+      "case": "G2",
+      "wall": 142.455,
+      "calls": 4,
+      "retries": 0,
+      "tokens": 79963,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              15,
+              2,
+              4,
+              14,
+              2,
+              12,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              4,
+              6,
+              10,
+              16
+            ],
+            "distances": [
+              4,
+              6,
+              10,
+              15,
+              2,
+              6,
+              12,
+              4,
+              10,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              6,
+              12,
+              27
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              15,
+              2,
+              4,
+              14,
+              2,
+              12,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              16
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              4,
+              6,
+              10,
+              16
+            ],
+            "distances": [
+              4,
+              6,
+              10,
+              15,
+              2,
+              6,
+              12,
+              4,
+              10,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              6,
+              12,
+              27
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G3-team",
+      "leg": "team",
+      "case": "G3",
+      "wall": 138.033,
+      "calls": 4,
+      "retries": 0,
+      "tokens": 94056,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              18,
+              5,
+              11,
+              17,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              6,
+              11,
+              17
+            ],
+            "distances": [
+              5,
+              6,
+              11,
+              17,
+              1,
+              6,
+              12,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              18,
+              5,
+              11,
+              17,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              6,
+              11,
+              17
+            ],
+            "distances": [
+              5,
+              6,
+              11,
+              17,
+              1,
+              6,
+              12,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G3-quick1",
+      "leg": "quick1",
+      "case": "G3",
+      "wall": 110.781,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 38718,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              18,
+              5,
+              11,
+              17,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              5,
+              5,
+              11,
+              6,
+              6,
+              11,
+              17
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              18,
+              5,
+              11,
+              17,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              5,
+              5,
+              11,
+              6,
+              6,
+              11,
+              17
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G3-quick2",
+      "leg": "quick2",
+      "case": "G3",
+      "wall": 102.98,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 41739,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              18,
+              5,
+              11,
+              17,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              6,
+              11,
+              17
+            ],
+            "distances": [
+              5,
+              6,
+              11,
+              17,
+              1,
+              6,
+              12,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ],
+            "distances": [
+              1,
+              6,
+              12,
+              18,
+              5,
+              11,
+              17,
+              6,
+              12,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              6,
+              11,
+              17
+            ],
+            "distances": [
+              5,
+              6,
+              11,
+              17,
+              1,
+              6,
+              12,
+              5,
+              11,
+              6
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              6,
+              12,
+              32
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G4-team",
+      "leg": "team",
+      "case": "G4",
+      "wall": 157.94,
+      "calls": 4,
+      "retries": 0,
+      "tokens": 85992,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              3,
+              5,
+              7,
+              10
+            ],
+            "distances": [
+              3,
+              5,
+              7,
+              10,
+              2,
+              4,
+              7,
+              2,
+              5,
+              3
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              7,
+              34
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ],
+            "distances": [
+              2,
+              5,
+              7,
+              12,
+              3,
+              5,
+              10,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              3,
+              5,
+              7,
+              10
+            ],
+            "distances": [
+              3,
+              5,
+              7,
+              10,
+              2,
+              4,
+              7,
+              2,
+              5,
+              3
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              7,
+              34
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ],
+            "distances": [
+              2,
+              5,
+              7,
+              12,
+              3,
+              5,
+              10,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G4-quick2",
+      "leg": "quick2",
+      "case": "G4",
+      "wall": 110.758,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 55606,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              4,
+              18,
+              23,
+              30
+            ],
+            "distances": [
+              4,
+              18,
+              14,
+              7,
+              14,
+              18,
+              11,
+              5,
+              12,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              4,
+              11,
+              18,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              14,
+              25,
+              32
+            ],
+            "distances": [
+              2,
+              14,
+              12,
+              5,
+              12,
+              14,
+              7,
+              11,
+              18,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              7,
+              14,
+              25
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              4,
+              18,
+              23,
+              30
+            ],
+            "distances": [
+              4,
+              18,
+              14,
+              7,
+              14,
+              18,
+              11,
+              5,
+              12,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              4,
+              11,
+              18,
+              23
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              14,
+              25,
+              32
+            ],
+            "distances": [
+              2,
+              14,
+              12,
+              5,
+              12,
+              14,
+              7,
+              11,
+              18,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              7,
+              14,
+              25
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G4-quick1",
+      "leg": "quick1",
+      "case": "G4",
+      "wall": 99.542,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 44594,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              7,
+              14
+            ],
+            "distances": [
+              2,
+              4,
+              7,
+              14,
+              2,
+              5,
+              12,
+              3,
+              10,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              7,
+              14
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ],
+            "distances": [
+              2,
+              5,
+              7,
+              12,
+              3,
+              5,
+              10,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              7,
+              14
+            ],
+            "distances": [
+              2,
+              4,
+              7,
+              14,
+              2,
+              5,
+              12,
+              3,
+              10,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              7,
+              14
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ],
+            "distances": [
+              2,
+              5,
+              7,
+              12,
+              3,
+              5,
+              10,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              5,
+              7,
+              12
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G5-quick2",
+      "leg": "quick2",
+      "case": "G5",
+      "wall": 118.597,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 44049,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ],
+            "distances": [
+              1,
+              9,
+              10,
+              18,
+              8,
+              9,
+              17,
+              1,
+              9,
+              8
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              18,
+              38
+            ],
+            "distances": [
+              1,
+              9,
+              18,
+              9,
+              8,
+              17,
+              10,
+              9,
+              18,
+              20
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              18,
+              38
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ],
+            "distances": [
+              1,
+              9,
+              10,
+              18,
+              8,
+              9,
+              17,
+              1,
+              9,
+              8
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              18,
+              38
+            ],
+            "distances": [
+              1,
+              9,
+              18,
+              9,
+              8,
+              17,
+              10,
+              9,
+              18,
+              20
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              18,
+              38
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G5-quick1",
+      "leg": "quick1",
+      "case": "G5",
+      "wall": 134.893,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 51845,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ],
+            "distances": [
+              1,
+              9,
+              10,
+              18,
+              8,
+              9,
+              17,
+              1,
+              9,
+              8
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              3,
+              12,
+              20,
+              30
+            ],
+            "distances": [
+              3,
+              12,
+              20,
+              17,
+              9,
+              17,
+              20,
+              8,
+              18,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              3,
+              12,
+              20,
+              30
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ],
+            "distances": [
+              1,
+              9,
+              10,
+              18,
+              8,
+              9,
+              17,
+              1,
+              9,
+              8
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              3,
+              12,
+              20,
+              30
+            ],
+            "distances": [
+              3,
+              12,
+              20,
+              17,
+              9,
+              17,
+              20,
+              8,
+              18,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              3,
+              12,
+              20,
+              30
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G5-team",
+      "leg": "team",
+      "case": "G5",
+      "wall": 177.779,
+      "calls": 4,
+      "retries": 0,
+      "tokens": 102628,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ],
+            "distances": [
+              1,
+              9,
+              10,
+              18,
+              8,
+              9,
+              17,
+              1,
+              9,
+              8
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              9,
+              12,
+              29,
+              39
+            ],
+            "distances": [
+              9,
+              12,
+              18,
+              8,
+              3,
+              20,
+              17,
+              17,
+              20,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              3,
+              12,
+              20,
+              30
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ],
+            "distances": [
+              1,
+              9,
+              10,
+              18,
+              8,
+              9,
+              17,
+              1,
+              9,
+              8
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              1,
+              9,
+              10,
+              18
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              9,
+              12,
+              29,
+              39
+            ],
+            "distances": [
+              9,
+              12,
+              18,
+              8,
+              3,
+              20,
+              17,
+              17,
+              20,
+              10
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              3,
+              12,
+              20,
+              30
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G6-quick2",
+      "leg": "quick2",
+      "case": "G6",
+      "wall": 126.897,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 50008,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              7,
+              9,
+              11
+            ],
+            "distances": [
+              5,
+              7,
+              9,
+              11,
+              2,
+              4,
+              6,
+              2,
+              4,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              7,
+              9,
+              16
+            ],
+            "distances": [
+              5,
+              7,
+              9,
+              16,
+              2,
+              4,
+              11,
+              2,
+              9,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              9,
+              40
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              7,
+              9,
+              11
+            ],
+            "distances": [
+              5,
+              7,
+              9,
+              11,
+              2,
+              4,
+              6,
+              2,
+              4,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              5,
+              7,
+              9,
+              16
+            ],
+            "distances": [
+              5,
+              7,
+              9,
+              16,
+              2,
+              4,
+              11,
+              2,
+              9,
+              7
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              9,
+              40
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G6-team",
+      "leg": "team",
+      "case": "G6",
+      "wall": 156.493,
+      "calls": 4,
+      "retries": 0,
+      "tokens": 93977,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              11,
+              2,
+              4,
+              9,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              9,
+              11,
+              2,
+              7,
+              9,
+              5,
+              7,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              11,
+              2,
+              4,
+              9,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              9,
+              11,
+              2,
+              7,
+              9,
+              5,
+              7,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    },
+    {
+      "id": "G6-quick1",
+      "leg": "quick1",
+      "case": "G6",
+      "wall": 100.463,
+      "calls": 2,
+      "retries": 0,
+      "tokens": 41676,
+      "final": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              11,
+              2,
+              4,
+              9,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              9,
+              11,
+              2,
+              7,
+              9,
+              5,
+              7,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      "draft": {
+        "validFormat": true,
+        "groups": [
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              6,
+              11,
+              2,
+              4,
+              9,
+              2,
+              7,
+              5
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              6,
+              11
+            ]
+          },
+          {
+            "valid": true,
+            "points": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ],
+            "distances": [
+              2,
+              4,
+              9,
+              11,
+              2,
+              7,
+              9,
+              5,
+              7,
+              2
+            ],
+            "red": 0,
+            "orbit": [
+              0,
+              2,
+              4,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      "count": 2,
+      "before": 2,
+      "repaired": 0,
+      "lost": 0
+    }
+  ]
+}

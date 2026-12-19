@@ -2,6 +2,15 @@
 
 系统论文的实验见[实测过程与结果](DEFENSE.md)。在仓库根目录运行 `node evals/check_paper.cjs` 复算逐条检索与备选覆盖率，运行 `node evals/align_reviews.cjs` 复算整轮配对，运行 `python evals/verify_alignment.py` 做独立核对。也可以[在浏览器重算主测试](https://zhu-zhiyi.github.io/MathPath/?align=paper)。
 
+## 新实验
+
+| 问题 | 复算入口 |
+|---|---|
+| 应用里的两个内置模式如何分析同一份推导，开销相差多少 | [首错定位与补充构造](paired/README.md) |
+| 两种配对方法意见不一致时，先看这些行能否找到更多错配 | [复核顺序与独立复算](triage/README.md) |
+
+两项均有正式采集前的[方案与题目](paired/protocol.md)。对构造的补充检验在首错实验进行中另行设计，[单列题面和计分](paired/construction-plan.md)。推导、评语与模型生成的判断用于验证系统行为，不能代替用户反馈。
+
 ## 早期教学功能评测（v0.5）
 
 以下材料用于学习路径和教学决策评测，与系统论文中复核意见定位所用的研究记录分开。

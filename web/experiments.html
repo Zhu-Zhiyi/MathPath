@@ -1,0 +1,117 @@
+<section id="studies" hidden aria-labelledby="studyTitle">
+  <div class="studyNav">
+    <p class="overline">论文实验　/　核对原始记录</p>
+    <div class="switches" role="group" aria-label="论文实验">
+      <button id="tabProof" aria-pressed="true">首错定位</button>
+      <button id="tabTriage" aria-pressed="false">复核顺序</button>
+    </div>
+  </div>
+  <h1 id="studyTitle" tabindex="-1"></h1>
+  <section id="proofStudy">
+    <p class="lead">同一题有两份推导，结论相同，中间只有一步不同。选出你认为最早出错的那一步，或直接查看两种模式的实测结果。</p>
+    <div class="studyOptions">
+      <label for="proofTopic">题目</label>
+      <select id="proofTopic"></select>
+      <div class="switches" role="group" aria-label="切换同题推导">
+        <button id="proofLeft" aria-pressed="true">甲稿</button>
+        <button id="proofRight" aria-pressed="false">乙稿</button>
+      </div>
+      <button id="showProof">直接看结果</button>
+    </div>
+    <div class="studyFrame">
+      <div>
+        <h2 id="proofQuestion"></h2>
+        <div id="proofSteps" role="group" aria-label="你认为首错在哪一步"></div>
+        <button id="proofOk">五步均无误</button>
+      </div>
+      <div aria-live="polite">
+        <h2 id="proofHeading"></h2>
+        <p id="proofWitness"></p>
+        <div id="proofOut"></div>
+      </div>
+    </div>
+    <p id="timeSummary" class="studyNote"></p>
+    <p class="secondary">展示保存的回答，计时包含模型服务等待。每稿各运行一次。复核首行给出对原稿的判断，核对稿通过审查并不代表原稿无错。
+      <a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026/evals/paired" target="_blank" rel="noopener noreferrer">原始记录和计分方法</a></p>
+    <details id="witnessStudy">
+      <summary>补充实验 · 同样四次请求，哪种方式找到了更多不同的构造？</summary>
+      <p id="witnessTotals"></p>
+      <div class="studyOptions">
+        <label for="witnessRule">距离规则</label>
+        <select id="witnessRule"></select>
+        <span id="witnessInput" class="secondary"></span>
+      </div>
+      <div class="studyFrame">
+        <div>
+          <h2>选择一组点验算</h2>
+          <p id="witnessKey" class="secondary"></p>
+          <div id="witnessChoices" role="group" aria-label="提交的点集"></div>
+          <p id="witnessCount"></p>
+        </div>
+        <div aria-live="polite">
+          <h2 id="witnessVerdict"></h2>
+          <svg id="witnessPlot" viewBox="0 0 260 247" role="img" aria-label="所选五点之间的十条边，红边用虚线"></svg>
+          <p id="witnessGaps"></p>
+          <p id="witnessDistances" class="secondary"></p>
+        </div>
+      </div>
+      <p class="studyNote">图中仅保留圆周顺序，点间距按编号验算。两轮快速各发两次请求，复核后用程序合并去重。四岗发四次请求，计最终复核提交的点集。相同请求数下实际用量仍可能不同。
+        <a href="https://github.com/Zhu-Zhiyi/MathPath/blob/nlp-defense-2026/evals/paired/construction-plan.md" target="_blank" rel="noopener noreferrer">补充实验设计</a></p>
+    </details>
+    <button id="backRoles" class="linkbutton">回到四岗协作 →</button>
+  </section>
+  <section id="priorityStudy" hidden>
+    <p class="lead">同一条意见，排序器和字符匹配可能指向不同的原句。这里用新生成的中文材料复算，看这些分歧能否帮读者发现错配。</p>
+    <div class="studyOptions">
+      <label for="prioritySet">查看范围</label>
+      <select id="prioritySet">
+        <option value="extra">新增提醒</option>
+        <option value="different">全部分歧</option>
+        <option value="all">全部意见</option>
+      </select>
+      <div class="studyPages">
+        <button id="priorityPrev">上一条</button>
+        <span id="priorityPos" aria-live="polite"></span>
+        <button id="priorityNext">下一条</button>
+      </div>
+      <button id="ownTriage">用自己的材料配对 →</button>
+    </div>
+    <div class="studyFrame">
+      <div id="priorityExample" aria-live="polite">
+        <p id="priorityTag" class="overline"></p>
+        <h2 id="priorityReason"></h2>
+        <dl id="priorityClaims"></dl>
+        <p id="priorityTie" class="secondary"></p>
+        <button id="priorityReveal" aria-controls="priorityTruth" aria-expanded="false">对照原关联</button>
+        <div id="priorityTruth" hidden></div>
+        <div id="wordingStudy" hidden>
+          <button id="tryFraction" aria-expanded="false" aria-controls="wordingOut">试把“八分之一”改成 1/8</button>
+          <div id="wordingOut" hidden></div>
+        </div>
+      </div>
+      <div>
+        <h2 id="priorityBudget"></h2>
+        <p id="priorityIntro"></p>
+        <div id="priorityBars"></div>
+        <p id="priorityFoot" class="secondary"></p>
+        <div class="studyOptions">
+          <button id="seeWalk">看随机游走例子</button>
+          <button id="seeCoset">看左右陪集例子</button>
+        </div>
+        <details><summary>检查量怎样保持一致？</summary>
+          <p>先排除原有提醒，包括改配、同分、缺少线索和仅剩一句的情况。每份记录里还剩几处两法分歧，三种方法就各选几条。随机抽取显示的是按记录计算的数学期望。</p>
+          <p>最小分差法优先核对禁用当前配对后整轮总分下降最少的条目。两法分歧只用来选择核对对象，配对仍以排序器为准。</p>
+        </details>
+        <section class="priorityRecall">
+          <h2>逐条查找和整轮配对相差多少？</h2>
+          <p id="priorityJoint"></p>
+          <p id="priorityReassign" class="secondary"></p>
+        </section>
+      </div>
+    </div>
+    <p class="studyNote">每份推导先生成 12 句陈述，再单独生成逐句意见。浏览器打分时不读取目标，只在计分时比对生成时的引用。这里的错配仅指与该引用不一致。
+      <a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026/evals/triage" target="_blank" rel="noopener noreferrer">材料和复算代码</a></p>
+    <button id="backPairs" class="linkbutton">回到整轮配对 →</button>
+  </section>
+  <script id="studyData" type="application/json">/* STUDY_DATA */</script>
+</section>
