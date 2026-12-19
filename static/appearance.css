@@ -107,3 +107,13 @@ body :is(h1,h2,h3,h4,h5,h6,strong,b){color:var(--accent-ink)}.recent-note,.conte
 .engine-choice {font-size:.9em;color:var(--text-2);}
 .engine-result {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;}
 #round-form small {display:block;line-height:1.6;color:var(--text-3);}
+
+/* Open the same standalone reader distributed for offline and browser use. */
+#course-dialog{width:min(1370px,96vw);max-width:96vw;height:94vh;max-height:94vh;padding:0;overflow:hidden;color:var(--text);border:1px solid var(--border);border-radius:12px;background:var(--surface,#fff)}
+#course-dialog[open]{display:flex;flex-direction:column}
+#course-dialog::backdrop{background:rgb(8 21 44/.54)}
+.course-frame-head{display:flex;align-items:center;gap:18px;padding:7px 18px}
+.course-frame-head small{font-size:13px;color:var(--muted)}
+#course-close{margin-left:auto;padding:6px 15px;white-space:nowrap}
+#course-frame{flex:1;display:block;min-height:0;width:100%;border:0;background:white;color-scheme:light}
+@media(max-width:645px){.course-frame-head small{display:none}}

@@ -15,11 +15,13 @@
     <button id="example" aria-pressed="true">43 点案例</button>
     <button id="round" aria-pressed="false">四岗协作</button>
     <button id="pair" aria-pressed="false">整轮配对</button>
+    <button id="courseTab" aria-pressed="false">学习案例</button>
     <button id="personal" aria-pressed="false">自己的材料</button>
     <button id="feedbackLink">试用反馈</button>
   </nav>
 </div></header>
 <main class="wrap">
+  <!-- COURSE -->
   <!-- ROLES -->
   <!-- PAIRS -->
   <!-- EXPERIMENTS -->
@@ -35,6 +37,10 @@
     <div class="left">
       <h2 id="queryLabel">复核意见</h2>
       <textarea id="query" aria-labelledby="queryLabel" maxlength="4000" rows="3" placeholder="在这里填写一条复核意见"></textarea>
+      <div class="sourceSettings" id="sourceSettings" hidden>
+        <label><input type="checkbox" id="cautious" aria-describedby="cautiousHelp">原句可能缺失，使用谨慎提示</label>
+        <span id="cautiousHelp">只影响单条查找是否突出第一句，保留所有候选。<button id="tryOmission">查看例子</button></span>
+      </div>
       <div class="actions" id="presets">
         <span class="caption">换一条</span>
         <button class="linkbutton" id="red">查红色</button><button class="linkbutton" id="blue">查蓝色</button>

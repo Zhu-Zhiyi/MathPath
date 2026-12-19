@@ -2,8 +2,8 @@
 // Rebuild the single HTML file for the desktop package and GitHub Pages. No bundler or network.
 const fs = require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read = name => fs.readFileSync(path.resolve(__dirname,name),'utf8').replace(/\r\n/g,'\n');
-const js = ['../static/claim_ranker.js','../static/claim_model.js','../static/claim_alignment.js','../static/round_review.js',
-  '../static/cyclic_check.js','../static/claim_priority.js','../static/witness_check.js','witness.js','roles.js','examples.js','pairs.js','batch.js','reader.js','experiments.js','review.js']
+const js = ['../static/claim_ranker.js','../static/claim_model.js','../static/source_guard.js','../static/source_model.js','../static/claim_alignment.js','../static/round_review.js',
+  '../static/cyclic_check.js','../static/claim_priority.js','../static/witness_check.js','witness.js','roles.js','examples.js','pairs.js','batch.js','reader.js','experiments.js','course.js','review.js']
   .map(read).join('\n');
 assert(!/<\/script/i.test(js));
 new (require('node:vm').Script)(js); // Catch syntax errors before writing either copy.
@@ -45,12 +45,20 @@ const report=JSON.parse(read('../evals/partial/results.json'));
 const coverage={overall:report.overall,byRecord:report.byRecord.map(({id,counts})=>({
   id,counts:counts.map(({sets,items,ind,partial})=>({sets,items,ind,partial}))}))};
 assert.equal(coverage.byRecord.length,rounds.length);
-const records=JSON.stringify({proofs,rounds,rules,round,coverage}).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
-assert.deepEqual(JSON.parse(records),{proofs,rounds,rules,round,coverage});
-const out=read('review.html').replace('<!-- ROLES -->',()=>read('roles.html'))
+const exercises=require('../evals/source_check/lessons.cjs').data();
+const check=JSON.parse(read('../evals/source_check/results.json')).validation;
+const heldout=JSON.parse(read('../evals/source_check/samples.json')).rounds;
+assert.equal(heldout.length,24);
+assert(heldout.every((g,i)=>g.id==='V'+String(i+1).padStart(2,'0') && g.reviews.length===12));
+assert.equal(check.averages.k,230);
+const sourceCheck={heldout,present:check.present,missing:check.missing,averages:check.averages,interval:check.interval};
+const materials={proofs,rounds,rules,round,coverage,exercises,sourceCheck};
+const records=JSON.stringify(materials).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+assert.deepEqual(JSON.parse(records),materials);
+const out=read('review.html').replace('<!-- COURSE -->',()=>read('course.html')).replace('<!-- ROLES -->',()=>read('roles.html'))
   .replace('<!-- EXPERIMENTS -->',()=>read('experiments.html')).replace('/* STUDY_DATA */',()=>records)
   .replace('<!-- PERSONAL -->',()=>read('personal.html')).replace('<!-- PAIRS -->',()=>read('pairs.html')).replace('/* DATA */',()=>sample)
-  .replace('/* STYLE */',()=>read('review.css')+'\n'+read('study.css')+'\n'+read('experiments.css')+'\n'+read('reader.css')).replace('/* SCRIPT */',()=>js);
+  .replace('/* STYLE */',()=>read('review.css')+'\n'+read('study.css')+'\n'+read('experiments.css')+'\n'+read('reader.css')+'\n'+read('course.css')).replace('/* SCRIPT */',()=>js);
 for(const dest of ['../docs/index.html','../static/review.html']){
   if(process.argv.includes('--check')) assert.equal(read(dest),out,dest+' needs rebuilding');
   else fs.writeFileSync(path.resolve(__dirname,dest),out);

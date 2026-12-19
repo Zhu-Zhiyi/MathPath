@@ -1,0 +1,92 @@
+/* Curated learning cards and controlled source-removal cases */
+.courseTop,.courseTabs,.courseFoot,.courseButtons,.lessonSummary,.policyLine,#exerciseDialog form,.casePicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.courseTop,.courseFoot,.policyLine,#exerciseDialog form{justify-content:space-between}
+.courseTop{margin-bottom:12px}
+.courseTabs{background:#e7edf7;border-radius:8px;padding:4px;gap:2px}
+.courseTabs button{padding:5px 18px;border-radius:6px;font-size:15px}
+.courseTabs button[aria-pressed=true]{background:white;color:var(--navy);box-shadow:0 1px 5px #12396826}
+#course button{overflow-wrap:anywhere}
+#course .overline{display:block;line-height:1.45}
+#omissionFirst mark,#omissionOptions mark{background:#ffedbb;color:inherit}
+#feedbackLink{position:static}
+@media(min-width:543px) and (max-width:700px){.bar nav{gap:8px}.bar nav button{font-size:14px}}
+#course .lead{font-size:17px}
+.classGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:white;border:1px solid var(--hair);border-top:3px solid var(--blue);border-radius:10px;margin-top:20px;overflow:hidden}
+.taskList,.lessonRead,.omissionQuery{min-width:0;padding:22px 26px;overflow-wrap:anywhere}
+.taskList,.omissionQuery{border-right:1px solid var(--hair)}
+.exerciseHeading,.exerciseRow{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 66px 66px;align-items:center;text-align:center}
+.exerciseHeading{color:var(--sub);font-size:14px;margin:0 0 4px}
+.exerciseHeading b{text-align:left;padding-left:9px}
+.exerciseRow{padding:11px 0;line-height:1.65;color:var(--navy);border-block-start:1px solid #e8eef6;font-size:15px}
+.exerciseRow>span:first-child{text-align:left;display:flex;min-width:0;gap:12px;align-items:center;padding-left:9px}
+.exerciseRow>span:first-child span{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.exerciseRow>span:first-child b{flex:0 0 2.2ch;white-space:nowrap;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.exerciseRow[aria-pressed=true]{background:#e9f1ff;color:var(--blue);box-shadow:inset 3px 0 currentColor}
+.exerciseRow:hover{background:#f2f6fe}
+.lessonSummary{margin-top:16px}
+#lessonScore{font-size:14px;font-weight:600}
+#answerText,#omissionText,#omissionFirst{font-size:18px;font-weight:600;line-height:1.65;margin:8px 0 12px}
+#lessonCompare>div,.policyLine,.referencePreview{padding:12px 0;border-top:1px solid var(--hair)}
+#lessonCompare b,.referencePreview b,#omissionOptions b{display:block;color:var(--blue);font-size:14px;margin:0 0 3px}
+#connection,#omissionExplain{font-size:15px;line-height:1.6;background:#f1f5fa;border-radius:6px;padding:11px 14px;margin:6px 0 10px}
+.courseButtons{gap:24px;font-size:15px}
+.courseFoot{font-size:14px;margin-top:14px;color:var(--sub)}
+#course .isRight{color:#006b56}
+#course .isWrong{color:#9c4118}
+#exerciseDialog{box-sizing:border-box;max-width:min(560px,94vw);max-height:91dvh;background:white;border:1px solid var(--hair);border-radius:12px;color:var(--navy);padding:22px 26px}
+#exerciseDialog::backdrop{background:#071d3b78}
+#exerciseDialog h2{margin:13px 0;overflow-wrap:anywhere}
+#exerciseChoices button{display:block;width:100%;padding:9px 12px;margin-top:8px;border:1px solid var(--hair);border-radius:6px;font-size:16px;text-align:left;font-weight:500}
+#exerciseChoices button[aria-pressed=true]{background:#eef4ff;border-color:var(--blue)}
+#exerciseResponse{margin-top:14px}
+.casePicker{margin-top:14px;font-size:15px}
+#omissionTopic{width:min(59%,540px)}
+.casePicker select{padding:7px;border-radius:5px;text-overflow:ellipsis}
+#candidateCount{margin-left:10px}
+#omissionSource.removedText{color:#68788e;background:#f4f6fa;border:1px dashed #becde0;border-radius:5px;padding:8px}
+#omissionList{margin-top:12px}
+#omissionOptions{padding-left:25px;max-height:360px;overflow:auto}
+#omissionOptions li{margin-top:13px}
+.policyLine{font-size:15px;gap:5px}
+.policyLine .advised{color:#124595}
+.policyLine .deferred{color:#88502a}
+.courseReport{margin:16px 0 0;padding:12px 20px;border:1px solid var(--hair);border-radius:8px;background:#fff}
+.courseReport p{margin:8px 0;font-size:15px}
+#course summary{font-weight:600;color:var(--blue)}
+.sourceSettings{font-size:14px;margin-top:10px;position:relative}
+.sourceSettings label{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+.sourceSettings input{margin:0;width:18px;height:18px;accent-color:var(--blue)}
+.sourceSettings span{color:var(--sub);display:block;margin:3px 0 0 26px}
+.sourceSettings button{padding:2px 0}
+@media(max-width:960px){
+  .bar{flex-wrap:wrap;gap:4px}nav{gap:15px;flex-wrap:wrap}.brand span{margin-left:6px;padding-left:9px}
+  .taskList,.lessonRead,.omissionQuery{padding:17px}
+  .exerciseHeading,.exerciseRow{grid-template-columns:minmax(0,1fr) 56px 56px}
+  .exerciseRow>span:first-child{gap:6px}
+  .courseButtons{gap:13px}
+}
+@media(max-width:810px){
+  .bar{align-items:flex-start;flex-direction:column;gap:0;padding-top:7px}
+  .bar nav{gap:4px clamp(6px,1.45vw,18px)}
+  .bar nav button{font-size:15px;padding:4px 0 8px}
+}
+@media(max-width:700px){
+  .courseTop{gap:5px}.courseTabs button{font-size:14px;padding:5px 11px}
+  #course .lead,#answerText,#omissionText,#omissionFirst{font-size:16px}
+  .classGrid{display:block;margin-top:14px}
+  .taskList,.omissionQuery{border:0;border-bottom:1px solid var(--hair)}
+  .taskList,.lessonRead,.omissionQuery{padding:14px}
+  .exerciseRow{padding:8px 0;font-size:14px}
+  .courseButtons{justify-content:space-between;font-size:14px;gap:3px}
+  .casePicker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px}
+  #omissionTopic{width:100%}
+  .lessonSummary{margin-top:8px;gap:8px}
+  #lessonScore{font-size:13px}
+  .courseFoot{gap:6px;margin-top:10px}
+  #exerciseDialog{padding:14px}
+}
+@media(max-width:542px){
+  .bar nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+  .bar nav button{width:100%;font-size:14px;padding:4px 0}
+  .bar .brand{font-size:21px}
+}

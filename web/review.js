@@ -48,7 +48,7 @@
     const matches=last ? last.items : source.map((s,index)=>({index,words:[]}));
     $('resultHeading').textContent=last ?
       (last.direct?'文件中的对应关系':!last.signal?'没有明显的文字关联':
-        (last.highlight?'优先核对这一句':'几条论断需要一起看')) :
+        (last.highlight?'优先核对这一句':last.withheld?'相关候选，出处待核实':'几条论断需要一起看')) :
       custom?'待查论断（'+source.length+'）':'推导中的四条论断';
     $('stateTag').textContent=last?(last.direct?'编号直连':last.signal?'按关联排序':'原文顺序'):'原文顺序';
     const display=last&&!last.signal&&!last.direct ? source.map((_,index)=>({index,words:[]})) : matches;
@@ -81,9 +81,11 @@
     if(custom)manual=$('query').value;else demo=$('query').value;
     custom=useCustom;
     const reports=mode==='compare'||mode==='priority';
-    const study=mode==='round'||mode==='pair'||reports;
+    const inCourse=mode==='courseTab';
+    const study=mode==='round'||mode==='pair'||reports||inCourse;
+    $('course').hidden=!inCourse;$('sourceSettings').hidden=!custom;
     const active=mode==='compare'?'round':mode==='priority'?'pair':mode;
-    for(const id of ['example','personal','round','pair']) $(id).setAttribute('aria-pressed',String(id===active));
+    for(const id of ['example','personal','round','pair','courseTab']) $(id).setAttribute('aria-pressed',String(id===active));
     $('studies').hidden=!reports;
     if(reports)experiments.show(mode);
     $('roles').hidden=mode!=='round';$('pairs').hidden=mode!=='pair';
@@ -110,8 +112,14 @@
       notify('引用编号与第 '+(linked+1)+' 条相符。未调用排序器，请确认文件来自同一轮。');
     }else{
       last=R.rank(q,source,model);
-      const prefix=ref?'编号无匹配或不唯一，已改用文字。':'';
+      const hint=globalThis.MathPathSourceGuard.decide(last,globalThis.MathPathSourceModel,{
+        cautious:custom&&$('cautious').checked,brokenReference:!!ref});
+      last.highlight=hint.highlight;
+      last.withheld=hint.reason==='uncertain'||hint.reason==='reference';
+      const prefix=ref?'编号无匹配或不唯一，无法确认出处。':'';
       if(!last.signal)notify(prefix+'缺少共同词组、数字或变量。'+(custom?'请补入一个原文术语再定位。':'请补入原文术语，如“全蓝”，再定位。'),true);
+      else if(last.withheld)notify(prefix+(ref?'请检查原稿版本，下面只列出相关候选。':
+        '原句可能没收进来。可对照前两句，或补入原文后再查。'),true);
       else if(!last.highlight)notify(prefix+'线索不足或前两名接近。请对照 '+name(last.items[0].index)+' 和 '+name(last.items[1].index)+'，或补入原文术语再定位。',true);
       else notify(prefix+'先看 '+name(last.items[0].index)+'。共同文字已标出，排序不能判断对错。');
     }
@@ -130,9 +138,11 @@
   $('query').oninput=()=>{if(custom){chosenReview=null;edited=true;ticket++;}resetRank();};
   $('query').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();locate();}};
   $('locate').onclick=locate;
+  $('cautious').onchange=()=>{if(custom&&last)locate();};
   $('showAll').onclick=()=>{visible+=8;draw();};
   $('statements').oninput=()=>{markEdited();ids=[];cancelBatch();$('importStatus').textContent='内容已编辑，后续按文字查找。';resetRank();};
   $('clear').onclick=()=>{
+    $('cautious').checked=false;
     ticket++;edited=false;currentMaterial=null;$('assignmentMode').value='complete';manual='';$('query').value='';$('statements').value='';ids=[];reviews=[];chosenReview=null;
     manualBatch();$('batchPanel').open=false;
     $('reviews').replaceChildren();$('reviewSelect').hidden=true;$('importStatus').textContent='已清空材料。';resetRank();
@@ -486,8 +496,16 @@
   $('openPriority').onclick=()=>select('priority');
   $('pair').onclick=()=>chooseMode(false,'pair');
   $('round').onclick=$('viewRoles').onclick=()=>{chooseMode(false,'round');window.scrollTo(0,0);};
+  const course=globalThis.MathPathCourse({$,item,R,model,mark,openOwn:own});
+  function openCourse(source=false,params){
+    chooseMode(false,'courseTab');course.show(source,params);
+    window.scrollTo(0,0);
+  }
+  $('courseTab').onclick=()=>openCourse();
+  $('tryOmission').onclick=()=>openCourse(true);
   const url=new URLSearchParams(location.search);
   if(!trial && url.get('round')==='compare')chooseMode(false,'compare');
+  else if(!trial && ['lesson','source'].includes(url.get('align')))openCourse(url.get('align')==='source',url);
   else if(!trial && url.get('align')==='priority')chooseMode(false,'priority');
   else if(!trial && url.get('round')==='1')chooseMode(false,'round');
   else if(!trial && ['1','paper'].includes(url.get('align')))chooseMode(false,'pair',url.get('align')==='paper');

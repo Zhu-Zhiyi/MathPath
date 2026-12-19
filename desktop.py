@@ -26,7 +26,7 @@ import webbrowser
 from uuid import uuid4
 
 APP_NAME = "MathPath"
-APP_VERSION = "0.6.16"
+APP_VERSION = "0.6.17"
 RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
 
@@ -264,6 +264,11 @@ def self_test(server: LocalServer) -> dict:
     html = server.request("")
     assert b"<title>MathPath" in html, "html-title"
     assert b"goal-form" in html, "html-ui"
+    assert APP_VERSION.encode() in html, "desktop-ui-version"
+    review_page = server.request("static/review.html")
+    assert all(field in review_page for field in
+               (b'id="exerciseView"', b'id="omissionView"', b'id="cautious"', b"MathPathSourceModel",
+                b"MathPathCourse", b"MathPathSourceGuard", b"MathPathRoundReview")), "course-workbench"
     assert len(server.request("static/app.js")) > 1000, "javascript-resource"
     assert len(server.request("static/style.css")) > 1000, "css-resource"
     assert len(server.request("static/vendor/katex/katex.min.js")) > 100000, "offline-katex-script"
@@ -409,6 +414,7 @@ def self_test(server: LocalServer) -> dict:
             second_instance.close()
             first_instance.close()
     return {"status": "ok", "version": APP_VERSION, "packaged": bool(getattr(sys, "frozen", False)),
+            "course_workbench_sha256": hashlib.sha256(review_page).hexdigest(),
             "loopback": True, "resources": True, "example_nodes": len(graph["nodes"]),
             "curated_lesson": True, "model_requests": 0, "persistent_port": True,
             "occupied_port_rejected": True, "single_instance": True,
@@ -1221,7 +1227,40 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
             model_editor_checks = inspect_model_editor_events()
             backup_window_checks = inspect_full_backup_ui()
             example_window_checks = inspect_example_switch_ui()
-            result.update({"window": "ok", "webview2": version, "dom_loaded": True,
+            course_checks = evaluate_async(r"""(async()=>{
+                const el=id=>document.getElementById(id);
+                const button=el('course-workbench');
+                if(!button)return {ok:false,courseButton:false};
+                button.click();
+                const dialog=el('course-dialog'),frame=el('course-frame');
+                for(let i=0;i<120;i++){
+                    const doc=frame?.contentDocument;
+                    if(doc?.querySelectorAll('#lessonList .exerciseRow').length===6)break;
+                    await new Promise(resolve=>setTimeout(resolve,50));
+                }
+                const doc=frame?.contentDocument, get=id=>doc?.getElementById(id);
+                if(!get('revealLessons'))return {ok:false,courseLoad:false};
+                get('revealLessons').click();
+                const six=/5 \/ 6.*6 \/ 6/.test(get('lessonScore').textContent);
+                get('practiceQuestion').click();
+                const question=get('exerciseDialog').open;
+                get('exerciseChoices').children[1].click();
+                const answer=get('exerciseResponse').textContent.includes('答对了');
+                get('closeExercise').click();
+                get('openOmission').click();
+                const title=get('omissionCandidate').textContent;
+                get('omitReference').click();
+                const removed=get('candidateCount').textContent.includes('11') &&
+                    get('carefulAdvice').textContent.includes('不突出') &&
+                    get('standardAdvice').textContent.includes('优先核对');
+                get('omitReference').click();
+                const restore=title===get('omissionCandidate').textContent;
+                el('course-close').click();
+                const closed=!dialog.open;
+                return {ok:six&&question&&answer&&removed&&restore&&closed,
+                        six,question,answer,removed,restore,closed};
+            })()""")
+            result.update({"course_window": course_checks, "window": "ok", "webview2": version, "dom_loaded": True,
                            "dom_nodes": observed["nodes"], "numbered_lesson": True, "sidebar_disclosure_indices_ui": True, "sidebar_index_main_navigation": True, "central_lesson_in_viewport": True, "separate_study_chat_model_choices": True,
                            "followup_exercises": card["followups"], "illustration": True,
                            "prerequisite_items": card["prerequisites"], "prerequisite_preview": True,

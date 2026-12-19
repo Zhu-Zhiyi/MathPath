@@ -23,7 +23,7 @@ import zlib
 import zipfile
 
 PROJECT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.16"
+VERSION = "0.6.17"
 MODULES = ["desktop.py", "main.py", "chatgpt_login.py", "graph_builder.py",
            "llm_client.py", "lesson_builder.py", "planner.py", "model_settings.py", "chatgpt_connection.py",
            "library_models.py", "library_store.py", "study_builder.py", "academic_tutor.py", "teaching_help.py", "learning_guidance.py",
@@ -222,9 +222,17 @@ def license_notices(destination: Path) -> list[Path]:
     return files
 
 
-README = """MathPath 0.6.16 — Windows 桌面预览版
+README = """MathPath 0.6.17　Windows 课程预览版
 
-运行：先关闭旧版，再双击 MathPath-desktop-0.6.16-windows-x64.exe。无需安装 Python，无需保持命令行窗口。
+第一次打开
+从左侧选择“原句复核”。本页包含课程版的全部离线检索功能，不需要登录或配置模型。
+1. 在“学习案例”中选解析 5，再点“对照原题”。点“回到原题练习”即可作答。
+2. 切换到“原句缺失”，拿掉再放回指定句，查看普通与谨慎提示的区别。
+3. 在“四岗协作”中对照主攻、探索、合稿、复核四份实测稿，选“核对原合稿与意见”继续查阅。
+4. 在“自己的材料”中粘贴原文和意见。单条检索可勾选“原句可能缺失”。下载配对表不含正文，保存进度文件会保留个人原文。
+5. 生成新推导需要配置自己的模型连接，旧版本的科研记录保留在本机。
+
+运行：先关闭旧版，再双击 MathPath-desktop-0.6.17-windows-x64.exe。无需安装 Python，无需保持命令行窗口。
 建议 Windows 10/11 64 位；需要 .NET Framework 4.6.2 或更新版本、Microsoft Edge WebView2 Runtime。
 如果缺少 WebView2，可从微软官网安装：https://developer.microsoft.com/microsoft-edge/webview2/
 
@@ -285,9 +293,9 @@ AI 反馈仍需核对；一次答对不表示整个知识点已经掌握，模�
 如果该端口被别的程序占用，MathPath 会提示先关闭占用程序；不会静默切换端口导致进度无法恢复。
 
 离线自检（不登录、不调用模型）：
-MathPath-desktop-0.6.16-windows-x64.exe --self-test --report self-test.json
+MathPath-desktop-0.6.17-windows-x64.exe --self-test --report self-test.json
 真实窗口自检（会短暂打开并自动关闭窗口）：
-MathPath-desktop-0.6.16-windows-x64.exe --smoke-window --report window-test.json
+MathPath-desktop-0.6.17-windows-x64.exe --smoke-window --report window-test.json
 
 新增：课堂解析、Canvas 回放伴学、研究起点和定理 Markdown 记忆。
 v0.6.4：回放侧栏点击生成解析，默认当前完整视频，从 00:00 到结尾；自动关联笔记，无需手动上传或选时间。视频模型在设置中配置一次。

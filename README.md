@@ -4,6 +4,15 @@
 
 **[核对四岗原稿](https://zhu-zhiyi.github.io/MathPath/?align=round) · [试用部分配对](https://zhu-zhiyi.github.io/MathPath/?align=partial) · [使用自己的材料](https://zhu-zhiyi.github.io/MathPath/?align=own) · [复算论文](https://zhu-zhiyi.github.io/MathPath/?align=paper) · [完整功能](USER_GUIDE.md)**
 
+**[下载 Windows 课程预览版 0.6.17](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.17-nlp.1)** · [习题与解析](https://zhu-zhiyi.github.io/MathPath/?align=lesson) · [删掉原句再试一次](https://zhu-zhiyi.github.io/MathPath/?align=source&item=T14-4&drop=1)
+
+Windows 用户可下载安装程序或解压便携包，打开侧栏「原句复核」。也可单独下载同一版本的 `MathPath.html`，用浏览器离线打开。两种入口均可复查已存记录。生成新推导才需要配置模型。课程版是独立的预发布版本，程序未做 Windows 代码签名。校验方法见[安装说明](USER_GUIDE.md)。
+
+## 从课堂到复核
+
+1. 打开「习题与解析」，看解析 4 和 5。它们都先选了题 3，但一条实际算了向量的像，另一条只谈零空间的维数。选择「对照原题」，看其余解析怎样帮助区分二者，再返回原题练习。
+2. 打开「原句缺失」，恢复或移去右陪集的定义，观察首句和提示的不同。在「自己的材料」里输入待查文字时，如原文可能不完整，可以勾选「谨慎提示」。所有候选仍按原来的顺序显示。
+
 ## 一分钟读完一条复核记录
 
 打开[四岗原稿](https://zhu-zhiyi.github.io/MathPath/?align=round)看「核查过程 2」。第 4 句给出五个点，第 5 句说明为什么能直接取差。若关注圆周距离是否折返，点「固定第 5 句」，再查看前后文。确认后可下载配对表，或保存含原文的进度文件，之后在「自己的材料」读取。也可以回到[四岗协作](https://zhu-zhiyi.github.io/MathPath/?round=1)查看这次推演中的分工与取舍。
@@ -14,6 +23,7 @@
 
 | 读者可以核对的问题 | 数据与结果 |
 |---|---|
+| [原句缺失，提示会误指吗？](https://zhu-zhiyi.github.io/MathPath/?align=source&item=V10-8&drop=1) | 留出 24 个主题。删掉原句后，仍突出一句的次数从 208/288 降至 33/288。删掉其他句时，谨慎提示也放弃了一些正确建议。同样提示 230 条，按分差和按逻辑回归得分平均找对 141.7 和 149.6 条，差值的区间包含零。[方案、完整对照与失败案例](evals/source_check/README.md) |
 | [哪一步开始出错？](https://zhu-zhiyi.github.io/MathPath/?round=compare) | 同一模型经应用接口运行 48 轮。快速和四岗均命中 24/24 份，平均等待分别为 84.3 秒和 132.6 秒。[逐稿记录与复算](evals/paired/README.md) |
 | [两条意见为什么配错了？](https://zhu-zhiyi.github.io/MathPath/?align=priority&item=T19-8) | 在 24 个新主题上，逐条排序找回 211/288 个来源，整轮配对找回 249/288 个。旧提醒之外再看 6 条分歧，可多看到 1 处错配。[材料与等量对照](evals/triage/README.md) |
 | [只收到部分意见，怎样找原句？](https://zhu-zhiyi.github.io/MathPath/?align=partial) | 同一批记录保留所有原句，若每轮 12 条意见只留 6 条，在所有选法上逐条命中 73.3%，部分配对命中 77.3%。16 个主题提高，7 个下降，1 个持平。[方法、适用条件与复算](evals/partial/README.md) |
@@ -31,6 +41,11 @@ python evals/triage/audit.py
 node evals/triage/diagnostics.cjs
 node evals/partial/evaluate.cjs --check
 python evals/partial/leave_one.py
+node evals/source_check/lessons.cjs
+node evals/source_check/train.cjs --check
+python evals/source_check/source_data.py
+node evals/source_check/evaluate.cjs --check
+python evals/source_check/verify.py
 ```
 
 另有[构造题补充检验](https://zhu-zhiyi.github.io/MathPath/?round=compare&case=construction)，用同样四个请求比较一次四岗和两次快速。点击点集，逐边核对红蓝、旋转与镜像。
@@ -113,7 +128,7 @@ python -m venv .venv
 - [复核工具](static/review_tools.js) 标明有限检查的范围，按文字定位原句，重复引文支持逐处看原文。点「逐条复核本轮推导」在本机打开本轮材料。也可点「下载本轮复核材料」再通过网页导入。过去的记录仍可读。
 - [研究引擎](research_engines.py) 提供可选的本机工具。math-lab 需要 Codex CLI，do-math 还需要 Git 和 Lean。已安装与登录的工具由用户本机提供。两个外部引擎均无需参与浏览器演示。
 - 接入 do-math 后，智能体通过共享任务板和消息协调分工，并保留工作报告。内置四岗单独调度，主攻和探索彼此隔离。按岗选模型和申请续研属于独立研究环境的扩展，未打入课程分支的引擎存档。
-- 其他功能包括学习地图、课堂回放、笔记和文献工作区。详见 [预览版使用说明](USER_GUIDE.md)，其中历史发行包与本答辩分支的源码分开维护。
+- 其他功能包括学习地图、课堂回放、笔记和文献工作区。详见 [预览版使用说明](USER_GUIDE.md)，其中列出本次课程版的运行方式与依赖。
 
 ## 复测
 
@@ -124,7 +139,7 @@ python evals/verify_defense.py
 python evals/check_circulant.py
 node evals/claim_ranking/evaluate.cjs
 node evals/review_checks.cjs
-node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs tests/triage.cjs tests/paired_witness.cjs tests/partial.cjs
+node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs tests/triage.cjs tests/paired_witness.cjs tests/partial.cjs tests/source_check.cjs
 node web/build.cjs --check
 .\.venv\Scripts\python.exe -B tests/run_offline.py
 ```
@@ -142,6 +157,8 @@ node tests/frontend_alignment.cjs
 node tests/frontend_triage.cjs
 node tests/frontend_experiments.cjs
 node tests/frontend_partial.cjs
+node tests/frontend_sources.cjs
+node tests/frontend_source_replay.cjs
 node tests/frontend_recent_lectures.cjs
 node tests/frontend_v03.cjs
 node tests/frontend_v04.cjs
@@ -151,6 +168,6 @@ node tests/frontend_v04.cjs
 
 ## 分工与来源
 
-本分支基于 MathPath v0.6.16 整理。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助。模型参与的界面审查、固定题目的四岗实测与用户试用分开记录。
+本分支维护 MathPath v0.6.17 课程预览版。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助。模型参与的界面审查、固定题目的四岗实测与用户试用分开记录。
 
 集成包保留上游许可。[do-math](https://github.com/MegasKomnenos/do-math/tree/c8f1c42bd021c1e5330819838dddc44e6b4e9199) 基于 MPL 2.0，包含本地运行修复和中性的数学写作指导。[math-lab](https://github.com/Joe975/math-lab/tree/7a8e964372aa41a133dfa4168cb1f68787d0fdb2) 基于 MIT，固定为该版源代码存档。具体校验值见 [research_engines.py](research_engines.py)。公式展示采用 [KaTeX](static/vendor/katex/LICENSE.txt)。

@@ -1,0 +1,3380 @@
+{
+  "cutoff": 7.2219394402,
+  "dev": {
+    "full": {
+      "n": 288,
+      "hits": 211,
+      "eligible": {
+        "shown": 247,
+        "correct": 196
+      },
+      "high": {
+        "shown": 163,
+        "correct": 145
+      },
+      "cautious": {
+        "shown": 136,
+        "correct": 127
+      }
+    },
+    "present": {
+      "n": 3168,
+      "hits": 2366,
+      "eligible": {
+        "shown": 2730,
+        "correct": 2201
+      },
+      "high": {
+        "shown": 1792,
+        "correct": 1619
+      },
+      "cautious": {
+        "shown": 1482,
+        "correct": 1388
+      }
+    },
+    "missing": {
+      "n": 288,
+      "hits": 0,
+      "eligible": {
+        "shown": 206,
+        "correct": 0
+      },
+      "high": {
+        "shown": 67,
+        "correct": 0
+      },
+      "cautious": {
+        "shown": 27,
+        "correct": 0
+      }
+    },
+    "byTopic": [
+      {
+        "id": "T01",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 7,
+            "correct": 6
+          },
+          "high": {
+            "shown": 3,
+            "correct": 3
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 3
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 94,
+          "eligible": {
+            "shown": 82,
+            "correct": 71
+          },
+          "high": {
+            "shown": 40,
+            "correct": 40
+          },
+          "cautious": {
+            "shown": 35,
+            "correct": 35
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 6,
+            "correct": 0
+          },
+          "high": {
+            "shown": 1,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T02",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 11,
+            "correct": 8
+          },
+          "high": {
+            "shown": 6,
+            "correct": 4
+          },
+          "cautious": {
+            "shown": 5,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 91,
+          "eligible": {
+            "shown": 119,
+            "correct": 89
+          },
+          "high": {
+            "shown": 56,
+            "correct": 44
+          },
+          "cautious": {
+            "shown": 53,
+            "correct": 44
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T03",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 10,
+            "correct": 10
+          },
+          "high": {
+            "shown": 7,
+            "correct": 7
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 116,
+          "eligible": {
+            "shown": 111,
+            "correct": 110
+          },
+          "high": {
+            "shown": 79,
+            "correct": 78
+          },
+          "cautious": {
+            "shown": 69,
+            "correct": 68
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 7,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T04",
+        "full": {
+          "n": 12,
+          "hits": 6,
+          "eligible": {
+            "shown": 10,
+            "correct": 5
+          },
+          "high": {
+            "shown": 5,
+            "correct": 3
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 3
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 67,
+          "eligible": {
+            "shown": 109,
+            "correct": 55
+          },
+          "high": {
+            "shown": 55,
+            "correct": 34
+          },
+          "cautious": {
+            "shown": 35,
+            "correct": 33
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 7,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T05",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 11,
+            "correct": 7
+          },
+          "high": {
+            "shown": 1,
+            "correct": 1
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 1
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 79,
+          "eligible": {
+            "shown": 121,
+            "correct": 79
+          },
+          "high": {
+            "shown": 13,
+            "correct": 13
+          },
+          "cautious": {
+            "shown": 12,
+            "correct": 12
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 9,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T06",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 12,
+            "correct": 10
+          },
+          "high": {
+            "shown": 10,
+            "correct": 10
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 111,
+          "eligible": {
+            "shown": 132,
+            "correct": 111
+          },
+          "high": {
+            "shown": 110,
+            "correct": 110
+          },
+          "cautious": {
+            "shown": 66,
+            "correct": 66
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 7,
+            "correct": 0
+          },
+          "high": {
+            "shown": 1,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T07",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 10,
+            "correct": 7
+          },
+          "high": {
+            "shown": 4,
+            "correct": 4
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 3
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 88,
+          "eligible": {
+            "shown": 110,
+            "correct": 77
+          },
+          "high": {
+            "shown": 44,
+            "correct": 44
+          },
+          "cautious": {
+            "shown": 34,
+            "correct": 34
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 7,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T08",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 10,
+            "correct": 7
+          },
+          "high": {
+            "shown": 3,
+            "correct": 3
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 2
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 85,
+          "eligible": {
+            "shown": 110,
+            "correct": 81
+          },
+          "high": {
+            "shown": 32,
+            "correct": 32
+          },
+          "cautious": {
+            "shown": 22,
+            "correct": 22
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T09",
+        "full": {
+          "n": 12,
+          "hits": 11,
+          "eligible": {
+            "shown": 12,
+            "correct": 11
+          },
+          "high": {
+            "shown": 12,
+            "correct": 11
+          },
+          "cautious": {
+            "shown": 9,
+            "correct": 9
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 122,
+          "eligible": {
+            "shown": 130,
+            "correct": 121
+          },
+          "high": {
+            "shown": 130,
+            "correct": 121
+          },
+          "cautious": {
+            "shown": 98,
+            "correct": 98
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 9,
+            "correct": 0
+          },
+          "high": {
+            "shown": 5,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T10",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 8,
+            "correct": 5
+          },
+          "high": {
+            "shown": 4,
+            "correct": 4
+          },
+          "cautious": {
+            "shown": 4,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 77,
+          "eligible": {
+            "shown": 92,
+            "correct": 59
+          },
+          "high": {
+            "shown": 48,
+            "correct": 48
+          },
+          "cautious": {
+            "shown": 48,
+            "correct": 48
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T11",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 9,
+            "correct": 8
+          },
+          "high": {
+            "shown": 7,
+            "correct": 7
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 7
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 91,
+          "eligible": {
+            "shown": 103,
+            "correct": 89
+          },
+          "high": {
+            "shown": 80,
+            "correct": 78
+          },
+          "cautious": {
+            "shown": 77,
+            "correct": 77
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 3,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T12",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 10,
+            "correct": 6
+          },
+          "high": {
+            "shown": 7,
+            "correct": 4
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 81,
+          "eligible": {
+            "shown": 118,
+            "correct": 74
+          },
+          "high": {
+            "shown": 79,
+            "correct": 48
+          },
+          "cautious": {
+            "shown": 60,
+            "correct": 39
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T13",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 12,
+            "correct": 9
+          },
+          "high": {
+            "shown": 9,
+            "correct": 6
+          },
+          "cautious": {
+            "shown": 8,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 101,
+          "eligible": {
+            "shown": 132,
+            "correct": 101
+          },
+          "high": {
+            "shown": 98,
+            "correct": 68
+          },
+          "cautious": {
+            "shown": 86,
+            "correct": 66
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 12,
+            "correct": 0
+          },
+          "high": {
+            "shown": 6,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T14",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 9,
+            "correct": 9
+          },
+          "high": {
+            "shown": 5,
+            "correct": 5
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 2
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 101,
+          "eligible": {
+            "shown": 100,
+            "correct": 97
+          },
+          "high": {
+            "shown": 57,
+            "correct": 54
+          },
+          "cautious": {
+            "shown": 24,
+            "correct": 23
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T15",
+        "full": {
+          "n": 12,
+          "hits": 12,
+          "eligible": {
+            "shown": 11,
+            "correct": 11
+          },
+          "high": {
+            "shown": 11,
+            "correct": 11
+          },
+          "cautious": {
+            "shown": 11,
+            "correct": 11
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 132,
+          "eligible": {
+            "shown": 122,
+            "correct": 122
+          },
+          "high": {
+            "shown": 121,
+            "correct": 121
+          },
+          "cautious": {
+            "shown": 115,
+            "correct": 115
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 11,
+            "correct": 0
+          },
+          "high": {
+            "shown": 7,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T16",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 11,
+            "correct": 8
+          },
+          "high": {
+            "shown": 7,
+            "correct": 6
+          },
+          "cautious": {
+            "shown": 5,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 99,
+          "eligible": {
+            "shown": 119,
+            "correct": 88
+          },
+          "high": {
+            "shown": 76,
+            "correct": 66
+          },
+          "cautious": {
+            "shown": 52,
+            "correct": 42
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T17",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 9,
+            "correct": 8
+          },
+          "high": {
+            "shown": 9,
+            "correct": 8
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 7
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 103,
+          "eligible": {
+            "shown": 98,
+            "correct": 92
+          },
+          "high": {
+            "shown": 96,
+            "correct": 90
+          },
+          "cautious": {
+            "shown": 78,
+            "correct": 78
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 11,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T18",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 9,
+            "correct": 9
+          },
+          "high": {
+            "shown": 4,
+            "correct": 4
+          },
+          "cautious": {
+            "shown": 4,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 111,
+          "eligible": {
+            "shown": 104,
+            "correct": 102
+          },
+          "high": {
+            "shown": 44,
+            "correct": 44
+          },
+          "cautious": {
+            "shown": 44,
+            "correct": 44
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 4,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T19",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 10,
+            "correct": 6
+          },
+          "high": {
+            "shown": 5,
+            "correct": 5
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 81,
+          "eligible": {
+            "shown": 110,
+            "correct": 70
+          },
+          "high": {
+            "shown": 56,
+            "correct": 56
+          },
+          "cautious": {
+            "shown": 66,
+            "correct": 66
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 1,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T20",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 10,
+            "correct": 9
+          },
+          "high": {
+            "shown": 9,
+            "correct": 9
+          },
+          "cautious": {
+            "shown": 9,
+            "correct": 9
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 111,
+          "eligible": {
+            "shown": 111,
+            "correct": 101
+          },
+          "high": {
+            "shown": 97,
+            "correct": 97
+          },
+          "cautious": {
+            "shown": 89,
+            "correct": 89
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T21",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 12,
+            "correct": 10
+          },
+          "high": {
+            "shown": 12,
+            "correct": 10
+          },
+          "cautious": {
+            "shown": 11,
+            "correct": 10
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 112,
+          "eligible": {
+            "shown": 130,
+            "correct": 111
+          },
+          "high": {
+            "shown": 130,
+            "correct": 111
+          },
+          "cautious": {
+            "shown": 120,
+            "correct": 110
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 8,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T22",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 10,
+            "correct": 8
+          },
+          "high": {
+            "shown": 5,
+            "correct": 5
+          },
+          "cautious": {
+            "shown": 5,
+            "correct": 5
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 101,
+          "eligible": {
+            "shown": 107,
+            "correct": 92
+          },
+          "high": {
+            "shown": 56,
+            "correct": 56
+          },
+          "cautious": {
+            "shown": 56,
+            "correct": 56
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T23",
+        "full": {
+          "n": 12,
+          "hits": 11,
+          "eligible": {
+            "shown": 12,
+            "correct": 11
+          },
+          "high": {
+            "shown": 11,
+            "correct": 10
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 7
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 122,
+          "eligible": {
+            "shown": 131,
+            "correct": 122
+          },
+          "high": {
+            "shown": 120,
+            "correct": 111
+          },
+          "cautious": {
+            "shown": 79,
+            "correct": 79
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 3,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "T24",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 12,
+            "correct": 8
+          },
+          "high": {
+            "shown": 7,
+            "correct": 5
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 90,
+          "eligible": {
+            "shown": 129,
+            "correct": 87
+          },
+          "high": {
+            "shown": 75,
+            "correct": 55
+          },
+          "cautious": {
+            "shown": 64,
+            "correct": 44
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      }
+    ],
+    "averages": {
+      "k": 230,
+      "p90k": 229.9090909091,
+      "gap": {
+        "correct": 143.2727272727,
+        "other": 13.5454545455,
+        "missing": 73.1818181818
+      },
+      "first": {
+        "correct": 146.8181818182,
+        "other": 15.5454545455,
+        "missing": 67.6363636364
+      },
+      "learned": {
+        "correct": 154,
+        "other": 13.8181818182,
+        "missing": 62.1818181818
+      },
+      "gate": {
+        "correct": 147.1818181818,
+        "other": 15.7272727273,
+        "missing": 67
+      },
+      "control": {
+        "correct": 143.1818181818,
+        "other": 13.5454545455,
+        "missing": 73.1818181818
+      }
+    },
+    "effect": 10.7272727273,
+    "interval": [
+      4.2727272727,
+      18.7272727273
+    ],
+    "panels": [
+      {
+        "offset": 1,
+        "matched": {
+          "gap": {
+            "correct": 146,
+            "other": 14,
+            "missing": 70
+          },
+          "first": {
+            "correct": 147,
+            "other": 16,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 156,
+            "other": 14,
+            "missing": 60
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 233,
+          "gate": {
+            "correct": 149,
+            "other": 17,
+            "missing": 67
+          },
+          "control": {
+            "correct": 146,
+            "other": 14,
+            "missing": 73
+          }
+        }
+      },
+      {
+        "offset": 2,
+        "matched": {
+          "gap": {
+            "correct": 139,
+            "other": 13,
+            "missing": 78
+          },
+          "first": {
+            "correct": 146,
+            "other": 16,
+            "missing": 68
+          },
+          "learned": {
+            "correct": 151,
+            "other": 13,
+            "missing": 66
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 227,
+          "gate": {
+            "correct": 145,
+            "other": 15,
+            "missing": 67
+          },
+          "control": {
+            "correct": 139,
+            "other": 13,
+            "missing": 75
+          }
+        }
+      },
+      {
+        "offset": 3,
+        "matched": {
+          "gap": {
+            "correct": 143,
+            "other": 12,
+            "missing": 75
+          },
+          "first": {
+            "correct": 148,
+            "other": 14,
+            "missing": 68
+          },
+          "learned": {
+            "correct": 154,
+            "other": 12,
+            "missing": 64
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 229,
+          "gate": {
+            "correct": 148,
+            "other": 14,
+            "missing": 67
+          },
+          "control": {
+            "correct": 143,
+            "other": 12,
+            "missing": 74
+          }
+        }
+      },
+      {
+        "offset": 4,
+        "matched": {
+          "gap": {
+            "correct": 144,
+            "other": 12,
+            "missing": 74
+          },
+          "first": {
+            "correct": 146,
+            "other": 15,
+            "missing": 69
+          },
+          "learned": {
+            "correct": 155,
+            "other": 12,
+            "missing": 63
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 227,
+          "gate": {
+            "correct": 146,
+            "other": 14,
+            "missing": 67
+          },
+          "control": {
+            "correct": 143,
+            "other": 12,
+            "missing": 72
+          }
+        }
+      },
+      {
+        "offset": 5,
+        "matched": {
+          "gap": {
+            "correct": 145,
+            "other": 16,
+            "missing": 69
+          },
+          "first": {
+            "correct": 147,
+            "other": 16,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 153,
+            "other": 15,
+            "missing": 62
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 232,
+          "gate": {
+            "correct": 148,
+            "other": 17,
+            "missing": 67
+          },
+          "control": {
+            "correct": 145,
+            "other": 16,
+            "missing": 71
+          }
+        }
+      },
+      {
+        "offset": 6,
+        "matched": {
+          "gap": {
+            "correct": 142,
+            "other": 15,
+            "missing": 73
+          },
+          "first": {
+            "correct": 146,
+            "other": 17,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 152,
+            "other": 15,
+            "missing": 63
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 233,
+          "gate": {
+            "correct": 148,
+            "other": 18,
+            "missing": 67
+          },
+          "control": {
+            "correct": 142,
+            "other": 15,
+            "missing": 76
+          }
+        }
+      },
+      {
+        "offset": 7,
+        "matched": {
+          "gap": {
+            "correct": 147,
+            "other": 13,
+            "missing": 70
+          },
+          "first": {
+            "correct": 147,
+            "other": 15,
+            "missing": 68
+          },
+          "learned": {
+            "correct": 155,
+            "other": 13,
+            "missing": 62
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 229,
+          "gate": {
+            "correct": 147,
+            "other": 15,
+            "missing": 67
+          },
+          "control": {
+            "correct": 147,
+            "other": 13,
+            "missing": 69
+          }
+        }
+      },
+      {
+        "offset": 8,
+        "matched": {
+          "gap": {
+            "correct": 143,
+            "other": 12,
+            "missing": 75
+          },
+          "first": {
+            "correct": 147,
+            "other": 16,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 154,
+            "other": 15,
+            "missing": 61
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 230,
+          "gate": {
+            "correct": 147,
+            "other": 16,
+            "missing": 67
+          },
+          "control": {
+            "correct": 143,
+            "other": 12,
+            "missing": 75
+          }
+        }
+      },
+      {
+        "offset": 9,
+        "matched": {
+          "gap": {
+            "correct": 144,
+            "other": 14,
+            "missing": 72
+          },
+          "first": {
+            "correct": 147,
+            "other": 16,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 155,
+            "other": 16,
+            "missing": 59
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 230,
+          "gate": {
+            "correct": 147,
+            "other": 16,
+            "missing": 67
+          },
+          "control": {
+            "correct": 144,
+            "other": 14,
+            "missing": 72
+          }
+        }
+      },
+      {
+        "offset": 10,
+        "matched": {
+          "gap": {
+            "correct": 142,
+            "other": 14,
+            "missing": 74
+          },
+          "first": {
+            "correct": 146,
+            "other": 15,
+            "missing": 69
+          },
+          "learned": {
+            "correct": 153,
+            "other": 14,
+            "missing": 63
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 226,
+          "gate": {
+            "correct": 144,
+            "other": 15,
+            "missing": 67
+          },
+          "control": {
+            "correct": 142,
+            "other": 14,
+            "missing": 70
+          }
+        }
+      },
+      {
+        "offset": 11,
+        "matched": {
+          "gap": {
+            "correct": 141,
+            "other": 14,
+            "missing": 75
+          },
+          "first": {
+            "correct": 148,
+            "other": 15,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 156,
+            "other": 13,
+            "missing": 61
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 233,
+          "gate": {
+            "correct": 150,
+            "other": 16,
+            "missing": 67
+          },
+          "control": {
+            "correct": 141,
+            "other": 14,
+            "missing": 78
+          }
+        }
+      }
+    ]
+  },
+  "overlap": {
+    "t": 576,
+    "v": 576,
+    "shared": 0
+  },
+  "validation": {
+    "full": {
+      "n": 288,
+      "hits": 215,
+      "eligible": {
+        "shown": 236,
+        "correct": 195
+      },
+      "high": {
+        "shown": 149,
+        "correct": 135
+      },
+      "cautious": {
+        "shown": 121,
+        "correct": 111
+      }
+    },
+    "present": {
+      "n": 3168,
+      "hits": 2398,
+      "eligible": {
+        "shown": 2634,
+        "correct": 2187
+      },
+      "high": {
+        "shown": 1632,
+        "correct": 1489
+      },
+      "cautious": {
+        "shown": 1337,
+        "correct": 1239
+      }
+    },
+    "missing": {
+      "n": 288,
+      "hits": 0,
+      "eligible": {
+        "shown": 208,
+        "correct": 0
+      },
+      "high": {
+        "shown": 59,
+        "correct": 0
+      },
+      "cautious": {
+        "shown": 33,
+        "correct": 0
+      }
+    },
+    "byTopic": [
+      {
+        "id": "V01",
+        "full": {
+          "n": 12,
+          "hits": 6,
+          "eligible": {
+            "shown": 7,
+            "correct": 4
+          },
+          "high": {
+            "shown": 2,
+            "correct": 2
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 2
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 69,
+          "eligible": {
+            "shown": 86,
+            "correct": 50
+          },
+          "high": {
+            "shown": 22,
+            "correct": 22
+          },
+          "cautious": {
+            "shown": 22,
+            "correct": 22
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 7,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V02",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 11,
+            "correct": 9
+          },
+          "high": {
+            "shown": 2,
+            "correct": 2
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 2
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 101,
+          "eligible": {
+            "shown": 122,
+            "correct": 100
+          },
+          "high": {
+            "shown": 22,
+            "correct": 22
+          },
+          "cautious": {
+            "shown": 22,
+            "correct": 22
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 6,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V03",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 11,
+            "correct": 8
+          },
+          "high": {
+            "shown": 6,
+            "correct": 6
+          },
+          "cautious": {
+            "shown": 4,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 90,
+          "eligible": {
+            "shown": 118,
+            "correct": 89
+          },
+          "high": {
+            "shown": 67,
+            "correct": 67
+          },
+          "cautious": {
+            "shown": 44,
+            "correct": 44
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 1,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V04",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 9,
+            "correct": 6
+          },
+          "high": {
+            "shown": 5,
+            "correct": 4
+          },
+          "cautious": {
+            "shown": 5,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 79,
+          "eligible": {
+            "shown": 104,
+            "correct": 67
+          },
+          "high": {
+            "shown": 58,
+            "correct": 44
+          },
+          "cautious": {
+            "shown": 55,
+            "correct": 44
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 3,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V05",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 9,
+            "correct": 7
+          },
+          "high": {
+            "shown": 2,
+            "correct": 2
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 2
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 87,
+          "eligible": {
+            "shown": 99,
+            "correct": 79
+          },
+          "high": {
+            "shown": 22,
+            "correct": 22
+          },
+          "cautious": {
+            "shown": 22,
+            "correct": 22
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 5,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V06",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 8,
+            "correct": 8
+          },
+          "high": {
+            "shown": 7,
+            "correct": 7
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 112,
+          "eligible": {
+            "shown": 95,
+            "correct": 92
+          },
+          "high": {
+            "shown": 76,
+            "correct": 76
+          },
+          "cautious": {
+            "shown": 63,
+            "correct": 63
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 9,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V07",
+        "full": {
+          "n": 12,
+          "hits": 11,
+          "eligible": {
+            "shown": 12,
+            "correct": 11
+          },
+          "high": {
+            "shown": 5,
+            "correct": 5
+          },
+          "cautious": {
+            "shown": 4,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 122,
+          "eligible": {
+            "shown": 132,
+            "correct": 122
+          },
+          "high": {
+            "shown": 56,
+            "correct": 56
+          },
+          "cautious": {
+            "shown": 46,
+            "correct": 46
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 1,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V08",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 10,
+            "correct": 8
+          },
+          "high": {
+            "shown": 6,
+            "correct": 6
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 99,
+          "eligible": {
+            "shown": 111,
+            "correct": 90
+          },
+          "high": {
+            "shown": 66,
+            "correct": 66
+          },
+          "cautious": {
+            "shown": 63,
+            "correct": 63
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V09",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 9,
+            "correct": 7
+          },
+          "high": {
+            "shown": 2,
+            "correct": 2
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 2
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 90,
+          "eligible": {
+            "shown": 100,
+            "correct": 78
+          },
+          "high": {
+            "shown": 23,
+            "correct": 23
+          },
+          "cautious": {
+            "shown": 22,
+            "correct": 22
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 7,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V10",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 8,
+            "correct": 8
+          },
+          "high": {
+            "shown": 7,
+            "correct": 7
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 113,
+          "eligible": {
+            "shown": 91,
+            "correct": 91
+          },
+          "high": {
+            "shown": 77,
+            "correct": 77
+          },
+          "cautious": {
+            "shown": 67,
+            "correct": 67
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V11",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 8,
+            "correct": 4
+          },
+          "high": {
+            "shown": 3,
+            "correct": 1
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 1
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 81,
+          "eligible": {
+            "shown": 90,
+            "correct": 51
+          },
+          "high": {
+            "shown": 31,
+            "correct": 13
+          },
+          "cautious": {
+            "shown": 30,
+            "correct": 12
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 11,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V12",
+        "full": {
+          "n": 12,
+          "hits": 7,
+          "eligible": {
+            "shown": 8,
+            "correct": 6
+          },
+          "high": {
+            "shown": 8,
+            "correct": 6
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 5
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 79,
+          "eligible": {
+            "shown": 94,
+            "correct": 70
+          },
+          "high": {
+            "shown": 86,
+            "correct": 66
+          },
+          "cautious": {
+            "shown": 75,
+            "correct": 55
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 5,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V13",
+        "full": {
+          "n": 12,
+          "hits": 8,
+          "eligible": {
+            "shown": 10,
+            "correct": 8
+          },
+          "high": {
+            "shown": 7,
+            "correct": 5
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 3
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 89,
+          "eligible": {
+            "shown": 111,
+            "correct": 88
+          },
+          "high": {
+            "shown": 74,
+            "correct": 54
+          },
+          "cautious": {
+            "shown": 35,
+            "correct": 35
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 6,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V14",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 9,
+            "correct": 9
+          },
+          "high": {
+            "shown": 7,
+            "correct": 7
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 6
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 110,
+          "eligible": {
+            "shown": 104,
+            "correct": 98
+          },
+          "high": {
+            "shown": 76,
+            "correct": 76
+          },
+          "cautious": {
+            "shown": 67,
+            "correct": 67
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 2,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V15",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 11,
+            "correct": 9
+          },
+          "high": {
+            "shown": 6,
+            "correct": 5
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 5
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 110,
+          "eligible": {
+            "shown": 120,
+            "correct": 99
+          },
+          "high": {
+            "shown": 66,
+            "correct": 55
+          },
+          "cautious": {
+            "shown": 63,
+            "correct": 53
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 7,
+            "correct": 0
+          },
+          "high": {
+            "shown": 1,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V16",
+        "full": {
+          "n": 12,
+          "hits": 5,
+          "eligible": {
+            "shown": 9,
+            "correct": 5
+          },
+          "high": {
+            "shown": 5,
+            "correct": 4
+          },
+          "cautious": {
+            "shown": 4,
+            "correct": 3
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 58,
+          "eligible": {
+            "shown": 98,
+            "correct": 55
+          },
+          "high": {
+            "shown": 55,
+            "correct": 44
+          },
+          "cautious": {
+            "shown": 45,
+            "correct": 35
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 11,
+            "correct": 0
+          },
+          "high": {
+            "shown": 3,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V17",
+        "full": {
+          "n": 12,
+          "hits": 10,
+          "eligible": {
+            "shown": 10,
+            "correct": 9
+          },
+          "high": {
+            "shown": 8,
+            "correct": 7
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 7
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 112,
+          "eligible": {
+            "shown": 112,
+            "correct": 102
+          },
+          "high": {
+            "shown": 91,
+            "correct": 81
+          },
+          "cautious": {
+            "shown": 78,
+            "correct": 78
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 11,
+            "correct": 0
+          },
+          "high": {
+            "shown": 5,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V18",
+        "full": {
+          "n": 12,
+          "hits": 11,
+          "eligible": {
+            "shown": 12,
+            "correct": 11
+          },
+          "high": {
+            "shown": 12,
+            "correct": 11
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 7
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 122,
+          "eligible": {
+            "shown": 131,
+            "correct": 121
+          },
+          "high": {
+            "shown": 131,
+            "correct": 121
+          },
+          "cautious": {
+            "shown": 82,
+            "correct": 82
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 10,
+            "correct": 0
+          },
+          "high": {
+            "shown": 5,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 2,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V19",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 10,
+            "correct": 9
+          },
+          "high": {
+            "shown": 8,
+            "correct": 8
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 7
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 100,
+          "eligible": {
+            "shown": 110,
+            "correct": 100
+          },
+          "high": {
+            "shown": 90,
+            "correct": 90
+          },
+          "cautious": {
+            "shown": 82,
+            "correct": 82
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 4,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V20",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 11,
+            "correct": 9
+          },
+          "high": {
+            "shown": 6,
+            "correct": 6
+          },
+          "cautious": {
+            "shown": 5,
+            "correct": 5
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 100,
+          "eligible": {
+            "shown": 122,
+            "correct": 99
+          },
+          "high": {
+            "shown": 61,
+            "correct": 61
+          },
+          "cautious": {
+            "shown": 55,
+            "correct": 55
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 9,
+            "correct": 0
+          },
+          "high": {
+            "shown": 0,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V21",
+        "full": {
+          "n": 12,
+          "hits": 11,
+          "eligible": {
+            "shown": 11,
+            "correct": 10
+          },
+          "high": {
+            "shown": 9,
+            "correct": 8
+          },
+          "cautious": {
+            "shown": 9,
+            "correct": 8
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 122,
+          "eligible": {
+            "shown": 122,
+            "correct": 112
+          },
+          "high": {
+            "shown": 101,
+            "correct": 91
+          },
+          "cautious": {
+            "shown": 98,
+            "correct": 88
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 9,
+            "correct": 0
+          },
+          "high": {
+            "shown": 5,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 1,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V22",
+        "full": {
+          "n": 12,
+          "hits": 9,
+          "eligible": {
+            "shown": 12,
+            "correct": 9
+          },
+          "high": {
+            "shown": 8,
+            "correct": 6
+          },
+          "cautious": {
+            "shown": 6,
+            "correct": 4
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 101,
+          "eligible": {
+            "shown": 129,
+            "correct": 101
+          },
+          "high": {
+            "shown": 85,
+            "correct": 66
+          },
+          "cautious": {
+            "shown": 64,
+            "correct": 45
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 9,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V23",
+        "full": {
+          "n": 12,
+          "hits": 11,
+          "eligible": {
+            "shown": 10,
+            "correct": 10
+          },
+          "high": {
+            "shown": 7,
+            "correct": 7
+          },
+          "cautious": {
+            "shown": 5,
+            "correct": 5
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 121,
+          "eligible": {
+            "shown": 112,
+            "correct": 112
+          },
+          "high": {
+            "shown": 75,
+            "correct": 75
+          },
+          "cautious": {
+            "shown": 56,
+            "correct": 56
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 9,
+            "correct": 0
+          },
+          "high": {
+            "shown": 4,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 0,
+            "correct": 0
+          }
+        }
+      },
+      {
+        "id": "V24",
+        "full": {
+          "n": 12,
+          "hits": 12,
+          "eligible": {
+            "shown": 11,
+            "correct": 11
+          },
+          "high": {
+            "shown": 11,
+            "correct": 11
+          },
+          "cautious": {
+            "shown": 7,
+            "correct": 7
+          }
+        },
+        "present": {
+          "n": 132,
+          "hits": 131,
+          "eligible": {
+            "shown": 121,
+            "correct": 121
+          },
+          "high": {
+            "shown": 121,
+            "correct": 121
+          },
+          "cautious": {
+            "shown": 81,
+            "correct": 81
+          }
+        },
+        "missing": {
+          "n": 12,
+          "hits": 0,
+          "eligible": {
+            "shown": 8,
+            "correct": 0
+          },
+          "high": {
+            "shown": 6,
+            "correct": 0
+          },
+          "cautious": {
+            "shown": 3,
+            "correct": 0
+          }
+        }
+      }
+    ],
+    "averages": {
+      "k": 230,
+      "p90k": 207.3636363636,
+      "gap": {
+        "correct": 141.7272727273,
+        "other": 12.7272727273,
+        "missing": 75.5454545455
+      },
+      "first": {
+        "correct": 146.1818181818,
+        "other": 15.7272727273,
+        "missing": 68.0909090909
+      },
+      "learned": {
+        "correct": 149.6363636364,
+        "other": 15.8181818182,
+        "missing": 64.5454545455
+      },
+      "gate": {
+        "correct": 135.3636363636,
+        "other": 13,
+        "missing": 59
+      },
+      "control": {
+        "correct": 131.2727272727,
+        "other": 11.0909090909,
+        "missing": 65
+      }
+    },
+    "effect": 7.9090909091,
+    "interval": [
+      -0.6363636364,
+      16.5454545455
+    ],
+    "panels": [
+      {
+        "offset": 1,
+        "matched": {
+          "gap": {
+            "correct": 140,
+            "other": 16,
+            "missing": 74
+          },
+          "first": {
+            "correct": 145,
+            "other": 17,
+            "missing": 68
+          },
+          "learned": {
+            "correct": 147,
+            "other": 18,
+            "missing": 65
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 209,
+          "gate": {
+            "correct": 136,
+            "other": 14,
+            "missing": 59
+          },
+          "control": {
+            "correct": 131,
+            "other": 13,
+            "missing": 65
+          }
+        }
+      },
+      {
+        "offset": 2,
+        "matched": {
+          "gap": {
+            "correct": 142,
+            "other": 12,
+            "missing": 76
+          },
+          "first": {
+            "correct": 147,
+            "other": 14,
+            "missing": 69
+          },
+          "learned": {
+            "correct": 151,
+            "other": 13,
+            "missing": 66
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 207,
+          "gate": {
+            "correct": 136,
+            "other": 12,
+            "missing": 59
+          },
+          "control": {
+            "correct": 132,
+            "other": 11,
+            "missing": 64
+          }
+        }
+      },
+      {
+        "offset": 3,
+        "matched": {
+          "gap": {
+            "correct": 142,
+            "other": 11,
+            "missing": 77
+          },
+          "first": {
+            "correct": 144,
+            "other": 16,
+            "missing": 70
+          },
+          "learned": {
+            "correct": 148,
+            "other": 16,
+            "missing": 66
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 207,
+          "gate": {
+            "correct": 135,
+            "other": 13,
+            "missing": 59
+          },
+          "control": {
+            "correct": 130,
+            "other": 9,
+            "missing": 68
+          }
+        }
+      },
+      {
+        "offset": 4,
+        "matched": {
+          "gap": {
+            "correct": 142,
+            "other": 12,
+            "missing": 76
+          },
+          "first": {
+            "correct": 148,
+            "other": 16,
+            "missing": 66
+          },
+          "learned": {
+            "correct": 150,
+            "other": 17,
+            "missing": 63
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 211,
+          "gate": {
+            "correct": 138,
+            "other": 14,
+            "missing": 59
+          },
+          "control": {
+            "correct": 132,
+            "other": 11,
+            "missing": 68
+          }
+        }
+      },
+      {
+        "offset": 5,
+        "matched": {
+          "gap": {
+            "correct": 143,
+            "other": 13,
+            "missing": 74
+          },
+          "first": {
+            "correct": 146,
+            "other": 15,
+            "missing": 69
+          },
+          "learned": {
+            "correct": 151,
+            "other": 16,
+            "missing": 63
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 206,
+          "gate": {
+            "correct": 136,
+            "other": 11,
+            "missing": 59
+          },
+          "control": {
+            "correct": 132,
+            "other": 11,
+            "missing": 63
+          }
+        }
+      },
+      {
+        "offset": 6,
+        "matched": {
+          "gap": {
+            "correct": 142,
+            "other": 13,
+            "missing": 75
+          },
+          "first": {
+            "correct": 145,
+            "other": 17,
+            "missing": 68
+          },
+          "learned": {
+            "correct": 150,
+            "other": 16,
+            "missing": 64
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 206,
+          "gate": {
+            "correct": 134,
+            "other": 13,
+            "missing": 59
+          },
+          "control": {
+            "correct": 131,
+            "other": 11,
+            "missing": 64
+          }
+        }
+      },
+      {
+        "offset": 7,
+        "matched": {
+          "gap": {
+            "correct": 140,
+            "other": 12,
+            "missing": 78
+          },
+          "first": {
+            "correct": 147,
+            "other": 16,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 149,
+            "other": 14,
+            "missing": 67
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 205,
+          "gate": {
+            "correct": 134,
+            "other": 12,
+            "missing": 59
+          },
+          "control": {
+            "correct": 129,
+            "other": 10,
+            "missing": 66
+          }
+        }
+      },
+      {
+        "offset": 8,
+        "matched": {
+          "gap": {
+            "correct": 140,
+            "other": 13,
+            "missing": 77
+          },
+          "first": {
+            "correct": 149,
+            "other": 14,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 152,
+            "other": 15,
+            "missing": 63
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 207,
+          "gate": {
+            "correct": 136,
+            "other": 12,
+            "missing": 59
+          },
+          "control": {
+            "correct": 131,
+            "other": 11,
+            "missing": 65
+          }
+        }
+      },
+      {
+        "offset": 9,
+        "matched": {
+          "gap": {
+            "correct": 141,
+            "other": 11,
+            "missing": 78
+          },
+          "first": {
+            "correct": 146,
+            "other": 14,
+            "missing": 70
+          },
+          "learned": {
+            "correct": 150,
+            "other": 14,
+            "missing": 66
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 207,
+          "gate": {
+            "correct": 136,
+            "other": 12,
+            "missing": 59
+          },
+          "control": {
+            "correct": 131,
+            "other": 10,
+            "missing": 66
+          }
+        }
+      },
+      {
+        "offset": 10,
+        "matched": {
+          "gap": {
+            "correct": 142,
+            "other": 14,
+            "missing": 74
+          },
+          "first": {
+            "correct": 146,
+            "other": 16,
+            "missing": 68
+          },
+          "learned": {
+            "correct": 148,
+            "other": 18,
+            "missing": 64
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 208,
+          "gate": {
+            "correct": 135,
+            "other": 14,
+            "missing": 59
+          },
+          "control": {
+            "correct": 132,
+            "other": 13,
+            "missing": 63
+          }
+        }
+      },
+      {
+        "offset": 11,
+        "matched": {
+          "gap": {
+            "correct": 145,
+            "other": 13,
+            "missing": 72
+          },
+          "first": {
+            "correct": 145,
+            "other": 18,
+            "missing": 67
+          },
+          "learned": {
+            "correct": 150,
+            "other": 17,
+            "missing": 63
+          }
+        },
+        "k": 230,
+        "p90": {
+          "n": 208,
+          "gate": {
+            "correct": 133,
+            "other": 16,
+            "missing": 59
+          },
+          "control": {
+            "correct": 133,
+            "other": 12,
+            "missing": 63
+          }
+        }
+      }
+    ]
+  }
+}

@@ -177,3 +177,13 @@ node --test tests/alignment.cjs
 ## 6. 从一轮研究回到具体原文
 
 [四岗原稿](https://zhu-zhiyi.github.io/MathPath/?align=round)采用第 1 节的推导与复核原文，保留九句推导和六段核查文字。原始回答没有逐句关联编号。应用按与网页相同的格式导出这三个文字字段，默认允许重复引用同一句。编号、判断和手动操作的区别见[实现](../web/batch.js)。可通过[本机回放测试](../tests/round_bridge.py)用另一题核对从两种推演模式打开复核页、调整后保存、关闭并回到原始记录的过程。
+
+## 7. 从原题回到解析，从评语查找可能缺失的出处
+
+在[课堂案例](https://zhu-zhiyi.github.io/MathPath/?align=lesson)中，系统读取[秩与零度学习卡](../examples/rank_nullity_lessons.json)的题干和解析，打乱对应顺序。按文字逐条查找命中 5/6，整轮配对命中 6/6。用 `node evals/source_check/lessons.cjs` 可以核对所有 720 种分配。这里只演示同一方法如何在学习页面使用。
+
+在[删句实验](source_check/README.md)中，固定排序器和 24 个开发主题，用新生成的 24 个留出主题检验两种提示。[比较方案](https://github.com/Zhu-Zhiyi/MathPath/blob/200262d9b422a5ae2cb5bdfda08b156cf48ca890/evals/source_check/protocol.md)在生成新材料前保存。同样突出 230 条，按分差和按逻辑回归得分平均找对 141.73 与 149.64 条。按主题重抽样的 95% 差值区间为 [−0.64, 16.55] 条。
+
+单次查找使用固定阈值。删除原句后，仍被突出一句的查询从 208/288 降至 33/288。删去其他句时，正确提示从 2,187/3,168 降至 1,239/3,168，提示中正确的比例则从 83.0% 升至 92.7%。两种规则都可能混淆[最小值和最大值](https://zhu-zhiyi.github.io/MathPath/?align=source&item=V10-8&drop=1)。因此默认保留普通提示，允许在指向不确定时由用户开启谨慎提示。
+
+浏览器离线回放共 7,488 种输入，分别检查普通与谨慎提示。另用 1366、768、390、320 像素四种视口宽度检查学习卡答题、材料导出、两组主题切换、删句恢复、编号冲突与手动查找。桌面和网页的复核页使用同一份 HTML，Windows 程序与校验摘要可在[独立预发布页](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.17-nlp.1)获取。

@@ -1,3 +1,7 @@
 # Third-party assets are hash-verified and must keep their original bytes.
 static/vendor/katex/** -text
 browser-extension/mathpath-canvas/vendor/katex/** -text
+# Preserve the pinned notice and keep the offline reader byte-identical to Pages.
+packaging/licenses/proxy_tools-LICENSE.txt -text
+docs/index.html -text
+static/review.html -text

@@ -1,0 +1,75 @@
+<section id="course" hidden>
+  <div class="courseTop">
+    <div class="courseTabs" role="group" aria-label="选择定位案例">
+      <button id="openExercises" aria-pressed="true">习题与解析</button>
+      <button id="openOmission" aria-pressed="false">原句缺失</button>
+    </div>
+    <button id="tryOwn" class="linkbutton">用自己的材料查找 →</button>
+  </div>
+  <div id="exerciseView">
+    <h1 tabindex="-1" id="exerciseTitle">六条解析，各自属于哪道题？</h1>
+    <p class="lead">把秩与零度学习卡中的解析打乱，隐去题号。选一行，比较逐条查找与整轮配对。</p>
+    <div class="classGrid">
+      <div class="taskList">
+        <div class="exerciseHeading"><b>解析片段</b><span>逐条</span><span>整轮</span></div>
+        <div id="lessonList" role="group" aria-label="选择解析"></div>
+        <div class="lessonSummary">
+          <button id="revealLessons" aria-pressed="false" class="primary">对照原题</button>
+          <span id="lessonScore" role="status"></span>
+        </div>
+      </div>
+      <div class="lessonRead" id="lessonRead">
+        <div id="lessonFocus" class="overline"></div>
+        <p id="answerText"></p>
+        <div id="lessonCompare"></div>
+        <p id="connection"></p>
+        <div class="courseButtons">
+          <button id="practiceQuestion">回到原题练习</button><button id="exportExercises">下载无题号材料</button>
+        </div>
+      </div>
+    </div>
+    <div class="courseFoot"><span>取自应用内六张学习卡。每题恰有一条解析，打分时只使用文字。</span>
+      <a target="_blank" rel="noopener noreferrer" href="https://github.com/Zhu-Zhiyi/MathPath/blob/nlp-defense-2026/examples/rank_nullity_lessons.json">查看原始学习卡</a>
+    </div>
+    <dialog id="exerciseDialog" aria-labelledby="exercisePrompt">
+      <form method="dialog"><span id="exerciseNumber" class="overline"></span><button id="closeExercise" aria-label="关闭练习">关闭</button></form>
+      <p class="secondary" id="exerciseSetting"></p><h2 id="exercisePrompt"></h2>
+      <div id="exerciseChoices" role="group" aria-label="选择答案"></div>
+      <p id="exerciseResponse" role="status"></p>
+    </dialog>
+  </div>
+  <div id="omissionView" hidden>
+    <h1 tabindex="-1" id="omissionTitle">如果意见说的那句话已经删了呢？</h1>
+    <p class="lead">试着拿掉对应原句。两种规则使用同一份排序，只决定是否突出第一句。</p>
+    <div class="casePicker">
+      <label for="omissionTopic">主题</label><select id="omissionTopic"></select>
+      <label for="omissionItem">意见</label><select id="omissionItem"></select>
+    </div>
+    <div class="classGrid">
+      <div class="omissionQuery">
+        <div class="overline" id="omissionLabel"></div>
+        <p id="omissionText"></p>
+        <div class="referencePreview">
+          <b id="omissionSourceTitle"></b><p id="omissionSource"></p>
+        </div>
+        <button id="omitReference" class="primary" aria-pressed="false">拿掉原句</button>
+        <span id="candidateCount" class="caption"></span>
+      </div>
+      <div class="lessonRead">
+        <div id="omissionCandidate" class="overline"></div>
+        <p id="omissionFirst"></p>
+        <div class="policyLine"><span>普通提示</span><b id="standardAdvice"></b></div>
+        <div class="policyLine"><span>谨慎提示</span><b id="carefulAdvice"></b></div>
+        <p id="omissionExplain" role="status"></p>
+        <details id="omissionList"><summary>查看所有候选及排序</summary><ol id="omissionOptions"></ol></details>
+      </div>
+    </div>
+    <details class="courseReport">
+      <summary>这两种提示怎样比较？</summary>
+      <p>普通提示看第一句与第二句的分差和共有文字。谨慎提示还会看第一句本身的得分、覆盖了哪些字词和符号等。两种方法都不知道原句是否被拿掉。</p>
+      <p id="guardReport"></p>
+      <p id="guardMatched"></p>
+      <p>T 组的 24 个主题用于开发规则。V 组的 24 个主题仅用于检验。两组均可在上方选择。突出一句是阅读建议，无法据此确认出处或判定证明正误。<a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026/evals/source_check" target="_blank" rel="noopener noreferrer">复算实验</a></p>
+    </details>
+  </div>
+</section>

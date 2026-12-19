@@ -64,6 +64,25 @@
     page.dataset.studyPanel='map';const workspace=document.getElementById('workspace');if(workspace)workspace.before(studyTools);
     setView('start');
   }else{const a=node('a','新学习',nav);a.href='/';}
+  // Keep the current study or research session intact behind the local workbench.
+  const courseButton=action('原句复核',()=>{
+    let dialog=document.getElementById('course-dialog');
+    if(!dialog){
+      dialog=node('dialog',undefined,document.body);
+      dialog.id='course-dialog';dialog.setAttribute('aria-label','原句复核工作台');
+      const head=node('div',undefined,dialog);head.className='course-frame-head';
+      node('strong','原句复核',head);
+      node('small','在本机运行 · 退出应用前请保存个人材料',head);
+      const close=node('button','返回应用',head);
+      close.id='course-close';close.type='button';close.onclick=()=>dialog.close();
+      const frame=node('iframe',undefined,dialog);
+      frame.id='course-frame';frame.title='原句复核与学习练习';
+      frame.src='/static/review.html?align=lesson';
+      dialog.onclose=()=>courseButton.focus();
+    }
+    dialog.showModal();
+  });
+  courseButton.id='course-workbench';
   const notebook=node('a','我的笔记',nav);notebook.href='/notes/library';
   const searchButton=action('搜索',()=>openSearch());searchButton.id='desktop-search-button';
   if(research){
@@ -76,7 +95,7 @@
   }
   const bottom=node('div',undefined,sidebar);bottom.className='desktop-side-bottom';
   const preferences=node('button','设置',bottom);preferences.type='button';preferences.onclick=()=>window.MathPathAppearance?.open();
-  const badge=node('small','MathPath · v0.6.16',bottom);
+  const badge=node('small','MathPath · v0.6.17',bottom);
   if(header)header.classList.add('desktop-old-header');
   const lectures=document.querySelector('.lecture-library');if(lectures){const d=node('details',undefined,page);d.className='desktop-classroom-library';node('summary','我的课堂',d);d.append(lectures);page.prepend(d);}
   if(innerWidth<=600)collapse(true);
