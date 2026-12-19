@@ -1,0 +1,2590 @@
+{
+  "all": {
+    "n": 65,
+    "read": 139,
+    "selected": 65,
+    "ref": 64,
+    "bm25": 63,
+    "random": 22.774376,
+    "alert": 2,
+    "better": 1,
+    "worse": 0,
+    "same": 12
+  },
+  "omitted": {
+    "n": 11,
+    "read": 24,
+    "selected": 11,
+    "ref": 10,
+    "bm25": 10,
+    "random": 4.128968,
+    "alert": 2,
+    "better": 0,
+    "worse": 0,
+    "same": 3
+  },
+  "rows": [
+    {
+      "topic": "A2",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A2",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A2",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A2",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A2",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            8
+          ],
+          "refs": [
+            8
+          ],
+          "bm25": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A3",
+      "step": 1,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.5,
+      "routes": [
+        {
+          "route": "P",
+          "k": 2,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            2,
+            3
+          ],
+          "bm25": [
+            3,
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 4,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A3",
+      "step": 2,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.5,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4,
+            5
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 4,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A3",
+      "step": 3,
+      "explicit": false,
+      "warning": "brief",
+      "refs": true,
+      "bm25": true,
+      "random": 0.375,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 4,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A3",
+      "step": 4,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.5833333333333333,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 4,
+          "support": [
+            3,
+            4
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A3",
+      "step": 5,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.8611111111111112,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 2,
+          "n": 4,
+          "support": [
+            3,
+            4
+          ],
+          "refs": [
+            3,
+            4
+          ],
+          "bm25": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A4",
+      "step": 1,
+      "explicit": false,
+      "warning": null,
+      "refs": false,
+      "bm25": false,
+      "random": 0,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A4",
+      "step": 2,
+      "explicit": false,
+      "warning": "brief",
+      "refs": true,
+      "bm25": true,
+      "random": 0.16666666666666663,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A4",
+      "step": 3,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A4",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A4",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A5",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A5",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A5",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A5",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A5",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.27083333333333326,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 8,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A6",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            2
+          ],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A6",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A6",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A6",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "A6",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B1",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.23809523809523814,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            2
+          ],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 9,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B1",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.23809523809523814,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 9,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B1",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.23809523809523814,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 9,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B1",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.33333333333333337,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 9,
+          "support": [
+            6,
+            9
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B1",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.7023809523809523,
+      "routes": [
+        {
+          "route": "P",
+          "k": 2,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6,
+            7
+          ],
+          "bm25": [
+            6,
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 2,
+          "n": 9,
+          "support": [
+            7,
+            9,
+            10
+          ],
+          "refs": [
+            8,
+            9
+          ],
+          "bm25": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B2",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B2",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B2",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B2",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B2",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.3877551020408163,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            7,
+            8
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            8
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B3",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.3877551020408163,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3,
+            4
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B3",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B3",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B3",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B3",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.7732426303854876,
+      "routes": [
+        {
+          "route": "P",
+          "k": 2,
+          "n": 7,
+          "support": [
+            7,
+            8
+          ],
+          "refs": [
+            7,
+            8
+          ],
+          "bm25": [
+            7,
+            8
+          ]
+        },
+        {
+          "route": "X",
+          "k": 2,
+          "n": 7,
+          "support": [
+            7,
+            8
+          ],
+          "refs": [
+            7,
+            8
+          ],
+          "bm25": [
+            7,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B4",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B4",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B4",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B4",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.26530612244897966,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B4",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.4897959183673469,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            7,
+            8
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            7,
+            8
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B6",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            2
+          ],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B6",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B6",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B6",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "B6",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.30555555555555547,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C1",
+      "step": 1,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C1",
+      "step": 2,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C1",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C1",
+      "step": 4,
+      "explicit": false,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C1",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C2",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.5714285714285714,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 2,
+          "support": [
+            2
+          ],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C2",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.5714285714285714,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 2,
+          "support": [
+            2
+          ],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C2",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.5714285714285714,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 2,
+          "support": [
+            2
+          ],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C2",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.5714285714285714,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 7,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 2,
+          "support": [
+            2
+          ],
+          "refs": [
+            2
+          ],
+          "bm25": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C2",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 1,
+      "routes": [
+        {
+          "route": "P",
+          "k": 2,
+          "n": 7,
+          "support": [
+            7,
+            8
+          ],
+          "refs": [
+            7,
+            8
+          ],
+          "bm25": [
+            7,
+            8
+          ]
+        },
+        {
+          "route": "X",
+          "k": 2,
+          "n": 2,
+          "support": [
+            2,
+            3
+          ],
+          "refs": [
+            2,
+            3
+          ],
+          "bm25": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C4",
+      "step": 1,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            3
+          ],
+          "refs": [
+            3
+          ],
+          "bm25": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C4",
+      "step": 2,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            4
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C4",
+      "step": 3,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": false,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            4
+          ],
+          "refs": [
+            4
+          ],
+          "bm25": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C4",
+      "step": 4,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.2857142857142857,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            6
+          ],
+          "refs": [
+            6
+          ],
+          "bm25": [
+            6
+          ]
+        },
+        {
+          "route": "X",
+          "k": 1,
+          "n": 7,
+          "support": [
+            5
+          ],
+          "refs": [
+            5
+          ],
+          "bm25": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "C4",
+      "step": 5,
+      "explicit": true,
+      "warning": null,
+      "refs": true,
+      "bm25": true,
+      "random": 0.6031746031746033,
+      "routes": [
+        {
+          "route": "P",
+          "k": 1,
+          "n": 6,
+          "support": [
+            7
+          ],
+          "refs": [
+            7
+          ],
+          "bm25": [
+            7
+          ]
+        },
+        {
+          "route": "X",
+          "k": 2,
+          "n": 7,
+          "support": [
+            6,
+            7
+          ],
+          "refs": [
+            6,
+            7
+          ],
+          "bm25": [
+            6,
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12687 @@
+{
+  "overall": {
+    "n": 486,
+    "offered": 470,
+    "methods": {
+      "base": {
+        "first": 385,
+        "top2": 436
+      },
+      "bm25": {
+        "first": 401,
+        "top2": 441
+      },
+      "trained": {
+        "first": 404,
+        "top2": 447
+      },
+      "deployed": {
+        "first": 400,
+        "top2": 446
+      }
+    }
+  },
+  "one": {
+    "n": 285,
+    "offered": 276,
+    "methods": {
+      "base": {
+        "first": 211,
+        "top2": 246
+      },
+      "bm25": {
+        "first": 221,
+        "top2": 251
+      },
+      "trained": {
+        "first": 224,
+        "top2": 255
+      },
+      "deployed": {
+        "first": 222,
+        "top2": 254
+      }
+    }
+  },
+  "many": {
+    "n": 201,
+    "offered": 194,
+    "methods": {
+      "base": {
+        "first": 174,
+        "top2": 190
+      },
+      "bm25": {
+        "first": 180,
+        "top2": 190
+      },
+      "trained": {
+        "first": 180,
+        "top2": 192
+      },
+      "deployed": {
+        "first": 178,
+        "top2": 192
+      }
+    }
+  },
+  "relativeBM25": {
+    "n": 486,
+    "plus": 9,
+    "minus": 10,
+    "net": -1,
+    "rate": -0.00205761,
+    "better": 7,
+    "equal": 5,
+    "worse": 6,
+    "interval": [
+      -0.01996008,
+      0.01508621
+    ],
+    "omitOne": [
+      -0.00441501,
+      0.00218341
+    ],
+    "byTopic": {
+      "A1": [
+        29,
+        -1
+      ],
+      "A2": [
+        31,
+        1
+      ],
+      "A3": [
+        27,
+        -1
+      ],
+      "A4": [
+        28,
+        -1
+      ],
+      "A5": [
+        22,
+        1
+      ],
+      "A6": [
+        25,
+        1
+      ],
+      "B1": [
+        25,
+        1
+      ],
+      "B2": [
+        30,
+        0
+      ],
+      "B3": [
+        33,
+        1
+      ],
+      "B4": [
+        26,
+        -1
+      ],
+      "B5": [
+        26,
+        1
+      ],
+      "B6": [
+        28,
+        -2
+      ],
+      "C1": [
+        31,
+        0
+      ],
+      "C2": [
+        20,
+        0
+      ],
+      "C3": [
+        27,
+        0
+      ],
+      "C4": [
+        23,
+        1
+      ],
+      "C5": [
+        28,
+        -2
+      ],
+      "C6": [
+        27,
+        0
+      ]
+    }
+  },
+  "relativeTrained": {
+    "n": 486,
+    "plus": 3,
+    "minus": 7,
+    "net": -4,
+    "rate": -0.00823045,
+    "better": 2,
+    "equal": 11,
+    "worse": 5,
+    "interval": [
+      -0.02024291,
+      0.00414938
+    ],
+    "omitOne": [
+      -0.01084599,
+      -0.00436681
+    ],
+    "byTopic": {
+      "A1": [
+        29,
+        -1
+      ],
+      "A2": [
+        31,
+        -1
+      ],
+      "A3": [
+        27,
+        0
+      ],
+      "A4": [
+        28,
+        0
+      ],
+      "A5": [
+        22,
+        0
+      ],
+      "A6": [
+        25,
+        1
+      ],
+      "B1": [
+        25,
+        1
+      ],
+      "B2": [
+        30,
+        0
+      ],
+      "B3": [
+        33,
+        0
+      ],
+      "B4": [
+        26,
+        -1
+      ],
+      "B5": [
+        26,
+        0
+      ],
+      "B6": [
+        28,
+        -1
+      ],
+      "C1": [
+        31,
+        0
+      ],
+      "C2": [
+        20,
+        0
+      ],
+      "C3": [
+        27,
+        0
+      ],
+      "C4": [
+        23,
+        0
+      ],
+      "C5": [
+        28,
+        -2
+      ],
+      "C6": [
+        27,
+        0
+      ]
+    }
+  },
+  "relativeBase": {
+    "n": 486,
+    "plus": 19,
+    "minus": 4,
+    "net": 15,
+    "rate": 0.0308642,
+    "better": 10,
+    "equal": 6,
+    "worse": 2,
+    "interval": [
+      0.01183432,
+      0.0533049
+    ],
+    "omitOne": [
+      0.02575107,
+      0.03501094
+    ],
+    "byTopic": {
+      "A1": [
+        29,
+        -1
+      ],
+      "A2": [
+        31,
+        1
+      ],
+      "A3": [
+        27,
+        0
+      ],
+      "A4": [
+        28,
+        1
+      ],
+      "A5": [
+        22,
+        0
+      ],
+      "A6": [
+        25,
+        2
+      ],
+      "B1": [
+        25,
+        1
+      ],
+      "B2": [
+        30,
+        0
+      ],
+      "B3": [
+        33,
+        1
+      ],
+      "B4": [
+        26,
+        0
+      ],
+      "B5": [
+        26,
+        1
+      ],
+      "B6": [
+        28,
+        0
+      ],
+      "C1": [
+        31,
+        0
+      ],
+      "C2": [
+        20,
+        3
+      ],
+      "C3": [
+        27,
+        2
+      ],
+      "C4": [
+        23,
+        3
+      ],
+      "C5": [
+        28,
+        -1
+      ],
+      "C6": [
+        27,
+        2
+      ]
+    }
+  },
+  "rows": [
+    {
+      "topic": "A1",
+      "id": "A1rd-2",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rd-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rd-4",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rd-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rd-6",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-2",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        4
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        5
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-4",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        7
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-5",
+      "arm": "trace",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-6",
+      "arm": "trace",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-7",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-8",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1rb-9",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        5
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-2",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-3",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-4",
+      "arm": "old",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-7",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1vd-9",
+      "arm": "old",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-2",
+      "arm": "trace",
+      "target": [
+        6,
+        13
+      ],
+      "show": true,
+      "base": [
+        6,
+        13
+      ],
+      "bm25": [
+        13,
+        6
+      ],
+      "trained": [
+        13,
+        6
+      ],
+      "deployed": [
+        13,
+        6
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-3",
+      "arm": "trace",
+      "target": [
+        3,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        7
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-4",
+      "arm": "trace",
+      "target": [
+        7,
+        8,
+        10,
+        12
+      ],
+      "show": true,
+      "base": [
+        8,
+        10
+      ],
+      "bm25": [
+        8,
+        12
+      ],
+      "trained": [
+        8,
+        10
+      ],
+      "deployed": [
+        8,
+        10
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-6",
+      "arm": "trace",
+      "target": [
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        7
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-7",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        10
+      ],
+      "bm25": [
+        7,
+        8
+      ],
+      "trained": [
+        7,
+        10
+      ],
+      "deployed": [
+        10,
+        7
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-8",
+      "arm": "trace",
+      "target": [
+        7,
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        7
+      ],
+      "bm25": [
+        8,
+        7
+      ],
+      "trained": [
+        8,
+        7
+      ],
+      "deployed": [
+        8,
+        7
+      ]
+    },
+    {
+      "topic": "A1",
+      "id": "A1va-9",
+      "arm": "trace",
+      "target": [
+        10,
+        12
+      ],
+      "show": true,
+      "base": [
+        10,
+        6
+      ],
+      "bm25": [
+        10,
+        12
+      ],
+      "trained": [
+        10,
+        12
+      ],
+      "deployed": [
+        10,
+        6
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-2",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-3",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-4",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-5",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-7",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2ra-9",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-3",
+      "arm": "trace",
+      "target": [
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-4",
+      "arm": "trace",
+      "target": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-5",
+      "arm": "trace",
+      "target": [
+        4,
+        6
+      ],
+      "show": true,
+      "base": [
+        3,
+        6
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        3
+      ],
+      "deployed": [
+        6,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-6",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        7
+      ],
+      "bm25": [
+        7,
+        3
+      ],
+      "trained": [
+        3,
+        7
+      ],
+      "deployed": [
+        3,
+        7
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-7",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-8",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-9",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2re-10",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vd-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vd-3",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vd-4",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vd-5",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vd-6",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vd-7",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vd-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-2",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        3,
+        7
+      ],
+      "bm25": [
+        7,
+        3
+      ],
+      "trained": [
+        7,
+        3
+      ],
+      "deployed": [
+        3,
+        7
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-4",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        6
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        6
+      ],
+      "deployed": [
+        2,
+        6
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-5",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-6",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-7",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-8",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "A2",
+      "id": "A2vc-9",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3re-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3re-4",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3re-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3re-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3re-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3re-8",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3re-9",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-2",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        5
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        3,
+        6
+      ],
+      "bm25": [
+        3,
+        6
+      ],
+      "trained": [
+        3,
+        6
+      ],
+      "deployed": [
+        3,
+        6
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-5",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        6
+      ],
+      "bm25": [
+        2,
+        6
+      ],
+      "trained": [
+        2,
+        6
+      ],
+      "deployed": [
+        2,
+        6
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-6",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        6
+      ],
+      "bm25": [
+        3,
+        6
+      ],
+      "trained": [
+        3,
+        6
+      ],
+      "deployed": [
+        3,
+        6
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-7",
+      "arm": "trace",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        6,
+        3
+      ],
+      "bm25": [
+        6,
+        3
+      ],
+      "trained": [
+        6,
+        3
+      ],
+      "deployed": [
+        6,
+        3
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-8",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        4,
+        6
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-9",
+      "arm": "trace",
+      "target": [
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        5
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3rd-10",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        5
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vb-2",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vb-3",
+      "arm": "old",
+      "target": [
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        5,
+        6
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vb-4",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        6
+      ],
+      "trained": [
+        2,
+        6
+      ],
+      "deployed": [
+        2,
+        6
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vb-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        6,
+        2
+      ],
+      "bm25": [
+        6,
+        2
+      ],
+      "trained": [
+        6,
+        2
+      ],
+      "deployed": [
+        6,
+        2
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vb-6",
+      "arm": "old",
+      "target": [
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        5,
+        2
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        2
+      ],
+      "deployed": [
+        5,
+        2
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vb-7",
+      "arm": "old",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        2
+      ],
+      "bm25": [
+        6,
+        2
+      ],
+      "trained": [
+        6,
+        2
+      ],
+      "deployed": [
+        6,
+        2
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vc-2",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        9,
+        3
+      ],
+      "bm25": [
+        3,
+        9
+      ],
+      "trained": [
+        9,
+        3
+      ],
+      "deployed": [
+        9,
+        2
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vc-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12
+      ],
+      "show": true,
+      "base": [
+        2,
+        12
+      ],
+      "bm25": [
+        12,
+        2
+      ],
+      "trained": [
+        2,
+        12
+      ],
+      "deployed": [
+        2,
+        12
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vc-4",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vc-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        9
+      ],
+      "bm25": [
+        3,
+        11
+      ],
+      "trained": [
+        3,
+        11
+      ],
+      "deployed": [
+        3,
+        9
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vc-6",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "A3",
+      "id": "A3vc-7",
+      "arm": "trace",
+      "target": [
+        5,
+        7,
+        9,
+        11
+      ],
+      "show": true,
+      "base": [
+        9,
+        11
+      ],
+      "bm25": [
+        9,
+        11
+      ],
+      "trained": [
+        9,
+        11
+      ],
+      "deployed": [
+        9,
+        11
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rc-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rc-3",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rc-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rc-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rc-7",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rc-8",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rc-9",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rb-2",
+      "arm": "trace",
+      "target": [
+        2,
+        7,
+        8
+      ],
+      "show": true,
+      "base": [
+        2,
+        8
+      ],
+      "bm25": [
+        8,
+        2
+      ],
+      "trained": [
+        2,
+        8
+      ],
+      "deployed": [
+        2,
+        8
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rb-3",
+      "arm": "trace",
+      "target": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        6
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rb-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        7
+      ],
+      "bm25": [
+        3,
+        7
+      ],
+      "trained": [
+        3,
+        7
+      ],
+      "deployed": [
+        3,
+        7
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rb-6",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        7
+      ],
+      "bm25": [
+        4,
+        7
+      ],
+      "trained": [
+        4,
+        7
+      ],
+      "deployed": [
+        4,
+        7
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rb-7",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rb-8",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4rb-9",
+      "arm": "trace",
+      "target": [
+        2,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        2
+      ],
+      "bm25": [
+        7,
+        2
+      ],
+      "trained": [
+        7,
+        2
+      ],
+      "deployed": [
+        7,
+        2
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4va-3",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4va-4",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4va-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4va-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4va-7",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4va-8",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-2",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        2
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-3",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        9
+      ],
+      "trained": [
+        6,
+        9
+      ],
+      "deployed": [
+        6,
+        9
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-4",
+      "arm": "trace",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-5",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-6",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-7",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-8",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "A4",
+      "id": "A4vc-9",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        3
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5rd-3",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5rd-4",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5rd-5",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5ra-3",
+      "arm": "trace",
+      "target": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        3
+      ],
+      "bm25": [
+        3,
+        6
+      ],
+      "trained": [
+        6,
+        3
+      ],
+      "deployed": [
+        6,
+        3
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5ra-4",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5ra-5",
+      "arm": "trace",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5ra-6",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5ra-7",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        2
+      ],
+      "bm25": [
+        6,
+        2
+      ],
+      "trained": [
+        6,
+        2
+      ],
+      "deployed": [
+        6,
+        2
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5ra-8",
+      "arm": "trace",
+      "target": [
+        3,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        3
+      ],
+      "bm25": [
+        6,
+        3
+      ],
+      "trained": [
+        6,
+        3
+      ],
+      "deployed": [
+        6,
+        3
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-3",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-4",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-7",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-8",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-9",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vc-10",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vd-2",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        2
+      ],
+      "bm25": [
+        7,
+        3
+      ],
+      "trained": [
+        7,
+        3
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vd-3",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        2
+      ],
+      "bm25": [
+        7,
+        2
+      ],
+      "trained": [
+        7,
+        2
+      ],
+      "deployed": [
+        7,
+        2
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vd-4",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        2
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        4
+      ],
+      "deployed": [
+        7,
+        4
+      ]
+    },
+    {
+      "topic": "A5",
+      "id": "A5vd-5",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        3
+      ],
+      "bm25": [
+        7,
+        2
+      ],
+      "trained": [
+        7,
+        3
+      ],
+      "deployed": [
+        7,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6rd-3",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        3,
+        7
+      ],
+      "bm25": [
+        3,
+        7
+      ],
+      "trained": [
+        3,
+        7
+      ],
+      "deployed": [
+        3,
+        7
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6rd-4",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6rd-5",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6rd-6",
+      "arm": "old",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        6
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6rd-7",
+      "arm": "old",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6rd-8",
+      "arm": "old",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6re-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6re-4",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6re-5",
+      "arm": "trace",
+      "target": [
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        5
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6re-6",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6re-7",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6vd-3",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6vd-4",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6vd-5",
+      "arm": "old",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6vd-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6vd-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6vd-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6vd-9",
+      "arm": "old",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6va-3",
+      "arm": "trace",
+      "target": [
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6va-4",
+      "arm": "trace",
+      "target": [
+        4,
+        5,
+        7,
+        9,
+        11
+      ],
+      "show": true,
+      "base": [
+        12,
+        6
+      ],
+      "bm25": [
+        12,
+        5
+      ],
+      "trained": [
+        12,
+        5
+      ],
+      "deployed": [
+        12,
+        4
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6va-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6va-6",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6va-7",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6va-8",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        3
+      ],
+      "bm25": [
+        7,
+        3
+      ],
+      "trained": [
+        7,
+        9
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "A6",
+      "id": "A6va-9",
+      "arm": "trace",
+      "target": [
+        9,
+        11
+      ],
+      "show": true,
+      "base": [
+        9,
+        11
+      ],
+      "bm25": [
+        9,
+        11
+      ],
+      "trained": [
+        9,
+        11
+      ],
+      "deployed": [
+        9,
+        11
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1rb-3",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1rb-4",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1rb-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1rb-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1rb-7",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1rb-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1rb-9",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1re-2",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1re-3",
+      "arm": "trace",
+      "target": [
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        5,
+        6
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1re-4",
+      "arm": "trace",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1re-5",
+      "arm": "trace",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1re-6",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1re-7",
+      "arm": "trace",
+      "target": [
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        5,
+        6
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        6
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vd-2",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vd-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vd-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vd-6",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vd-7",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vd-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vc-2",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vc-3",
+      "arm": "trace",
+      "target": [
+        2,
+        5,
+        6,
+        8,
+        10
+      ],
+      "show": true,
+      "base": [
+        2,
+        9
+      ],
+      "bm25": [
+        5,
+        10
+      ],
+      "trained": [
+        5,
+        10
+      ],
+      "deployed": [
+        5,
+        2
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vc-4",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vc-5",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vc-6",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        8
+      ],
+      "bm25": [
+        6,
+        3
+      ],
+      "trained": [
+        6,
+        8
+      ],
+      "deployed": [
+        6,
+        8
+      ]
+    },
+    {
+      "topic": "B1",
+      "id": "B1vc-7",
+      "arm": "trace",
+      "target": [
+        8,
+        10
+      ],
+      "show": true,
+      "base": [
+        10,
+        8
+      ],
+      "bm25": [
+        10,
+        8
+      ],
+      "trained": [
+        10,
+        8
+      ],
+      "deployed": [
+        10,
+        8
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-2",
+      "arm": "old",
+      "target": [
+        2,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        2,
+        5
+      ],
+      "bm25": [
+        2,
+        5
+      ],
+      "trained": [
+        2,
+        5
+      ],
+      "deployed": [
+        2,
+        5
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-4",
+      "arm": "old",
+      "target": [
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-6",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-8",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-9",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-10",
+      "arm": "old",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        2
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2rb-11",
+      "arm": "old",
+      "target": [
+        2,
+        5
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2ra-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        4,
+        6
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        4,
+        6
+      ],
+      "deployed": [
+        4,
+        6
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2ra-4",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        1
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2ra-5",
+      "arm": "trace",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2ra-6",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2ra-7",
+      "arm": "trace",
+      "target": [
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        4,
+        6
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        6
+      ],
+      "deployed": [
+        4,
+        6
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2ra-8",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2ra-9",
+      "arm": "trace",
+      "target": [
+        1,
+        6
+      ],
+      "show": true,
+      "base": [
+        4,
+        6
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        4,
+        6
+      ],
+      "deployed": [
+        4,
+        6
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vd-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vd-3",
+      "arm": "old",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vd-4",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        2
+      ],
+      "bm25": [
+        5,
+        2
+      ],
+      "trained": [
+        5,
+        2
+      ],
+      "deployed": [
+        5,
+        2
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vd-5",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vd-6",
+      "arm": "old",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-2",
+      "arm": "trace",
+      "target": [
+        5,
+        7,
+        8,
+        9
+      ],
+      "show": true,
+      "base": [
+        5,
+        9
+      ],
+      "bm25": [
+        9,
+        5
+      ],
+      "trained": [
+        9,
+        5
+      ],
+      "deployed": [
+        9,
+        5
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        6
+      ],
+      "bm25": [
+        8,
+        6
+      ],
+      "trained": [
+        8,
+        6
+      ],
+      "deployed": [
+        8,
+        6
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-5",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        6
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        6
+      ],
+      "deployed": [
+        2,
+        6
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-6",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        6
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        6
+      ],
+      "deployed": [
+        3,
+        6
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-7",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        6
+      ],
+      "bm25": [
+        4,
+        6
+      ],
+      "trained": [
+        4,
+        6
+      ],
+      "deployed": [
+        4,
+        6
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-8",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        8
+      ],
+      "bm25": [
+        6,
+        8
+      ],
+      "trained": [
+        6,
+        8
+      ],
+      "deployed": [
+        6,
+        8
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-9",
+      "arm": "trace",
+      "target": [
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        5,
+        8
+      ],
+      "bm25": [
+        5,
+        8
+      ],
+      "trained": [
+        5,
+        8
+      ],
+      "deployed": [
+        5,
+        8
+      ]
+    },
+    {
+      "topic": "B2",
+      "id": "B2vc-10",
+      "arm": "trace",
+      "target": [
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        6
+      ],
+      "bm25": [
+        8,
+        6
+      ],
+      "trained": [
+        8,
+        6
+      ],
+      "deployed": [
+        8,
+        9
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-4",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-8",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-9",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3re-10",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3rd-3",
+      "arm": "trace",
+      "target": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        6,
+        3
+      ],
+      "trained": [
+        6,
+        3
+      ],
+      "deployed": [
+        3,
+        6
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3rd-4",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3rd-5",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3rd-6",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3rd-7",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        5
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3rd-8",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3rd-9",
+      "arm": "trace",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-2",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-3",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-4",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-5",
+      "arm": "old",
+      "target": [
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-6",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-7",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        2,
+        5
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-8",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-9",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-10",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3vc-11",
+      "arm": "old",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-2",
+      "arm": "trace",
+      "target": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        7
+      ],
+      "bm25": [
+        8,
+        7
+      ],
+      "trained": [
+        8,
+        7
+      ],
+      "deployed": [
+        8,
+        10
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-3",
+      "arm": "trace",
+      "target": [
+        6,
+        8,
+        13
+      ],
+      "show": true,
+      "base": [
+        6,
+        13
+      ],
+      "bm25": [
+        13,
+        10
+      ],
+      "trained": [
+        13,
+        6
+      ],
+      "deployed": [
+        13,
+        6
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-4",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        8
+      ],
+      "bm25": [
+        3,
+        8
+      ],
+      "trained": [
+        3,
+        8
+      ],
+      "deployed": [
+        3,
+        8
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-5",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        8
+      ],
+      "bm25": [
+        5,
+        7
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-6",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        8
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        8
+      ],
+      "deployed": [
+        7,
+        8
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-7",
+      "arm": "trace",
+      "target": [
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        3
+      ],
+      "bm25": [
+        8,
+        3
+      ],
+      "trained": [
+        8,
+        3
+      ],
+      "deployed": [
+        8,
+        3
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-8",
+      "arm": "trace",
+      "target": [
+        10
+      ],
+      "show": true,
+      "base": [
+        10,
+        4
+      ],
+      "bm25": [
+        10,
+        12
+      ],
+      "trained": [
+        10,
+        2
+      ],
+      "deployed": [
+        10,
+        2
+      ]
+    },
+    {
+      "topic": "B3",
+      "id": "B3va-9",
+      "arm": "trace",
+      "target": [
+        12
+      ],
+      "show": true,
+      "base": [
+        12,
+        8
+      ],
+      "bm25": [
+        12,
+        7
+      ],
+      "trained": [
+        12,
+        8
+      ],
+      "deployed": [
+        12,
+        8
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4ra-3",
+      "arm": "old",
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        1
+      ],
+      "bm25": [
+        2,
+        1
+      ],
+      "trained": [
+        2,
+        1
+      ],
+      "deployed": [
+        2,
+        1
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4ra-4",
+      "arm": "old",
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4ra-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4rd-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        4,
+        7
+      ],
+      "bm25": [
+        4,
+        7
+      ],
+      "trained": [
+        4,
+        7
+      ],
+      "deployed": [
+        4,
+        7
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4rd-4",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4rd-5",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4rd-6",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4rd-7",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4rd-8",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4rd-9",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        7,
+        3
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vb-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vb-3",
+      "arm": "old",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        7
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vb-4",
+      "arm": "old",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vb-5",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        7
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "B4",
+      "id": "B4vb-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vb-7",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        6
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vb-8",
+      "arm": "old",
+      "target": [
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        5,
+        6
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        6
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-3",
+      "arm": "trace",
+      "target": [
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-4",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        12,
+        4
+      ],
+      "bm25": [
+        12,
+        7
+      ],
+      "trained": [
+        12,
+        7
+      ],
+      "deployed": [
+        12,
+        6
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-5",
+      "arm": "trace",
+      "target": [
+        9,
+        11
+      ],
+      "show": true,
+      "base": [
+        10,
+        8
+      ],
+      "bm25": [
+        10,
+        8
+      ],
+      "trained": [
+        10,
+        8
+      ],
+      "deployed": [
+        10,
+        8
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-6",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-7",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-8",
+      "arm": "trace",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-9",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        12
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-10",
+      "arm": "trace",
+      "target": [
+        9,
+        11
+      ],
+      "show": true,
+      "base": [
+        9,
+        7
+      ],
+      "bm25": [
+        9,
+        7
+      ],
+      "trained": [
+        9,
+        7
+      ],
+      "deployed": [
+        9,
+        7
+      ]
+    },
+    {
+      "topic": "B4",
+      "id": "B4vd-11",
+      "arm": "trace",
+      "target": [
+        11
+      ],
+      "show": true,
+      "base": [
+        5,
+        9
+      ],
+      "bm25": [
+        5,
+        9
+      ],
+      "trained": [
+        5,
+        9
+      ],
+      "deployed": [
+        5,
+        9
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5re-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5re-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5re-6",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5re-7",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5re-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5re-9",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5re-10",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5ra-2",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5ra-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        3
+      ],
+      "bm25": [
+        6,
+        3
+      ],
+      "trained": [
+        6,
+        3
+      ],
+      "deployed": [
+        6,
+        3
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5ra-4",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        5
+      ],
+      "bm25": [
+        2,
+        5
+      ],
+      "trained": [
+        2,
+        5
+      ],
+      "deployed": [
+        2,
+        5
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5ra-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5ra-6",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5ra-7",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        6
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        6
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5ra-8",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        2
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-2",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        2
+      ],
+      "bm25": [
+        5,
+        2
+      ],
+      "trained": [
+        2,
+        5
+      ],
+      "deployed": [
+        5,
+        2
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-4",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-7",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-8",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vc-9",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vb-2",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        7
+      ],
+      "bm25": [
+        8,
+        7
+      ],
+      "trained": [
+        8,
+        7
+      ],
+      "deployed": [
+        8,
+        7
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vb-3",
+      "arm": "trace",
+      "target": [
+        7,
+        9
+      ],
+      "show": true,
+      "base": [
+        7,
+        9
+      ],
+      "bm25": [
+        7,
+        9
+      ],
+      "trained": [
+        7,
+        9
+      ],
+      "deployed": [
+        7,
+        9
+      ]
+    },
+    {
+      "topic": "B5",
+      "id": "B5vb-4",
+      "arm": "trace",
+      "target": [
+        8,
+        9
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "B5",
+      "id": "B5vb-5",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        2
+      ],
+      "trained": [
+        5,
+        2
+      ],
+      "deployed": [
+        5,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-3",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-4",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-5",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-7",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-8",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-9",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-10",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6rb-11",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6re-3",
+      "arm": "trace",
+      "target": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        4
+      ],
+      "bm25": [
+        7,
+        4
+      ],
+      "trained": [
+        7,
+        4
+      ],
+      "deployed": [
+        3,
+        7
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6re-4",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "B6",
+      "id": "B6re-5",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        3,
+        6
+      ],
+      "bm25": [
+        3,
+        6
+      ],
+      "trained": [
+        3,
+        6
+      ],
+      "deployed": [
+        3,
+        6
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6re-6",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        3
+      ],
+      "bm25": [
+        7,
+        4
+      ],
+      "trained": [
+        7,
+        3
+      ],
+      "deployed": [
+        7,
+        3
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6re-7",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-2",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-3",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-4",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-8",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vb-9",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "B6",
+      "id": "B6vd-2",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        1
+      ],
+      "bm25": [
+        3,
+        1
+      ],
+      "trained": [
+        3,
+        1
+      ],
+      "deployed": [
+        1,
+        3
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vd-3",
+      "arm": "trace",
+      "target": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        12
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vd-4",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        7
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vd-5",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        11
+      ],
+      "bm25": [
+        5,
+        11
+      ],
+      "trained": [
+        5,
+        11
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vd-6",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        2
+      ],
+      "bm25": [
+        7,
+        9
+      ],
+      "trained": [
+        7,
+        9
+      ],
+      "deployed": [
+        7,
+        9
+      ]
+    },
+    {
+      "topic": "B6",
+      "id": "B6vd-7",
+      "arm": "trace",
+      "target": [
+        7,
+        9,
+        11
+      ],
+      "show": true,
+      "base": [
+        11,
+        9
+      ],
+      "bm25": [
+        11,
+        9
+      ],
+      "trained": [
+        11,
+        9
+      ],
+      "deployed": [
+        11,
+        9
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-3",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-4",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-8",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rc-9",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-3",
+      "arm": "trace",
+      "target": [
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-4",
+      "arm": "trace",
+      "target": [
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        5,
+        6
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        6
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-5",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-6",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        6
+      ],
+      "bm25": [
+        2,
+        6
+      ],
+      "trained": [
+        2,
+        6
+      ],
+      "deployed": [
+        2,
+        6
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-7",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-8",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-9",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1rb-10",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        2
+      ],
+      "bm25": [
+        6,
+        2
+      ],
+      "trained": [
+        6,
+        2
+      ],
+      "deployed": [
+        6,
+        2
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1vb-3",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1vb-4",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        7
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1vb-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1vb-6",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1vb-7",
+      "arm": "old",
+      "target": [
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1vb-8",
+      "arm": "old",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1vb-9",
+      "arm": "old",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-3",
+      "arm": "trace",
+      "target": [
+        3,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        5
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-4",
+      "arm": "trace",
+      "target": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "show": true,
+      "base": [
+        10,
+        7
+      ],
+      "bm25": [
+        10,
+        7
+      ],
+      "trained": [
+        10,
+        7
+      ],
+      "deployed": [
+        10,
+        7
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        12
+      ],
+      "bm25": [
+        3,
+        12
+      ],
+      "trained": [
+        3,
+        8
+      ],
+      "deployed": [
+        3,
+        8
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-6",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        7
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-7",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        5
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-8",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        10
+      ],
+      "bm25": [
+        7,
+        10
+      ],
+      "trained": [
+        7,
+        10
+      ],
+      "deployed": [
+        7,
+        10
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-9",
+      "arm": "trace",
+      "target": [
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        10
+      ],
+      "bm25": [
+        8,
+        10
+      ],
+      "trained": [
+        8,
+        10
+      ],
+      "deployed": [
+        8,
+        10
+      ]
+    },
+    {
+      "topic": "C1",
+      "id": "C1va-10",
+      "arm": "trace",
+      "target": [
+        10
+      ],
+      "show": true,
+      "base": [
+        10,
+        8
+      ],
+      "bm25": [
+        10,
+        8
+      ],
+      "trained": [
+        10,
+        8
+      ],
+      "deployed": [
+        10,
+        8
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-2",
+      "arm": "old",
+      "target": [
+        1,
+        3
+      ],
+      "show": true,
+      "base": [
+        1,
+        3
+      ],
+      "bm25": [
+        3,
+        1
+      ],
+      "trained": [
+        1,
+        3
+      ],
+      "deployed": [
+        1,
+        3
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-3",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        1
+      ],
+      "bm25": [
+        3,
+        1
+      ],
+      "trained": [
+        3,
+        1
+      ],
+      "deployed": [
+        3,
+        1
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-7",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-8",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        1,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        2,
+        1
+      ],
+      "deployed": [
+        2,
+        1
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-9",
+      "arm": "old",
+      "target": [
+        1,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        1
+      ],
+      "bm25": [
+        3,
+        1
+      ],
+      "trained": [
+        3,
+        1
+      ],
+      "deployed": [
+        3,
+        1
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2rc-10",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        1,
+        3
+      ],
+      "bm25": [
+        3,
+        1
+      ],
+      "trained": [
+        3,
+        1
+      ],
+      "deployed": [
+        3,
+        1
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2re-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        4,
+        6
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2re-4",
+      "arm": "trace",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        6
+      ],
+      "bm25": [
+        4,
+        6
+      ],
+      "trained": [
+        4,
+        6
+      ],
+      "deployed": [
+        4,
+        6
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2re-5",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2re-6",
+      "arm": "trace",
+      "target": [
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        2,
+        5
+      ],
+      "bm25": [
+        2,
+        5
+      ],
+      "trained": [
+        2,
+        5
+      ],
+      "deployed": [
+        2,
+        5
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2vc-2",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2vc-3",
+      "arm": "old",
+      "target": [
+        5,
+        6,
+        7
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C2",
+      "id": "C2vc-4",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        6
+      ],
+      "trained": [
+        7,
+        6
+      ],
+      "deployed": [
+        7,
+        6
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2vd-2",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        4,
+        6
+      ],
+      "trained": [
+        4,
+        6
+      ],
+      "deployed": [
+        4,
+        6
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2vd-3",
+      "arm": "trace",
+      "target": [
+        6,
+        8
+      ],
+      "show": true,
+      "base": [
+        6,
+        2
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        2
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2vd-4",
+      "arm": "trace",
+      "target": [
+        7,
+        8,
+        9
+      ],
+      "show": true,
+      "base": [
+        8,
+        7
+      ],
+      "bm25": [
+        8,
+        9
+      ],
+      "trained": [
+        8,
+        7
+      ],
+      "deployed": [
+        7,
+        8
+      ]
+    },
+    {
+      "topic": "C2",
+      "id": "C2vd-5",
+      "arm": "trace",
+      "target": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C2",
+      "id": "C2vd-6",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "show": true,
+      "base": [
+        6,
+        3
+      ],
+      "bm25": [
+        6,
+        8
+      ],
+      "trained": [
+        6,
+        3
+      ],
+      "deployed": [
+        6,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3rb-3",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3rb-4",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        4,
+        5
+      ],
+      "trained": [
+        4,
+        5
+      ],
+      "deployed": [
+        4,
+        5
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3rb-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3rb-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3rb-8",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3rb-9",
+      "arm": "old",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3rb-10",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3ra-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        2,
+        6
+      ],
+      "bm25": [
+        2,
+        6
+      ],
+      "trained": [
+        2,
+        6
+      ],
+      "deployed": [
+        2,
+        6
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3ra-4",
+      "arm": "trace",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3ra-5",
+      "arm": "trace",
+      "target": [
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3ra-6",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        2
+      ],
+      "bm25": [
+        6,
+        2
+      ],
+      "trained": [
+        6,
+        2
+      ],
+      "deployed": [
+        6,
+        2
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3ra-7",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-2",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-3",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-4",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-8",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-9",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-10",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vd-11",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vc-2",
+      "arm": "trace",
+      "target": [
+        2,
+        4,
+        8,
+        10
+      ],
+      "show": true,
+      "base": [
+        3,
+        9
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vc-3",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        10
+      ],
+      "bm25": [
+        6,
+        10
+      ],
+      "trained": [
+        6,
+        10
+      ],
+      "deployed": [
+        6,
+        10
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vc-4",
+      "arm": "trace",
+      "target": [
+        12,
+        13
+      ],
+      "show": true,
+      "base": [
+        12,
+        11
+      ],
+      "bm25": [
+        12,
+        13
+      ],
+      "trained": [
+        12,
+        13
+      ],
+      "deployed": [
+        12,
+        11
+      ]
+    },
+    {
+      "topic": "C3",
+      "id": "C3vc-5",
+      "arm": "trace",
+      "target": [
+        6
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C3",
+      "id": "C3vc-6",
+      "arm": "trace",
+      "target": [
+        2,
+        6,
+        8,
+        10,
+        12
+      ],
+      "show": true,
+      "base": [
+        8,
+        10
+      ],
+      "bm25": [
+        2,
+        6
+      ],
+      "trained": [
+        6,
+        2
+      ],
+      "deployed": [
+        8,
+        10
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-2",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-8",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-9",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-10",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4rc-11",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4ra-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        5,
+        6
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        6
+      ],
+      "deployed": [
+        6,
+        5
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4ra-4",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C4",
+      "id": "C4ra-8",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        6,
+        7
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        7
+      ],
+      "deployed": [
+        6,
+        7
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4ra-9",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4va-2",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        6
+      ],
+      "trained": [
+        2,
+        6
+      ],
+      "deployed": [
+        2,
+        6
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4va-3",
+      "arm": "old",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        3
+      ],
+      "bm25": [
+        7,
+        8
+      ],
+      "trained": [
+        7,
+        3
+      ],
+      "deployed": [
+        7,
+        3
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4va-4",
+      "arm": "old",
+      "target": [
+        7,
+        8
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C4",
+      "id": "C4va-5",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4va-6",
+      "arm": "old",
+      "target": [
+        8
+      ],
+      "show": true,
+      "base": [
+        8,
+        5
+      ],
+      "bm25": [
+        8,
+        7
+      ],
+      "trained": [
+        8,
+        5
+      ],
+      "deployed": [
+        8,
+        5
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4vc-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        4
+      ],
+      "bm25": [
+        5,
+        2
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4vc-4",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        5
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4vc-5",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        6,
+        8
+      ],
+      "bm25": [
+        8,
+        6
+      ],
+      "trained": [
+        6,
+        8
+      ],
+      "deployed": [
+        6,
+        8
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4vc-6",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        2,
+        7
+      ],
+      "trained": [
+        2,
+        7
+      ],
+      "deployed": [
+        2,
+        7
+      ]
+    },
+    {
+      "topic": "C4",
+      "id": "C4vc-7",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        5
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-2",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-3",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-4",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-5",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-7",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-8",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        2
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-9",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        4,
+        2
+      ],
+      "deployed": [
+        4,
+        2
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-10",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        4,
+        2
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5re-11",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5rd-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        3,
+        7
+      ],
+      "bm25": [
+        3,
+        7
+      ],
+      "trained": [
+        3,
+        7
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5rd-4",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C5",
+      "id": "C5rd-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5rd-7",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        4,
+        6
+      ],
+      "bm25": [
+        6,
+        4
+      ],
+      "trained": [
+        4,
+        6
+      ],
+      "deployed": [
+        4,
+        6
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5rd-8",
+      "arm": "trace",
+      "target": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        6,
+        4
+      ],
+      "bm25": [
+        6,
+        7
+      ],
+      "trained": [
+        6,
+        4
+      ],
+      "deployed": [
+        6,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vd-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vd-3",
+      "arm": "old",
+      "target": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        6,
+        5
+      ],
+      "bm25": [
+        6,
+        5
+      ],
+      "trained": [
+        6,
+        5
+      ],
+      "deployed": [
+        5,
+        6
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vd-4",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vd-5",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vd-6",
+      "arm": "old",
+      "target": [
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        4,
+        5
+      ],
+      "bm25": [
+        5,
+        6
+      ],
+      "trained": [
+        5,
+        4
+      ],
+      "deployed": [
+        5,
+        4
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        3
+      ],
+      "bm25": [
+        7,
+        3
+      ],
+      "trained": [
+        7,
+        3
+      ],
+      "deployed": [
+        7,
+        3
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-4",
+      "arm": "trace",
+      "target": [
+        3,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        2
+      ],
+      "bm25": [
+        5,
+        2
+      ],
+      "trained": [
+        5,
+        2
+      ],
+      "deployed": [
+        5,
+        2
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-5",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        5
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-6",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        3
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-7",
+      "arm": "trace",
+      "target": [
+        2,
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        2
+      ],
+      "bm25": [
+        5,
+        2
+      ],
+      "trained": [
+        5,
+        2
+      ],
+      "deployed": [
+        10,
+        5
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-8",
+      "arm": "trace",
+      "target": [
+        5
+      ],
+      "show": true,
+      "base": [
+        5,
+        3
+      ],
+      "bm25": [
+        5,
+        3
+      ],
+      "trained": [
+        5,
+        3
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-9",
+      "arm": "trace",
+      "target": [
+        2,
+        5,
+        9
+      ],
+      "show": true,
+      "base": [
+        9,
+        5
+      ],
+      "bm25": [
+        9,
+        5
+      ],
+      "trained": [
+        9,
+        5
+      ],
+      "deployed": [
+        9,
+        5
+      ]
+    },
+    {
+      "topic": "C5",
+      "id": "C5vb-10",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        9,
+        7
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        9,
+        7
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-3",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        1
+      ],
+      "bm25": [
+        2,
+        1
+      ],
+      "trained": [
+        2,
+        1
+      ],
+      "deployed": [
+        2,
+        1
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-4",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        1
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-6",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        4
+      ],
+      "bm25": [
+        3,
+        4
+      ],
+      "trained": [
+        3,
+        4
+      ],
+      "deployed": [
+        3,
+        4
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-7",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-10",
+      "arm": "old",
+      "target": [
+        2,
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-11",
+      "arm": "old",
+      "target": [
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        1,
+        4
+      ],
+      "bm25": [
+        4,
+        1
+      ],
+      "trained": [
+        4,
+        1
+      ],
+      "deployed": [
+        4,
+        1
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6ra-12",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        1
+      ],
+      "bm25": [
+        4,
+        1
+      ],
+      "trained": [
+        4,
+        1
+      ],
+      "deployed": [
+        4,
+        1
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6rc-3",
+      "arm": "trace",
+      "target": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "show": true,
+      "base": [
+        3,
+        5
+      ],
+      "bm25": [
+        3,
+        5
+      ],
+      "trained": [
+        3,
+        5
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6rc-4",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": false,
+      "base": [],
+      "bm25": [],
+      "trained": [],
+      "deployed": []
+    },
+    {
+      "topic": "C6",
+      "id": "C6rc-6",
+      "arm": "trace",
+      "target": [
+        4,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        4
+      ],
+      "bm25": [
+        4,
+        7
+      ],
+      "trained": [
+        7,
+        4
+      ],
+      "deployed": [
+        7,
+        4
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6rc-7",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        2
+      ],
+      "bm25": [
+        7,
+        2
+      ],
+      "trained": [
+        7,
+        2
+      ],
+      "deployed": [
+        7,
+        2
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6rc-8",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        6
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        2
+      ],
+      "deployed": [
+        7,
+        2
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6rc-9",
+      "arm": "trace",
+      "target": [
+        6,
+        7
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        4
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6vd-2",
+      "arm": "old",
+      "target": [
+        2,
+        3
+      ],
+      "show": true,
+      "base": [
+        2,
+        4
+      ],
+      "bm25": [
+        2,
+        4
+      ],
+      "trained": [
+        2,
+        4
+      ],
+      "deployed": [
+        2,
+        4
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6vd-3",
+      "arm": "old",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        3,
+        2
+      ],
+      "bm25": [
+        3,
+        2
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6vd-4",
+      "arm": "old",
+      "target": [
+        4
+      ],
+      "show": true,
+      "base": [
+        4,
+        3
+      ],
+      "bm25": [
+        4,
+        3
+      ],
+      "trained": [
+        4,
+        3
+      ],
+      "deployed": [
+        4,
+        3
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6vd-5",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6vd-6",
+      "arm": "old",
+      "target": [
+        2
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        2,
+        3
+      ],
+      "deployed": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6vd-8",
+      "arm": "old",
+      "target": [
+        2,
+        3,
+        4
+      ],
+      "show": true,
+      "base": [
+        2,
+        3
+      ],
+      "bm25": [
+        2,
+        3
+      ],
+      "trained": [
+        3,
+        2
+      ],
+      "deployed": [
+        3,
+        2
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6va-2",
+      "arm": "trace",
+      "target": [
+        3,
+        5,
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        5
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6va-3",
+      "arm": "trace",
+      "target": [
+        9
+      ],
+      "show": true,
+      "base": [
+        9,
+        5
+      ],
+      "bm25": [
+        9,
+        5
+      ],
+      "trained": [
+        9,
+        5
+      ],
+      "deployed": [
+        9,
+        5
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6va-4",
+      "arm": "trace",
+      "target": [
+        9,
+        11
+      ],
+      "show": true,
+      "base": [
+        11,
+        10
+      ],
+      "bm25": [
+        11,
+        8
+      ],
+      "trained": [
+        11,
+        9
+      ],
+      "deployed": [
+        11,
+        9
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6va-7",
+      "arm": "trace",
+      "target": [
+        3
+      ],
+      "show": true,
+      "base": [
+        5,
+        7
+      ],
+      "bm25": [
+        5,
+        7
+      ],
+      "trained": [
+        5,
+        7
+      ],
+      "deployed": [
+        5,
+        7
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6va-8",
+      "arm": "trace",
+      "target": [
+        7
+      ],
+      "show": true,
+      "base": [
+        7,
+        5
+      ],
+      "bm25": [
+        7,
+        5
+      ],
+      "trained": [
+        7,
+        5
+      ],
+      "deployed": [
+        7,
+        5
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6va-9",
+      "arm": "trace",
+      "target": [
+        9
+      ],
+      "show": true,
+      "base": [
+        7,
+        9
+      ],
+      "bm25": [
+        7,
+        9
+      ],
+      "trained": [
+        7,
+        9
+      ],
+      "deployed": [
+        7,
+        9
+      ]
+    },
+    {
+      "topic": "C6",
+      "id": "C6va-10",
+      "arm": "trace",
+      "target": [
+        11
+      ],
+      "show": true,
+      "base": [
+        11,
+        9
+      ],
+      "bm25": [
+        11,
+        9
+      ],
+      "trained": [
+        11,
+        9
+      ],
+      "deployed": [
+        11,
+        9
+      ]
+    }
+  ]
+}
