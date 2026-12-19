@@ -80,3 +80,14 @@
   .round-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
   .round-dialog span{order:4;font-size:12px}
 }
+#trace-option[hidden],#trace-help[hidden]{display:none}
+#trace-option{display:flex;gap:.55em;align-items:center;margin:.6rem 0 .2rem}
+#trace-steps{width:auto;margin:0}
+#trace-help{display:block;line-height:1.65}
+.step-evidence{margin:1em 0;padding:.8rem 1rem;border:1px solid var(--brand-line);border-radius:var(--r-md);overflow-wrap:anywhere}
+.step-evidence .step-picker{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0 1rem}
+.step-evidence .step-picker button{font-size:.9rem;padding:.4em .75em}
+.step-evidence .step-picker [aria-pressed=true]{color:white;background:#126356}
+.step-evidence blockquote{margin:.75rem 0;padding:.65rem .9rem;border-left:3px solid #398779;background:var(--panel-soft,transparent)}
+.step-evidence .evidence-warning{font-weight:600;color:var(--warning,#975300)}
+.step-evidence p{margin:.3em 0 .7em;white-space:pre-wrap}

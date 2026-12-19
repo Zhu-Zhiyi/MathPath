@@ -17,12 +17,13 @@
   const pendingRounds=new Set();
   function displayMode(){
     const mode=modePicker.value;
+    $('trace-option').hidden=$('trace-help').hidden=mode!=='team';
     $('round-mode-hint').textContent=mode==='quick'?'调用当前模型起草一次，再单独复核一次。草稿保存后可继续复核。':
       mode==='team'?'主攻和探索分别读取原题，合稿比较两路，复核只看原题和合稿。一次新任务需四次生成。':
       '外部研究工具使用本机 Codex。每轮最多 20 分钟，可随时停止。';
   }
   modePicker.addEventListener('change',displayMode);displayMode();
-  async function startRound(button,problem,parent='',mode='quick'){
+  async function startRound(button,problem,parent='',mode='quick',trace=mode==='team'&&$('trace-steps').checked){
     if(!problem){roundStatus.textContent='请先写下一个具体问题。';$('round-problem').focus();return;}
     button.disabled=true;
     let id=null;
@@ -31,8 +32,12 @@
       if(workspace()===id)$('round-problem').value=problem;
       pendingRounds.add(id);submit.disabled=true;
       roundStatus.textContent=mode==='team'?'正在分别尝试两路推导，随后合稿和复核。已完成的阶段会保存。':'正在尝试推导，再复核关键步骤…';
-      const data=await api(id+'/rounds',{problem,parent,mode});
-      if(workspace()===id){++version;render(data);roundStatus.textContent='本轮推演与复核已保存。';}
+      const data=await api(id+'/rounds',{problem,parent,mode,...(trace?{trace_steps:true}:{})});
+      if(workspace()===id){
+        ++version;render(data);
+        const current=data.rounds.find(r=>r.problem===problem&&r.parent===parent&&r.mode===mode&&!!r.trace===trace);
+        roundStatus.textContent=trace&&!current?'未识别连续编号，已保存普通合稿与复核。':'本轮推演与复核已保存。';
+      }
     }catch(error){
       if(!id||workspace()===id){
         if(id)await refresh();
@@ -106,6 +111,7 @@
         node('p','复核范围仅限本轮草稿，未做形式验证。原题是否成立需另行确认。',box).className='review-scope';
         node('strong','本轮复核意见',box);node('p',r.audit.finding,box);
       }
+      if(r.trace)window.MathPathReviewTools.addTrace(box,r);
       node('strong','关键前提与限制',box);node('p',r.draft.dependency,box);
       if(r.audit)window.MathPathReviewTools.addLocator(box,r);
       const proof=details(box,'查看完整推导',r.draft.route);node('p',r.draft.argument,proof);
@@ -114,7 +120,7 @@
         node('strong','下一步建议',box);node('p',r.audit.next_step,box);
       }
       if(r.sources.length){const refs=details(box,'参考过的 math-lab 记录');for(const s of r.sources){const a=node('a',s.summary,node('p',undefined,refs));a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';}}
-      const next=node('button',r.audit?'沿这一步继续':'继续复核',box);next.className='secondary-button';next.onclick=()=>startRound(next,r.problem,r.audit?r.id:r.parent,r.mode||'quick');
+      const next=node('button',r.audit?'沿这一步继续':'继续复核',box);next.className='secondary-button';next.onclick=()=>startRound(next,r.problem,r.audit?r.id:r.parent,r.mode||'quick',!!r.trace);
       const a=node('a','导出给 do-math',box);a.className='secondary-button';a.download='MathPath-do-math.zip';a.href='/research/lab/'+workspace()+'/rounds/'+r.id+'/do-math.zip';
     }
   }

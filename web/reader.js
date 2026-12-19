@@ -20,7 +20,7 @@ globalThis.MathPathReader=function(view){
     load(statements,reviews,'independent',{
       title,focus:example?3:0,kind:example?'round':'own',compact:true,download:()=>download(data),
       description:(example?'来自原始四岗记录，保留当时的五点组。':'仅使用本轮的推导、复核意见和核查过程。')+
-        '按中文句末和换行分段，原稿没有逐句编号。多条意见可以指向同一句。'});
+        '按中文句末和换行分段，多条意见可以指向同一句。'});
   }
   function coverage(data,id,n){
     const panel=$('coverageStudy'),svg=$('coveragePlot'),out=$('coverMetrics');
@@ -106,7 +106,7 @@ globalThis.MathPathReader=function(view){
       if(data?.schema==='mathpath-review-progress-1'){
         const saved=globalThis.MathPathAlign.progress(data);
         const savedPins=saved.pins.map(t=>[t.review-1,t.statement===null?null:t.statement-1]);
-        load(saved.statements,saved.reviews,saved.mode,{compact:true,kind:'own',ids:saved.ids,savedPins,
+        load(saved.statements,saved.reviews,saved.mode,{compact:true,kind:'own',ids:saved.ids,savedPins,stepReview:!!saved.stepReview,
           focus:savedPins[0]?.[0]??0,title:'继续核对原句',
           description:'已读入材料与手动选择，其余配对根据当前文字重新计算。'});
       }else round(data);

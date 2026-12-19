@@ -121,17 +121,30 @@
   }
 
   // Build scores row by row so an edit can cancel without updating stale text.
-  function *prepare(statements,reviews,ids,model,mode='complete') {
+  function *prepare(statements,reviews,ids,model,mode='complete',locator=null) {
     const {links,free}=plan(statements,reviews,ids,mode);
     const candidates=new Map();
+    const located=mode==='independent' && locator ? new Map() : null;
     for(const [i,link]of links.entries())if(link<0){
+      if(located){
+        // Even withheld and header-only rows can be corrected by the reader.
+        const {order,reason}=locator(reviews[i].reason,statements,model);
+        const [a,b]=order;
+        located.set(i,reason?
+          {index:null,direct:false,unlinked:true,signal:false,hasSignal:false,withheld:reason}:
+          {index:a.index,words:a.words,signal:a.signal,hasSignal:true,direct:false,independent:a.index,
+           rank:1,loss:0,tie:!!b&&a.score===b.score,stepHint:a.same,runnerUp:b?.index,runnerWords:b?.words});
+        candidates.set(i,free.map(index=>({index})));
+        yield candidates.size;
+        continue;
+      }
       candidates.set(i,R.features(reviews[i].reason,statements).filter(t=>free.includes(t.index))
         .map(t=>({index:t.index,words:t.words,score:R.score(t.x,model),tfidf:t.x[1],signal:R.hasSignal(t.x)})));
       yield candidates.size;
     }
-    return {links,candidates,mode};
+    return located?{links,candidates,mode,located}:{links,candidates,mode};
   }
-  function solve({links,candidates,mode='complete'},pins=new Map()){
+  function solve({links,candidates,mode='complete',located},pins=new Map()){
     const separate=mode==='independent';
     const result=links.map(col=>col<0?null:{direct:true,index:col});
     const missing=[],fixed=new Set();
@@ -146,6 +159,7 @@
       result[i]={pinned:true,direct:false,index:j};
     }
     for(const [i,options]of candidates)if(!pins.has(i)){
+      if(separate&&located){result[i]=located.get(i);continue;}
       const features=options.filter(t=>!fixed.has(t.index));
       const scores=features.map(t=>t.score);
       const order=scores.map((_,j)=>j).sort((a,b)=>scores[b]-scores[a]);
@@ -183,8 +197,8 @@
   }
   // A single definition for the inspector, its export, and the held-out evaluation.
   function flags(t) {
-    if(t.direct || t.pinned) return {existing:null, different:false, additional:false, issue:null};
-    const existing = t.forced ? 'last_remaining' : t.tie ? 'tie' :
+    if(t.direct || t.pinned || t.withheld==='status') return {existing:null, different:false, additional:false, issue:null};
+    const existing = t.withheld==='scope'?'scope':t.forced ? 'last_remaining' : t.tie ? 'tie' :
       !t.signal ? 'weak_overlap' : t.index!==t.independent ? 'changed' : null;
     const different = Number.isInteger(t.lexical) && t.index!==t.lexical;
     return {existing, different, additional:different && !existing,
@@ -198,6 +212,8 @@
        !Array.isArray(input.ids)||!Array.isArray(input.statements)||!Array.isArray(input.reviews)||
        input.pins.length>60||input.reviews.length>60||input.statements.length>60||input.ids.length>60)
       throw new Error('进度文件格式不正确。');
+    if(input.stepReview!==undefined&&(typeof input.stepReview!=='boolean'||input.mode!=='independent'))
+      throw new Error('分步定位仅适用于逐条查找。');
     const text=(s,limit,allowBlank=false)=>{
       if(typeof s!=='string'||s.length>limit||s.includes('\0')||(!allowBlank&&!s.trim()))
         throw new Error('进度文件含有无效的文字或编号。');
@@ -217,7 +233,8 @@
       touched.add(i);if(j!==null)used.add(j);
       return {review:i,statement:j};
     });
-    return {schema:input.schema,rowBase:1,mode:input.mode,statements,reviews,ids,pins};
+    return {schema:input.schema,rowBase:1,mode:input.mode,statements,reviews,ids,pins,
+      ...(input.stepReview===undefined?{}:{stepReview:input.stepReview})};
   }
   return {maximize,maximizePartial,plan,prepare,solve,rows,align,flags,progress};
 });

@@ -23,12 +23,12 @@ import zlib
 import zipfile
 
 PROJECT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.17"
+VERSION = "0.6.18"
 MODULES = ["desktop.py", "main.py", "chatgpt_login.py", "graph_builder.py",
            "llm_client.py", "lesson_builder.py", "planner.py", "model_settings.py", "chatgpt_connection.py",
            "library_models.py", "library_store.py", "study_builder.py", "academic_tutor.py", "teaching_help.py", "learning_guidance.py",
            "lecture_models.py", "lecture_provider.py", "lecture_store.py", "lecture_routes.py", "lecture_tutor.py", "lecture_sequences.py",
-           "canvas_companion.py", "canvas_video.py", "canvas_snapshots.py", "existing_notes.py", "dated_notes.py", "board_notes.py", "research_engines.py", "engine_worker.py", "companion_reader.py", "research_lab.py", "appearance.py", "local_search.py", "workspace_store.py", "chatgpt_models.py", "local_video.py", "local_video_runtime.py", "research_memory.py", "note_service.py", "memory_models.py"]
+           "canvas_companion.py", "canvas_video.py", "canvas_snapshots.py", "existing_notes.py", "dated_notes.py", "board_notes.py", "research_engines.py", "engine_worker.py", "companion_reader.py", "research_lab.py", "merge_trace.py", "appearance.py", "local_search.py", "workspace_store.py", "chatgpt_models.py", "local_video.py", "local_video_runtime.py", "research_memory.py", "note_service.py", "memory_models.py"]
 EXCLUDED = {".mathpath", ".venv", "outputs", "evals", "tests", "__pycache__", "results"}
 FORBIDDEN = re.compile(r"(^|/)(\.mathpath|\.venv|evals|results|outputs|EBWebView|WebView2UserData)(/|$)|chatgpt_session\.dpapi|chatgpt-models\.json|folder-workspaces\.json|api_settings\.dpapi|model_profiles\.dpapi|host_id\.json|\.(sqlite3?|db)(?:[-.]|$)|(^|/)(desktop|state|workspace|progress)\.json$", re.IGNORECASE)
 PUBLIC_PROXY_LICENSE = "packaging/licenses/proxy_tools-LICENSE.txt"
@@ -222,17 +222,18 @@ def license_notices(destination: Path) -> list[Path]:
     return files
 
 
-README = """MathPath 0.6.17　Windows 课程预览版
+README = """MathPath 0.6.18　Windows 课程预览版
 
 第一次打开
 从左侧选择“原句复核”。本页包含课程版的全部离线检索功能，不需要登录或配置模型。
 1. 在“学习案例”中选解析 5，再点“对照原题”。点“回到原题练习”即可作答。
 2. 切换到“原句缺失”，拿掉再放回指定句，查看普通与谨慎提示的区别。
-3. 在“四岗协作”中对照主攻、探索、合稿、复核四份实测稿，选“核对原合稿与意见”继续查阅。
+3. 进入“四岗协作”，选“逐步核对合稿依据”。在求和题第 3 步对照两种合稿，再展开两路初稿。
 4. 在“自己的材料”中粘贴原文和意见。单条检索可勾选“原句可能缺失”。下载配对表不含正文，保存进度文件会保留个人原文。
-5. 生成新推导需要配置自己的模型连接，旧版本的科研记录保留在本机。
+5. 在首页载入“秩与零度”离线样例，完成一道练习并写笔记，稍后从“最近学习”恢复。
+6. 生成新推导需要配置自己的模型连接，旧版本的科研记录保留在本机。
 
-运行：先关闭旧版，再双击 MathPath-desktop-0.6.17-windows-x64.exe。无需安装 Python，无需保持命令行窗口。
+运行：先关闭旧版，再双击 MathPath-desktop-0.6.18-windows-x64.exe。无需安装 Python，无需保持命令行窗口。
 建议 Windows 10/11 64 位；需要 .NET Framework 4.6.2 或更新版本、Microsoft Edge WebView2 Runtime。
 如果缺少 WebView2，可从微软官网安装：https://developer.microsoft.com/microsoft-edge/webview2/
 
@@ -293,9 +294,9 @@ AI 反馈仍需核对；一次答对不表示整个知识点已经掌握，模�
 如果该端口被别的程序占用，MathPath 会提示先关闭占用程序；不会静默切换端口导致进度无法恢复。
 
 离线自检（不登录、不调用模型）：
-MathPath-desktop-0.6.17-windows-x64.exe --self-test --report self-test.json
+MathPath-desktop-0.6.18-windows-x64.exe --self-test --report self-test.json
 真实窗口自检（会短暂打开并自动关闭窗口）：
-MathPath-desktop-0.6.17-windows-x64.exe --smoke-window --report window-test.json
+MathPath-desktop-0.6.18-windows-x64.exe --smoke-window --report window-test.json
 
 新增：课堂解析、Canvas 回放伴学、研究起点和定理 Markdown 记忆。
 v0.6.4：回放侧栏点击生成解析，默认当前完整视频，从 00:00 到结尾；自动关联笔记，无需手动上传或选时间。视频模型在设置中配置一次。

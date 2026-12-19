@@ -1,6 +1,16 @@
-# MathPath v0.6.17（课程预览版）
+# MathPath v0.6.18（课程预览版）
 
-[Windows 课程版与独立网页](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.17-nlp.1) · [在线试用](https://zhu-zhiyi.github.io/MathPath/?align=lesson)
+[Windows 课程版与独立网页](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.18-nlp.1) · [在线试用](https://zhu-zhiyi.github.io/MathPath/?align=lesson)
+
+## 先试一次，不用配置模型
+
+在首页的「离线样例」中，载入「秩与零度」。选择「识别线性映射」，试做关于矩阵第三列的练习，再写一条笔记。看到已保存后关闭页面，从「最近学习」返回，查看上次笔记和作答记录。
+
+## 对照初稿、合稿和复核
+
+- **直接读案例**　打开[五步求和例子](https://zhu-zhiyi.github.io/MathPath/?align=evidence&item=A1r&step=3)。也可在「原句复核 → 四岗协作」点「逐步核对合稿依据」。先看第 3 步，再打开两路初稿和扩写稿。切换「改动一步」查看为什么最后答案相同也可能有错。
+- **用自己的推导**　在科研工作区选「四岗协作」，保留「分步合稿」勾选。在题目中按 (1)、(2) 等连续编号，每步单独一行，共 2 至 12 步。运行会调用已配置的模型。若题面无法识别出连续步骤，按普通方式合稿。合稿引用 P 指主攻、X 指探索，数字指相应初稿的句子编号。点击步号核对原文，遇到编号缺失时展开全文。
+- **检查复核意见**　点「逐条查看复核意见」或导入记录。逐条模式下可开关「分步定位」。单独的首错行不配对，整体评价有时留空，读者仍可改选原句。手动固定和直接引用优先。保存进度会保留原文，请妥善保管。
 
 **原句复核**　在桌面程序侧栏打开「原句复核」。选「习题与解析」可对照六张学习卡，选「原句缺失」可恢复或移除出处。查找自己的材料时，打开谨慎提示会减少突出显示的首句，也可能略过正确的首句。查看候选和手动核对始终可用。点「返回应用」回到学习或科研页面。
 
@@ -53,11 +63,11 @@ MathPath 是面向数学学习的 Windows 原型：输入一个具体目标或�
 
 ## Windows 安装与便携运行
 
-**[下载 v0.6.17 课程预览版](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.17-nlp.1)**。本次使用独立版本标签 `v0.6.17-nlp.1`。运行前请正常关闭旧版。
+**[下载 v0.6.18 课程预览版](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.18-nlp.1)**。本次使用独立版本标签 `v0.6.18-nlp.1`。运行前请正常关闭旧版。
 
-安装版下载 `MathPath-setup-0.6.17-windows-x64.exe`。便携版下载 `MathPath-desktop-0.6.17-windows-x64.zip`，完整解压后运行其中的 EXE。课堂扩展另见 `MathPath-Canvas-Companion-0.4.10.zip`。仅查看案例或复核材料可下载 `MathPath.html`，双击用浏览器打开。
+安装版下载 `MathPath-setup-0.6.18-windows-x64.exe`。便携版下载 `MathPath-desktop-0.6.18-windows-x64.zip`，完整解压后运行其中的 EXE。课堂扩展另见 `MathPath-Canvas-Companion-0.4.10.zip`。仅查看案例或复核材料可下载 `MathPath.html`，双击用浏览器打开。
 
-要核对文件是否完整，在下载目录的 PowerShell 中用 `Get-FileHash -Algorithm SHA256 -LiteralPath .\MathPath-setup-0.6.17-windows-x64.exe`，将结果与发行页 `SHA256SUMS.txt` 的对应行比较。其他文件请替换命令中的文件名。
+要核对文件是否完整，在下载目录的 PowerShell 中用 `Get-FileHash -Algorithm SHA256 -LiteralPath .\MathPath-setup-0.6.18-windows-x64.exe`，将结果与发行页 `SHA256SUMS.txt` 的对应行比较。其他文件请替换命令中的文件名。
 
 - 安装版：双击安装程序，安装到当前用户的 `%LOCALAPPDATA%\Programs\MathPath`，创建桌面与开始菜单快捷方式，无需管理员权限。
 - 便携版：双击程序即可运行。程序内含 Python 运行时，不需要另装 Python、虚拟环境或打开终端。

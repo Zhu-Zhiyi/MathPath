@@ -11,14 +11,16 @@ globalThis.MathPathBatch = function(view){
     return b;
   };
   const reading=()=>own.classList.contains('reading');
+  let selections=null;
   const clear=()=>{
+    selections=null;
     own.classList.remove('reading');
     for(const el of [list,filters,outline,mobile,$('unusedRows')])el.replaceChildren();
     for(const id of ['batchSummary','deskIntro','deskOrigin','subsetResult','unusedCount',
         'deskTitle','batchStatus'])$(id).textContent='';
     for(const id of ['deskHeader','deskPicker','deskFoot','coverageStudy','enterDesk','unused','batchFilters','batchHint',
-        'batchSummary','roundPacket','subsetControls','releaseAll','saveProgress','saveMap'])$(id).hidden=true;
-    for(const id of ['saveMap','saveProgress','releaseAll','enterDesk','editSource','mobileOpinion','subsetTruth','roundPacket']){
+        'batchSummary','roundPacket','returnEvidence','subsetControls','releaseAll','saveProgress','saveMap'])$(id).hidden=true;
+    for(const id of ['saveMap','saveProgress','releaseAll','enterDesk','editSource','returnEvidence','mobileOpinion','subsetTruth','roundPacket']){
       $(id).onclick=$(id).onchange=null;
     }
     $('unused').open=false;$('resultBar').hidden=true;$('assign').hidden=false;
@@ -26,6 +28,7 @@ globalThis.MathPathBatch = function(view){
   };
   function render(state,statements,records,openQuery,meta={}){
     const pins=new Map(meta.savedPins||[]),ind=state.mode==='independent',partial=state.mode==='partial';
+    selections=()=>Array.from(pins);
     const targets=meta.targets;
     let matches=[],filter='all',active=meta.focus??0,revealed=false;
     const provenance=t=>t.direct?'reference':t.pinned?'manual':t.unlinked?'unlinked':'suggestion';
@@ -33,9 +36,12 @@ globalThis.MathPathBatch = function(view){
     const views=[['all','全部',()=>true],['checks','待核对',t=>!!issue(t)],
       ['compare','两法分歧',t=>A.flags(t).different],['extra','新增提醒',t=>A.flags(t).additional],
       ['locked','已固定',t=>t.pinned]];
-    const note=t=>t.direct?'编号直连':t.unlinked?(t.pinned?'手动留空':'线索不足，未自动关联'):
+    const note=t=>t.direct?'编号直连':t.unlinked?(t.pinned?'手动留空':
+      t.withheld==='status'?'这行只报告首错步号，保留在原文中。':
+      t.withheld==='empty'?'候选只有步号，没有可定位的正文。':
+      t.withheld==='scope'?'可能是整体评价或原文缺少依据，暂不关联。可手动指定。':'线索不足，未自动关联'):
       t.pinned?'已手动固定':t.forced?'只剩这一句，请核对':t.tie?'有同分方案，请核对':
-      !t.signal?'缺少共同线索，请核对':ind?'按文字查找 · 允许重复':
+      !t.signal?'缺少共同线索，请核对':t.stepHint?'步号一致 · 请核对具体理由':ind?'按文字查找 · 允许重复':
       t.index===t.independent?'与逐条首选一致':(pins.size?'其余原句中，':'')+'逐条首选为第 '+(t.independent+1)+' 句';
     const heading=i=>records[i].label||'意见 '+(i+1);
     function chooseRow(i,focus=false){
@@ -186,7 +192,7 @@ globalThis.MathPathBatch = function(view){
         item('small',(moved?'已重排 · ':'')+flag,li).className=issue(t)?'issue':'secondary';
         item('p',records[i].reason,li).className='reviewBody secondary';
         const showOther=partial&&!t.direct&&!t.pinned&&t.index!==t.independent&&t.independent!==t.lexical;
-        const showNext=ind&&Number.isInteger(t.runnerUp)&&matches.some((r,j)=>j!==i&&r.index===t.index);
+        const showNext=ind&&Number.isInteger(t.runnerUp)&&(!!state.located||matches.some((r,j)=>j!==i&&r.index===t.index));
         if(different||showOther||showNext){
           const compare=item('div',undefined,li);compare.className='comparePair';
           const options=[[t.index,ind?'逐条首选':partial?'联合配对':'排序器',t.words]];
@@ -230,7 +236,7 @@ globalThis.MathPathBatch = function(view){
           correction(li,actions,i,t);
           if((ind||partial)&&!t.unlinked)control(actions,'暂不关联',()=>{pins.set(i,null);draw(i);});
         }
-        control(actions,'单独查这条意见',()=>{if(reading())desk(false);openQuery(i);});
+        if(t.withheld!=='status')control(actions,state.located?'改用普通检索':'单独查这条意见',()=>{if(reading())desk(false);openQuery(i);});
         context(li,t.index);
       }
       filterList(focusIndex);showUnused();updateTruth();
@@ -238,10 +244,12 @@ globalThis.MathPathBatch = function(view){
     $('assign').hidden=true;$('resultBar').hidden=$('saveProgress').hidden=save.hidden=false;
     $('deskTitle').textContent=meta.title||'对照意见和原句';
     $('deskIntro').textContent=meta.description||'选择意见，查看依据。若需纠正，点“换一句”或解除已固定的配对。';
-    $('deskOrigin').textContent=(ind?'逐条查找':partial?'部分配对':'整轮配对')+
+    $('deskOrigin').textContent=(state.located?'逐条查找 · 分步定位':ind?'逐条查找':partial?'部分配对':'整轮配对')+
       '　/　'+statements.length+' 句推导　'+records.length+' 条意见';
     $('subsetControls').hidden=!targets;
     $('subsetTruth').onclick=()=>{revealed=!revealed;draw();};
+    $('returnEvidence').hidden=!meta.back;
+    $('returnEvidence').onclick=meta.back||null;
     $('roundPacket').hidden=!meta.download;
     $('roundPacket').onclick=meta.download||null;
     $('enterDesk').onclick=()=>desk(true);
@@ -256,16 +264,17 @@ globalThis.MathPathBatch = function(view){
     $('saveProgress').onclick=()=>{
       try{
         const progress=A.progress({schema:'mathpath-review-progress-1',mode:state.mode,rowBase:1,
-          statements,reviews:records,ids:meta.ids||[],pins:Array.from(pins,([i,j])=>({review:i+1,statement:j===null?null:j+1}))});
+          ...(ind?{stepReview:!!state.located}:{}),statements,reviews:records,ids:meta.ids||[],pins:Array.from(pins,([i,j])=>({review:i+1,statement:j===null?null:j+1}))});
         download(progress,'MathPath-review-progress.json');
         $('batchStatus').textContent='已生成含原文和手动选择的进度文件。下次在“自己的材料”读取即可继续。';
       }catch(e){$('batchStatus').textContent=e.message;}
     };
     save.onclick=()=>{
       const data={schema:state.mode==='complete'?'mathpath-alignment-1':'mathpath-alignment-2',rowBase:1,
+        ...(state.located?{stepReview:true}:{}),
         ...(state.mode!=='complete'?{mode:state.mode,statementCount:statements.length,
           unused:statements.flatMap((_,j)=>matches.some(t=>t.index===j)?[]:[j+1])}:{}),
-        pairs:matches.map((t,i)=>({review:i+1,statement:t.unlinked?null:t.index+1,source:provenance(t),flag:issue(t),
+        pairs:matches.map((t,i)=>({review:i+1,statement:t.unlinked?null:t.index+1,source:provenance(t),flag:issue(t),...(t.withheld?{withheld:t.withheld}:{}),
           ...(A.flags(t).different?{alternative:t.lexical+1,alternativeTie:t.lexicalTie}:{})}))};
       download(data,'MathPath-alignment.json');
     };
@@ -275,5 +284,5 @@ globalThis.MathPathBatch = function(view){
       setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
   }
-  return {clear,render};
+  return {clear,render,selections:()=>selections?.()};
 };

@@ -82,9 +82,11 @@
     custom=useCustom;
     const reports=mode==='compare'||mode==='priority';
     const inCourse=mode==='courseTab';
-    const study=mode==='round'||mode==='pair'||reports||inCourse;
+    const evidence=mode==='evidence';
+    const study=mode==='round'||mode==='pair'||reports||inCourse||evidence;
+    $('evidence').hidden=!evidence;
     $('course').hidden=!inCourse;$('sourceSettings').hidden=!custom;
-    const active=mode==='compare'?'round':mode==='priority'?'pair':mode;
+    const active=(mode==='compare'||evidence)?'round':mode==='priority'?'pair':mode;
     for(const id of ['example','personal','round','pair','courseTab']) $(id).setAttribute('aria-pressed',String(id===active));
     $('studies').hidden=!reports;
     if(reports)experiments.show(mode);
@@ -143,7 +145,7 @@
   $('statements').oninput=()=>{markEdited();ids=[];cancelBatch();$('importStatus').textContent='内容已编辑，后续按文字查找。';resetRank();};
   $('clear').onclick=()=>{
     $('cautious').checked=false;
-    ticket++;edited=false;currentMaterial=null;$('assignmentMode').value='complete';manual='';$('query').value='';$('statements').value='';ids=[];reviews=[];chosenReview=null;
+    ticket++;edited=false;currentMaterial=null;$('assignmentMode').value='complete';$('stepReview').checked=false;manual='';$('query').value='';$('statements').value='';ids=[];reviews=[];chosenReview=null;
     manualBatch();$('batchPanel').open=false;
     $('reviews').replaceChildren();$('reviewSelect').hidden=true;$('importStatus').textContent='已清空材料。';resetRank();
   };
@@ -375,6 +377,7 @@
   function modeUI(){
     const mode=chosenMode();
     $('conditionLine').hidden=mode==='independent';
+    $('stepChoice').hidden=mode!=='independent';
     $('confirmLabel').textContent=mode==='partial'?'我确认每条意见对应一句，且没有两条意见指向同一句。':
       '我确认这轮材料完整，每条论断恰有一条意见。';
     $('assignmentHelp').textContent=mode==='independent'?'不同意见可以指向同一句。缺少共同线索时可以留空。':
@@ -401,6 +404,12 @@
     if(currentMaterial?.kind==='subset')currentMaterial=null;
   }
   $('assignmentMode').onchange=changeMode;
+  $('stepReview').onchange=()=>{
+    const savedPins=batch.selections();
+    ++ticket;
+    if(savedPins)assign({...currentMaterial,compact:false,savedPins});
+    else cancelBatch();
+  };
   $('confirmBatch').onchange=()=>cancelBatch(false);
   $('useManual').onclick=()=>{markEdited();manualBatch();$('batchReasons').focus();};
   $('batchReasons').oninput=()=>{markEdited();cancelBatch();};
@@ -419,7 +428,10 @@
       $('batchReasons').value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean).map(reason=>({reason}));
     try{
       $('assign').disabled=true;
-      const iterator=globalThis.MathPathAlign.prepare(source,records,ids,model,mode);
+      const scoped=mode==='independent' && $('stepReview').checked;
+      const locator=scoped?(reason,statements,m)=>globalThis.MathPathLocator.locate(
+        reason,statements,m,globalThis.MathPathRoundWeights):null;
+      const iterator=globalThis.MathPathAlign.prepare(source,records,ids,model,mode,locator);
       let step=iterator.next(),start=performance.now();
       status.className='secondary';
       while(!step.done){
@@ -464,6 +476,8 @@
     chooseMode(true);
     ids=meta.ids||[];reviews=records;edited=false;currentMaterial={...meta,savedPins:undefined};
     $('assignmentMode').value=mode;$('statements').value=statements.join('\n');
+    $('stepReview').checked=mode==='independent' && (meta.stepReview??
+      (statements.some(globalThis.MathPathLocator.marker)||records.some(r=>globalThis.MathPathLocator.marker(r.reason))));
     $('confirmBatch').checked=mode!=='independent'&&(meta.kind==='subset'||meta.savedPins!==undefined);
     $('batchPanel').open=true;
     $('importStatus').textContent=meta.title+'。'+meta.description;
@@ -503,8 +517,19 @@
   }
   $('courseTab').onclick=()=>openCourse();
   $('tryOmission').onclick=()=>openCourse(true);
+  const proof=globalThis.MathPathEvidence({$,item,
+    read:(packet,title)=>{
+      if(!canReplace())return;
+      const {statements,reviews}=globalThis.MathPathRoundReview.unpack(packet);
+      load(statements,reviews,'independent',{kind:'evidence',stepReview:true,compact:true,title,
+        back:()=>{evidencePage();$('stepTitle').focus({preventScroll:true});},
+        description:'先保留单独的首错行，再比较复核意见与合稿原句。可手动调整或保存进度。'});
+    },back:()=>$('round').click()});
+  function evidencePage(params){chooseMode(false,'evidence');proof.show(params);}
+  $('openSteps').onclick=()=>evidencePage();
   const url=new URLSearchParams(location.search);
   if(!trial && url.get('round')==='compare')chooseMode(false,'compare');
+  else if(!trial && url.get('align')==='evidence')evidencePage(url);
   else if(!trial && ['lesson','source'].includes(url.get('align')))openCourse(url.get('align')==='source',url);
   else if(!trial && url.get('align')==='priority')chooseMode(false,'priority');
   else if(!trial && url.get('round')==='1')chooseMode(false,'round');

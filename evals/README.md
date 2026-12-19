@@ -1,5 +1,9 @@
 # MathPath 评测入口
 
+[开题与个人工作](PROJECT.md) · [新题配对实验](revision/README.md) · [逐步查看并复算](https://zhu-zhiyi.github.io/MathPath/?align=evidence&item=A1r&step=3)
+
+要先检查新题结果，在项目根目录运行 `python -B evals/revision/verify.py`。这一项不需要模型、账号、浏览器或额外包。
+
 系统论文的实验见[实测过程与结果](DEFENSE.md)。在仓库根目录运行 `node evals/check_paper.cjs` 复算逐条检索与备选覆盖率，运行 `node evals/align_reviews.cjs` 复算整轮配对，运行 `python evals/verify_alignment.py` 做独立核对。也可以[在浏览器重算主测试](https://zhu-zhiyi.github.io/MathPath/?align=paper)。
 
 ## 新实验

@@ -1,0 +1,67 @@
+.proofTop,.proofSelect,.proofChoices,.proofOptions,.proofHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.proofTop,.proofHead{justify-content:space-between}
+#evidence{padding-bottom:2.5rem;overflow-wrap:anywhere}
+#evidence h1{font-size:clamp(1.55rem,3.3vw,2.28rem);line-height:1.35;letter-spacing:-.03em;margin:8px 0}
+#evidence h2{font-size:1.12rem;line-height:1.42;margin:0}
+#evidence .lead{font-size:1rem}
+.proofSelect{margin:1.15rem 0 .8rem}
+.proofSelect label{font-weight:650;margin:0}
+.proofSelect select{padding:.5rem .7rem;border:1px solid #a1b6d2;border-radius:8px;background:white;color:var(--navy);min-width:240px;max-width:100%;width:auto}
+.proofChoices,.proofOptions{gap:5px}
+#evidence .proofSelect button,#evidence .proofOptions button{font-size:.94rem;background:white;color:#244669;padding:.48rem .9rem;border:1px solid #c5d4e8;border-radius:8px;min-height:40px;font-weight:600}
+#evidence button[aria-pressed=true]{background:#103e72;color:white;border-color:#103e72}
+#evidence button[aria-pressed=false]:hover{background:#e9f2ff}
+.proofOriginal,.proofSource,.proofCard{background:white;border:1px solid var(--hair);border-radius:14px;padding:1rem 1.2rem}
+#stepQuestion{font-size:1.04rem;line-height:1.6}
+#stepOptions{margin:.85rem 0}
+#stepSentence{font-size:1.07rem;font-weight:600;line-height:1.6;color:var(--navy)}
+#stepExpected{margin-top:.35rem;color:#435f7b;font-size:.93rem}
+.proofMethods,#stepQuotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0;align-items:start}
+.proofCard{min-width:0;display:flex;flex-direction:column;gap:.65rem}
+#stepColumns:not(:has(details[open])){align-items:stretch}
+#stepColumns:not(:has(details[open])) details{margin-top:auto}
+#stepQuotes strong:not(:first-child){margin-top:.8rem}
+#evidence .proofHead span{color:#24577e;font-weight:600;font-size:.88rem}
+#evidence .proofFound{border-left:3px solid #348475;padding-left:14px;white-space:pre-wrap}
+#evidence .proofMiss{color:#854d17;border-left:3px solid #bd7723;padding-left:14px}
+#evidence .proofCard>.linkbutton{align-self:flex-start;text-align:left}
+#evidence details{padding:.15rem 0;border:0;background:transparent}
+#evidence summary{color:var(--blue);font-size:.96rem;font-weight:600;cursor:pointer}
+#evidence ol{padding-left:2.2rem;margin-top:.6rem;font-size:.94rem}
+#evidence li{padding:.24rem .3rem}
+#evidence li.selected{background:#e2f3ef;color:#164e48;border-radius:4px}
+#stepTrailInfo{margin:.3rem 0 .7rem}
+#stepQuotes:empty{display:none}
+#stepQuotes blockquote{margin:0;padding:.65rem .85rem;border-radius:7px;background:#eef4fc}
+#stepQuotes strong{font-weight:650;display:block;margin-bottom:.2rem;color:#235787;font-size:.91rem}
+#stepFull section{min-width:0}
+#stepVerbose{margin:.6rem 0}
+#stepError{color:#842525}
+#evidence #computeDetails{padding:.5rem 0}
+#evidence #computeDetails[open]{background:#fff;border:1px solid var(--hair);padding:.8rem 1rem;border-radius:12px;margin-top:.85rem}
+#computeDetails .secondary{margin-top:.45rem;font-size:.91rem}
+#stepCompute{margin:.35rem .7rem 0 0}
+#stepComputed{max-width:42rem}
+#stepTitle{scroll-margin-top:5rem}
+#stepComputed .stepReportTable{border-collapse:collapse;width:100%;margin:.55rem 0;font-size:clamp(.81rem,1.5vw,.95rem);table-layout:fixed}
+#stepComputed .stepReportTable caption{text-align:left;font-weight:700;color:var(--navy);font-size:1.02rem;padding:.55rem 0}
+#stepComputed .stepReportTable thead{background:#edf4fb}
+#stepComputed .stepReportTable th,#stepComputed .stepReportTable td{text-align:right;padding:.47rem .25rem;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+#stepComputed .stepReportTable th:first-child{text-align:left}
+#stepComputed .stepReportLinks{display:flex;flex-wrap:wrap;column-gap:.8rem;padding:.35rem 0}
+@media(max-width:450px){
+  #evidence #computeDetails[open]{padding:.7rem .5rem}
+  #stepComputed .stepReportTable{font-size:.77rem}
+  #stepComputed .stepReportTable th,#stepComputed .stepReportTable td{padding:.4rem .16rem}
+  #stepComputed .stepReportTable td{overflow-wrap:normal}
+}
+@media(max-width:700px){
+  .proofMethods,#stepQuotes{grid-template-columns:1fr;gap:10px;margin:10px 0}
+  #evidence .proofOriginal,#evidence .proofSource,#evidence .proofCard{padding:.85rem}
+  .proofSelect{gap:8px;display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .proofSelect select{min-width:0;width:100%}
+  .proofChoices{grid-column:1/-1}
+  .proofOptions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #evidence .proofOptions button{font-size:.88rem;padding:.4em .1em}
+  #evidence .proofOptions button:only-child{grid-column:1/-1;justify-self:start;padding:.5em .9em}
+}

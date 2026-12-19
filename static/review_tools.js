@@ -133,5 +133,57 @@
       finally{trigger.disabled=false;}
     });
   }
-  window.MathPathReviewTools={addLocator,contexts};
+  // Only display exact sentences from this round. Text may contain mathematical
+  // markup or instructions from a model, so never treat it as HTML.
+  function addTrace(box,round){
+    const trace=round?.trace;
+    if(trace?.version!==1||!round.roles||!Array.isArray(trace.items)||!trace.items.length)return;
+    const group=el(box,'details');group.className='step-evidence';
+    const wording=window.MathPathStepNotes.inspect(round.draft.argument,trace.items.length);
+    const check=item=>item.notes.length||wording[item.step-1].warning;
+    const missing=trace.items.filter(check).length;
+    el(group,'summary','按步查看合稿依据 · '+(missing?missing+' 步需要补查':trace.items.length+' 步均有原句编号'));
+    el(group,'p','下方原文取自两路初稿。编号只能定位原句，依据是否成立需要逐步核对。').className='muted';
+    for(const message of trace.warnings)el(group,'p',message).className='evidence-warning';
+    const pool=new Map();
+    for(const [prefix,key,title]of [['P','attempt','主攻'],['X','explore','探索']]){
+      window.MathPathRoundReview.split(round.roles[key].argument).forEach((s,i)=>{
+        pool.set(prefix+(i+1),{text:s,caption:title+' · 第 '+(i+1)+' 句'});
+      });
+    }
+    const numbered=(raw,n)=>raw.split(/\r\n?|\n/).filter(line=>{
+      const m=line.match(/^\s*(?:[-*]\s+)?(?:\*\*)?(?:第\s*([1-9]\d?)\s*步|[(（]([1-9]\d?)[)）]|([1-9]\d?)(?:、|\.\s))/u);
+      return m && Number(m[1]||m[2]||m[3])===n;
+    });
+    const picker=el(group,'div');picker.className='step-picker';
+    picker.setAttribute('role','group');picker.setAttribute('aria-label','选择需要核对的步骤');
+    const content=el(group,'div');content.setAttribute('aria-live','polite');
+    function draw(entry){
+      for(const b of picker.children)b.setAttribute('aria-pressed',String(Number(b.value)===entry.step));
+      content.replaceChildren();
+      for(const [caption,text] of [['原稿',round.problem],['合稿',round.draft.argument]]){
+        const more=caption==='合稿'?wording[entry.step-1].body:'';
+        const lines=more?[more]:numbered(text,entry.step);
+        el(content,'strong',caption);
+        el(content,'p',lines.length?lines.join('\n'):'请展开完整推导核对这一步。');
+      }
+      const surface=wording[entry.step-1];
+      if(surface.warning==='brief'){
+        el(content,'p','这段可能只写了判断。请对照初稿，找出具体算式或理由。').className='evidence-warning';
+      }
+      for(const note of entry.notes)el(content,'p',note).className='evidence-warning';
+      for(const key of entry.refs){
+        const source=pool.get(key);
+        if(!source){el(content,'p','未找到这条来源。').className='evidence-warning';continue;}
+        const line=el(content,'blockquote');
+        el(line,'strong',source.caption+' · '+key);el(line,'p',source.text);
+      }
+    }
+    for(const entry of trace.items){
+      const b=button(picker,'第 '+entry.step+' 步'+(check(entry)?' · 补查':''),()=>draw(entry));
+      b.value=String(entry.step);
+    }
+    draw(trace.items.find(check)||trace.items[0]);
+  }
+  window.MathPathReviewTools={addLocator,contexts,addTrace};
 })();

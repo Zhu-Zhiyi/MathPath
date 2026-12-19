@@ -45,7 +45,12 @@
       const details=node('details',undefined,composer);details.className='desktop-generation-options';node('summary','生成选项',details);
       if(opts){details.append(opts);if(submit)document.getElementById('goal-form').append(submit);}
       const info=document.querySelector('.composer-notes');if(info){const d=node('details',undefined,composer);d.className='desktop-generation-options';node('summary','说明与来源',d);d.append(info);}
-      const examples=document.querySelector('.example-tools');if(examples)details.append(examples);
+      const examples=document.querySelector('.example-tools');
+      if(examples){
+        const label=examples.querySelector('label');
+        if(label)label.textContent='离线样例 · 无需配置模型';
+        document.getElementById('goal-form').after(examples);
+      }
       document.getElementById('generate-button')?.addEventListener('click',()=>{requested=true;});
       document.getElementById('example-button')?.addEventListener('click',()=>{requested=true;setView('study');});
       const title=document.getElementById('current-history-title');
@@ -95,7 +100,7 @@
   }
   const bottom=node('div',undefined,sidebar);bottom.className='desktop-side-bottom';
   const preferences=node('button','设置',bottom);preferences.type='button';preferences.onclick=()=>window.MathPathAppearance?.open();
-  const badge=node('small','MathPath · v0.6.17',bottom);
+  const badge=node('small','MathPath · v0.6.18',bottom);
   if(header)header.classList.add('desktop-old-header');
   const lectures=document.querySelector('.lecture-library');if(lectures){const d=node('details',undefined,page);d.className='desktop-classroom-library';node('summary','我的课堂',d);d.append(lectures);page.prepend(d);}
   if(innerWidth<=600)collapse(true);

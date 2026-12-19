@@ -26,7 +26,7 @@ import webbrowser
 from uuid import uuid4
 
 APP_NAME = "MathPath"
-APP_VERSION = "0.6.17"
+APP_VERSION = "0.6.18"
 RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
 
@@ -268,7 +268,8 @@ def self_test(server: LocalServer) -> dict:
     review_page = server.request("static/review.html")
     assert all(field in review_page for field in
                (b'id="exerciseView"', b'id="omissionView"', b'id="cautious"', b"MathPathSourceModel",
-                b"MathPathCourse", b"MathPathSourceGuard", b"MathPathRoundReview")), "course-workbench"
+                b"MathPathCourse", b"MathPathSourceGuard", b"MathPathRoundReview", b"MathPathEvidence",
+                b"MathPathLocator", b"MathPathStepNotes", b'id="stepContext"')), "course-workbench"
     assert len(server.request("static/app.js")) > 1000, "javascript-resource"
     assert len(server.request("static/style.css")) > 1000, "css-resource"
     assert len(server.request("static/vendor/katex/katex.min.js")) > 100000, "offline-katex-script"
@@ -1255,10 +1256,23 @@ def desktop_window(server: LocalServer, directory: Path, smoke: bool = False) ->
                     get('standardAdvice').textContent.includes('优先核对');
                 get('omitReference').click();
                 const restore=title===get('omissionCandidate').textContent;
+                get('round').click();
+                get('openSteps').click();
+                get('stepOptions').querySelector('[value="3"]').click();
+                const references=get('stepTopic').options.length===18 &&
+                    get('stepContext').querySelectorAll('li').length===5 &&
+                    get('stepQuotes').querySelectorAll('blockquote p').length>0;
+                get('stepBad').click();
+                const variant=get('stepOptions').children.length===1 && get('stepLength').hidden;
+                get('stepGood').click();
+                const restoredStep=get('stepOptions').children.length===5 &&
+                    get('stepOptions').querySelector('[aria-pressed=true]').value==='3';
+                get('stepsToRoles').click();
+                const roles=!get('evidence').hidden ? false : get('round').getAttribute('aria-pressed')==='true';
                 el('course-close').click();
                 const closed=!dialog.open;
-                return {ok:six&&question&&answer&&removed&&restore&&closed,
-                        six,question,answer,removed,restore,closed};
+                return {ok:six&&question&&answer&&removed&&restore&&closed&&references&&variant&&restoredStep&&roles,
+                        six,question,answer,removed,restore,closed,references,variant,restoredStep,roles};
             })()""")
             result.update({"course_window": course_checks, "window": "ok", "webview2": version, "dom_loaded": True,
                            "dom_nodes": observed["nodes"], "numbered_lesson": True, "sidebar_disclosure_indices_ui": True, "sidebar_index_main_navigation": True, "central_lesson_in_viewport": True, "separate_study_chat_model_choices": True,

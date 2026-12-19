@@ -2,11 +2,17 @@
 
 数学学习者读到一段模型生成的证明时，需要知道复核者究竟检查了哪一步。MathPath 保存原题、推导、关键假设和复核意见，让读者定位原句、查看上下文，并在适用时用程序独立验算。
 
+**[逐步核对合稿依据](https://zhu-zhiyi.github.io/MathPath/?align=evidence&item=A1r&step=3) · [开题基础与个人贡献](evals/PROJECT.md) · [查看新题实验](evals/revision/README.md)**
+
 **[核对四岗原稿](https://zhu-zhiyi.github.io/MathPath/?align=round) · [试用部分配对](https://zhu-zhiyi.github.io/MathPath/?align=partial) · [使用自己的材料](https://zhu-zhiyi.github.io/MathPath/?align=own) · [复算论文](https://zhu-zhiyi.github.io/MathPath/?align=paper) · [完整功能](USER_GUIDE.md)**
 
-**[下载 Windows 课程预览版 0.6.17](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.17-nlp.1)** · [习题与解析](https://zhu-zhiyi.github.io/MathPath/?align=lesson) · [删掉原句再试一次](https://zhu-zhiyi.github.io/MathPath/?align=source&item=T14-4&drop=1)
+**[下载 Windows 课程预览版 0.6.18](https://github.com/Zhu-Zhiyi/MathPath/releases/tag/v0.6.18-nlp.1)** · [习题与解析](https://zhu-zhiyi.github.io/MathPath/?align=lesson) · [删掉原句再试一次](https://zhu-zhiyi.github.io/MathPath/?align=source&item=T14-4&drop=1)
 
 Windows 用户可下载安装程序或解压便携包，打开侧栏「原句复核」。也可单独下载同一版本的 `MathPath.html`，用浏览器离线打开。两种入口均可复查已存记录。生成新推导才需要配置模型。课程版是独立的预发布版本，程序未做 Windows 代码签名。校验方法见[安装说明](USER_GUIDE.md)。
+
+## 合稿说「相消」，到底消去了什么？
+
+打开[求和题第 3 步](https://zhu-zhiyi.github.io/MathPath/?align=evidence&item=A1r&step=3)，核对有限和末尾两个负项的分母。切换「改动一步」后，最终极限仍相同。读者可以沿分步合稿列出的编号回看两份初稿，再点「逐条查看复核意见」找出复核者核对的是哪一句。若意见只评价全篇，分步定位可能留空。每一步都可以展开完整原文。打开「在本页复算论文的两项结果」还可查看全部变化并逐题追查。
 
 ## 从课堂到复核
 
@@ -23,6 +29,7 @@ Windows 用户可下载安装程序或解压便携包，打开侧栏「原句复
 
 | 读者可以核对的问题 | 数据与结果 |
 |---|---|
+| [合稿保留了哪些计算？](https://zhu-zhiyi.github.io/MathPath/?align=evidence&item=A1r&step=3) | 18 道新题共享初稿。普通合稿、只要求扩写、分步合稿分别保留 38、36、76 步依据，共 90 步。分步定位在 558 条复核意见中正确处理 440 条，原方法为 393 条。相同留空规则下首选命中比 BM25 少 1 条。[结果、反例和离线复算](evals/revision/README.md) |
 | [原句缺失，提示会误指吗？](https://zhu-zhiyi.github.io/MathPath/?align=source&item=V10-8&drop=1) | 留出 24 个主题。删掉原句后，仍突出一句的次数从 208/288 降至 33/288。删掉其他句时，谨慎提示也放弃了一些正确建议。同样提示 230 条，按分差和按逻辑回归得分平均找对 141.7 和 149.6 条，差值的区间包含零。[方案、完整对照与失败案例](evals/source_check/README.md) |
 | [哪一步开始出错？](https://zhu-zhiyi.github.io/MathPath/?round=compare) | 同一模型经应用接口运行 48 轮。快速和四岗均命中 24/24 份，平均等待分别为 84.3 秒和 132.6 秒。[逐稿记录与复算](evals/paired/README.md) |
 | [两条意见为什么配错了？](https://zhu-zhiyi.github.io/MathPath/?align=priority&item=T19-8) | 在 24 个新主题上，逐条排序找回 211/288 个来源，整轮配对找回 249/288 个。旧提醒之外再看 6 条分歧，可多看到 1 处错配。[材料与等量对照](evals/triage/README.md) |
@@ -33,6 +40,11 @@ Windows 用户可下载安装程序或解压便携包，打开侧栏「原句复
 以下命令只读仓库里的材料。Python 3.10 及以上、Node.js 22 或 24 即可，无需安装额外包或填写密钥。
 
 ```sh
+python evals/revision/verify.py
+node evals/revision/evaluate.cjs --check
+node evals/revision/followup.cjs --check
+node evals/revision/policy.cjs --check
+python evals/revision/verify_policy.py
 python evals/paired/score.py
 python evals/paired/constructions.py
 node evals/triage/evaluate.cjs --check
@@ -145,7 +157,7 @@ python evals/verify_defense.py
 python evals/check_circulant.py
 node evals/claim_ranking/evaluate.cjs
 node evals/review_checks.cjs
-node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs tests/triage.cjs tests/paired_witness.cjs tests/partial.cjs tests/source_check.cjs
+node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs tests/triage.cjs tests/paired_witness.cjs tests/partial.cjs tests/source_check.cjs tests/round_locator.cjs tests/step_notes.cjs
 node web/build.cjs --check
 .\.venv\Scripts\python.exe -B tests/run_offline.py
 ```
@@ -158,6 +170,7 @@ node web/build.cjs --check
 npm install --no-save --package-lock=false playwright@1.62.1
 $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 $env:MATHPATH_TEST_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+node tests/frontend_evidence.cjs
 node tests/frontend_review.cjs
 node tests/frontend_alignment.cjs
 node tests/frontend_triage.cjs
@@ -170,10 +183,12 @@ node tests/frontend_v03.cjs
 node tests/frontend_v04.cjs
 ```
 
+分步合稿与“最近学习”的联通测试见[新实验说明](evals/revision/README.md)。运行 `python -m pip install -r evals/paired/requirements-trace.txt` 后，可用 `python -B evals/revision/collect.py --replay` 复核模型请求，再运行 `python -B tests/step_bridge.py` 检查应用页面。回放只在本地读取已保存的输出。
+
 如需检验从本机应用打开复核页，请安装[回放依赖](evals/paired/requirements-trace.txt)并在同一虚拟环境运行 `python -B tests/round_bridge.py`。脚本将两份公开记录恢复到临时目录，核对请求摘要，再通过浏览器检查复核、手动修正和导出。详见[流程与命令](evals/partial/README.md)。
 
 ## 分工与来源
 
-本分支维护 MathPath v0.6.17 课程预览版。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助。模型参与的界面审查、固定题目的四岗实测与用户试用分开记录。
+本分支维护 MathPath v0.6.18 课程预览版。项目实现涵盖工作区、模型调用、结果保存、推导回查、引文上下文、文本排序实验和五点组枚举。已有的独立 do-math 角色实验与应用运行情况分别说明。代码与文案制作有 AI 辅助。模型参与的界面审查、固定题目的四岗实测与用户试用分开记录。
 
 集成包保留上游许可。[do-math](https://github.com/MegasKomnenos/do-math/tree/c8f1c42bd021c1e5330819838dddc44e6b4e9199) 基于 MPL 2.0，包含本地运行修复和中性的数学写作指导。[math-lab](https://github.com/Joe975/math-lab/tree/7a8e964372aa41a133dfa4168cb1f68787d0fdb2) 基于 MIT，固定为该版源代码存档。具体校验值见 [research_engines.py](research_engines.py)。公式展示采用 [KaTeX](static/vendor/katex/LICENSE.txt)。

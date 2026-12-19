@@ -39,6 +39,7 @@
           <span id="entryCounts" class="caption"></span>
         </div>
         <p class="secondary" id="assignmentHelp">原句和意见一样多，且一一对应。关系不确定时请选择逐条查找。</p>
+        <label class="batchCondition" id="stepChoice" hidden><input type="checkbox" id="stepReview"><span>分步定位 · 跳过单独的首错编号，整体评价可能留空。适合按步核对的推导。</span></label>
         <label class="batchCondition" id="conditionLine"><input type="checkbox" id="confirmBatch"><span id="confirmLabel">我确认这轮材料完整，每条论断恰有一条意见。</span></label>
         <div class="actions">
           <button id="assign" class="primary">整轮配对</button>
@@ -52,6 +53,7 @@
             <h1 id="deskTitle" tabindex="-1">复核记录</h1>
           </div>
           <div class="entryBar">
+            <button id="returnEvidence" class="linkbutton" hidden>返回合稿对照</button>
             <button id="editSource" class="linkbutton">返回材料</button>
             <button id="roundPacket" class="linkbutton" hidden>下载原稿与意见</button>
             <button id="resetDesk" class="linkbutton">清空</button>

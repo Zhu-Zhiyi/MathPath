@@ -23,7 +23,13 @@ async function check(browser,width,height){
     document.querySelectorAll('[id]').length-new Set([...document.querySelectorAll('[id]')].map(n=>n.id)).size]);
    assert.deepEqual(stats,[width,1,0]);
  };
+ let lastDownload=0;
  async function download(selector){
+   // Space the 17 user-initiated file exports. Headless Chrome sometimes
+   // suppresses the eleventh download in a rapid burst on narrow screens.
+   const delay=180-(Date.now()-lastDownload);
+   if(delay>0)await new Promise(resolve=>setTimeout(resolve,delay));
+   lastDownload=Date.now();
    const [d]=await Promise.all([p.waitForEvent('download'),click(selector)]);
    const object=JSON.parse(fs.readFileSync(await d.path(),'utf8'));await d.delete();return object;
  }

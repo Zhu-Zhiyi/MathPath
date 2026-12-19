@@ -1,0 +1,40 @@
+<section id="evidence" hidden aria-labelledby="stepTitle">
+  <div class="proofTop">
+    <p class="overline">四岗协作　/　逐步核对</p>
+    <button class="linkbutton" type="button" id="stepsToRoles">返回岗位分工</button>
+  </div>
+  <h1 id="stepTitle" tabindex="-1">两路初稿给出的理由，合稿里还在吗？</h1>
+  <p class="lead">同一对初稿交给两种合稿方式。选一步，比较正文写出了哪些依据，再回到初稿核对。</p>
+  <details id="computeDetails">
+    <summary>在本页复算论文的两项结果</summary>
+    <p class="secondary">按同一份逐句标注统计依据，再用本机浏览器重新定位复核意见。只读取内置的 18 道题，不发送材料。</p>
+    <button type="button" id="stepCompute" class="linkbutton">开始复算</button>
+    <span id="stepComputeStatus" role="status" class="secondary"></span>
+    <div id="stepComputed"></div>
+  </details>
+  <div class="proofSelect">
+    <label for="stepTopic">题目</label>
+    <select id="stepTopic"></select>
+    <div class="proofChoices" role="group" aria-label="选择输入稿件">
+      <button id="stepGood" aria-pressed="true">参考稿</button>
+      <button id="stepBad" aria-pressed="false">改动一步</button>
+    </div>
+  </div>
+  <article class="proofOriginal">
+    <p id="stepQuestion"></p>
+    <div class="proofOptions" id="stepOptions" role="group" aria-label="选择原稿步骤"></div>
+    <div id="stepSentence" aria-live="polite"></div>
+    <p id="stepExpected"></p>
+    <details id="proofContext"><summary>查看原稿五步</summary><div id="stepContext"></div></details>
+  </article>
+  <div class="proofMethods" id="stepColumns" aria-live="polite"></div>
+  <section class="proofSource">
+    <h2 id="stepTrail"></h2>
+    <p id="stepTrailInfo" class="secondary"></p>
+    <div id="stepQuotes"></div>
+    <details id="stepOriginals"><summary>核对两路初稿全文</summary><div id="stepFull" class="proofMethods"></div></details>
+    <details id="stepLength"><summary>如果只要求多写一些，会怎样？</summary><div id="stepVerbose"></div></details>
+  </section>
+  <p class="studyNote">材料来自 18 道题的真实应用输出。参考稿逐步查依据，改动稿只核对首次错误的判别理由。正文标注由语言模型辅助整理，未做独立人工复标。引用编号可定位原句，不能证明内容正确。</p>
+  <p id="stepError" role="alert"></p>
+</section>

@@ -42,7 +42,7 @@ def build():
             path = EXTENSION / name
             if path.is_symlink() or not path.resolve().is_relative_to(EXTENSION.resolve()): raise RuntimeError("Unexpected extension path")
             zipped.write(path, "mathpath-canvas/" + name)
-    report = {"extension_version":"0.4.10", "backend":"MathPath 0.6.17 desktop with screenshot notes", "sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),
+    report = {"extension_version":"0.4.10", "backend":"MathPath 0.6.18 desktop with screenshot notes", "sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),
               "files":names, "private_data_included":False, "live_canvas_acceptance":"not performed"}
     (output / "package-check.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(str(archive))
