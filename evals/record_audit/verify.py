@@ -5,6 +5,7 @@ from statistics import mean
 from corpus import archive, read, split
 from numeric import METHODS, bounds, compute, contrast, retrain, strip
 import witness
+import exact
 
 
 def verify_subjects(result):
@@ -214,5 +215,6 @@ if __name__ == "__main__":
     verify_rank(result, data)
     verify_rank(result, data, True)
     verify_subjects(result)
+    exact.verify(result)
     retrain(result["weights"])
     print("Training weights reproduced. All independent numerical checks passed.")
