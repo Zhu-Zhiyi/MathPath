@@ -1,0 +1,120 @@
+/* Import and read the same pairings in a compact list/detail view. */
+.entryBar,.modeControl,#resultBar,.deskHero,#subsetControls{display:flex;align-items:center;flex-wrap:wrap;gap:5px 18px}
+.entryBar{margin:10px 0 0}
+.entryBar .primary{font-size:15px;padding:8px 17px}
+#entryTitle label{cursor:pointer}
+#entryDocs>label,#reviewSelect label{display:block;font-weight:600;padding:12px 0 6px}
+#entryDocs select{width:100%}
+#entryDocs .actions{gap:6px 21px}
+#entryDocs .actions label{cursor:pointer}
+#entryDocs textarea,#batchReasons{line-height:1.55}
+#batchPanel>summary{font-size:17px;color:var(--blue)}
+#batchSetup{padding-bottom:12px}
+#batchSetup .modeControl{margin:15px 0 7px}
+#batchSetup .modeControl label,#subsetControls label{margin:0}
+#batchSetup select,#subsetControls select,#mobileOpinion{padding:7px 10px;min-width:0;font-size:15px}
+#batchSetup .batchCondition{font-size:15px}
+#resultBar,.deskHero{justify-content:space-between}
+#resultBar{padding:7px 0}
+#resultBar .entryBar,.deskHero .entryBar{margin:0}
+#resultBar .primary{font-size:14px}
+#resultBar #batchStatus{margin:3px 0;max-width:100%}
+#batchList .sourceQuote>span{display:none}
+#batchList .nearby,#unused{font-size:14px;margin-top:8px}
+.nearby .emphasis{background:#ebf3ff;border-left:3px solid #184eaa}
+#batchList .nearby p{padding:7px 10px}
+#batchList .truth{font-size:15px;padding:.5em 0}
+.correct,.pinned{color:#10644e}
+#unusedRows{padding-left:2.5em;overflow-wrap:anywhere}
+#unusedRows>li{padding:5px 0}
+#own.reading #entryTitle,#own.reading #entryDocs,#own.reading #batchSetup,
+#own.reading #batchPanel>summary,#own.reading #importStatus,#own.reading:not([hidden])~#lookup{display:none}
+#own.reading .custom,#own.reading #batchPanel{margin:0;padding:0;border:none;background:transparent}
+.deskHero .entryBar{align-self:center}
+#deskTitle{font-size:clamp(23px,2.5vw,32px);line-height:1.34;margin:5px 0}
+#deskTitle:focus{outline:none}
+#deskIntro{max-width:74em;color:var(--sub)}
+#subsetControls{gap:8px 13px;margin:12px 0 3px}
+#subsetControls label{font-size:14px;margin:0}
+#subsetTopic{max-width:min(23em,100%)}
+#subsetResult{font-size:15px;color:var(--navy);background:#e4effe;padding:7px 12px;border-left:3px solid var(--blue);margin-top:10px}
+.reading #batchFilters{margin:0 0 10px;gap:6px}
+.reading #batchFilters button{font-size:14px;padding:4px 11px}
+.reading .deskBody{display:grid;grid-template-columns:minmax(205px,30%) minmax(0,1fr);background:white;
+  border:1px solid #ccd8e7;border-radius:9px;overflow:hidden}
+#deskPicker{min-width:0;background:#f9fbff;border-right:1px solid var(--hair)}
+.pairNav,#pairOutline button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:10px 17px}
+.pairNav{font-size:13px;color:var(--sub);background:#eff4fa}
+#pairOutline{max-height:min(52vh,540px);min-height:200px;overflow:auto;overscroll-behavior:contain}
+#pairOutline button{width:100%;text-align:left;border-top:1px solid #e4ebf4;line-height:1.55;
+  border-radius:0;box-shadow:inset 4px 0 transparent;font-size:15px;font-weight:600;color:var(--navy)}
+#pairOutline button:last-child{border-bottom:1px solid #e4ebf4}
+#pairOutline button[aria-pressed=true]{background:#e3efff;box-shadow:inset 4px 0 var(--blue);color:#103e86}
+#pairOutline button:focus-visible{outline-offset:-4px}
+#pairOutline button:hover{background:#eaf2fe;text-decoration:none}
+#pairOutline small{font-size:13px;font-weight:400;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+  display:block;grid-column:1/-1;color:#4c627f}
+#mobileOpinion{display:none}
+.reading #batchList{margin:0;min-width:0}
+.reading #batchList>li{border:0;padding:21px 25px}
+.reading #batchList>li:not(.current){display:none}
+.reading #batchList>li>strong{font-size:20px;line-height:1.4;color:var(--navy)}
+.reading #batchList p.reviewBody{font-size:17px;line-height:1.65;margin:12px 0;color:#253e5c;white-space:pre-wrap}
+.reading #batchList .sourceQuote{padding:13px 16px;border-left:3px solid var(--blue);background:#eff5fd;
+  font-size:17px;line-height:1.67;margin:12px 0}
+.reading #batchList .sourceQuote>span{display:block;font-weight:600;color:var(--blue);font-size:14px}
+.reading #batchList .actions{gap:4px 19px}
+.reading #batchList .switchClaim{margin:6px 0}
+.reading #unused{border-top:1px solid var(--hair);margin-top:14px}
+#deskFoot{margin:6px 0}
+@media(max-width:820px){
+  #pairOutline button,.pairNav{padding:10px 12px}
+  .reading #batchList>li{padding:16px}
+  #batchSetup .modeControl{gap:4px 10px}
+  #subsetTopic{width:calc(100% - 54px);max-width:100%}
+}
+@media(max-width:650px){
+  .entryBar{gap:4px 12px}
+  #deskPicker{border:0;border-bottom:1px solid var(--hair);padding:10px 14px}
+  #pairOutline,.pairNav{display:none}
+  #mobileOpinion{display:block;width:100%;font-weight:600}
+  .reading .deskBody{display:block}
+  .reading #batchList>li{padding:13px 14px}
+  .reading #batchList p.reviewBody,.reading #batchList .sourceQuote{font-size:16px;margin:9px 0}
+  #batchSetup .modeControl label{width:100%}
+  #resultBar,.deskHero{gap:3px}
+  #resultBar .entryBar,.deskHero .entryBar{gap:3px 14px}
+  #subsetControls{gap:4px 9px}
+  #subsetControls label{font-size:13px}
+  #batchPanel #subsetControls label{margin:0}
+  #subsetTopic{width:calc(100% - 48px)}
+  #deskIntro,#deskFoot{font-size:13px}
+  #resultBar .primary{padding:7px 12px}
+  #entryDocs .actions{gap:2px 15px}
+}
+
+#own.reading mark{background:#ffe99e;color:#272716;border-radius:2px}
+#own.reading #deskOrigin{display:block}
+#own.reading .comparePair p{font-size:16px}
+#batchPanel #subsetControls>label{margin:0}
+#batchPanel .comparePair .linkbutton{text-align:left}
+.insideRound header,.insideRound footer,.insideRound #about,.insideRound #feedback,
+.insideRound #deskHeader #resetDesk,.insideRound #entryTitle .entryBar,.insideRound #clear{display:none!important}
+.insideRound main{padding-top:16px}
+
+#coverageStudy{margin-top:5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+#coverageStudy>summary{font-size:14px;padding:7px 0}
+.coverageGrid{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:12px 27px;
+  padding:14px 20px 16px;background:white;border-radius:7px;margin-bottom:12px;align-items:center}
+.coverageGrid figure{margin:0}
+#coveragePlot{display:block;width:100%;max-height:202px}
+#coveragePlot text{font-size:15px;fill:#395372}
+.coverageGrid figcaption{font-size:13px;text-align:center;color:var(--sub)}
+.coverageGrid figcaption span{color:#1657b6;font-weight:600}
+.coverageGrid p{margin:5px 0;font-variant-numeric:tabular-nums}
+#coverOther{font-size:14px}
+#coverOther button{margin-left:10px;padding:4px 1px}
+#coverOther button[aria-pressed=true]{text-decoration:underline}
+#batchList .whyShift{margin-top:10px}
+@media(max-width:780px){.coverageGrid{grid-template-columns:1fr;gap:8px;padding:10px 11px}
+#coveragePlot text{font-size:17px}.coverageGrid figcaption{font-size:12px}}

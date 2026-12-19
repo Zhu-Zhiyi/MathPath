@@ -120,17 +120,20 @@
     scroll($('items').firstElementChild);
   }
   $('query').value=demo;
-  $('example').onclick=()=>chooseMode(false);$('personal').onclick=()=>chooseMode(true);
+  $('example').onclick=()=>chooseMode(false);$('personal').onclick=()=>{
+    if(custom&&$('own').classList.contains('reading'))$('editSource').click();
+    else{chooseMode(true);countEntries();}
+  };
   for(const [id,value] of Object.entries(prompts)) $(id).onclick=()=>{
     demo=value;$('query').value=value;resetRank();locate();
   };
-  $('query').oninput=()=>{if(custom)chosenReview=null;resetRank();};
+  $('query').oninput=()=>{if(custom){chosenReview=null;edited=true;ticket++;}resetRank();};
   $('query').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();locate();}};
   $('locate').onclick=locate;
   $('showAll').onclick=()=>{visible+=8;draw();};
-  $('statements').oninput=()=>{ticket++;ids=[];cancelBatch();$('importStatus').textContent='内容已编辑，后续按文字查找。';resetRank();};
+  $('statements').oninput=()=>{markEdited();ids=[];cancelBatch();$('importStatus').textContent='内容已编辑，后续按文字查找。';resetRank();};
   $('clear').onclick=()=>{
-    ticket++;manual='';$('query').value='';$('statements').value='';ids=[];reviews=[];chosenReview=null;
+    ticket++;edited=false;currentMaterial=null;$('assignmentMode').value='complete';manual='';$('query').value='';$('statements').value='';ids=[];reviews=[];chosenReview=null;
     manualBatch();$('batchPanel').open=false;
     $('reviews').replaceChildren();$('reviewSelect').hidden=true;$('importStatus').textContent='已清空材料。';resetRank();
   };
@@ -146,26 +149,24 @@
       if(file.size>2*1024*1024)throw new Error('文件超过 2 MB，请改为粘贴关键句。');
       const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
       if(current!==ticket||!custom)return;
-      const rows=data.claims;
+      const rows=data?.claims;
       if(!Array.isArray(rows)||!rows.length||rows.length>60)throw new Error('文件需包含 1 到 60 项 claims。');
       if(kind==='record'){
         if(rows.length<2||rows.some(t=>!t||typeof t.statement!=='string'||!t.statement.trim()||t.statement.length>6000))
           throw new Error('record.json 需至少两条有效陈述，每条最多 6,000 字。');
         const raw=rows.map(r=>r.statement.trim().replace(/[\r\n]+/g,' ')).join('\n');
         if(raw.length>64000)throw new Error('材料过长，请改为粘贴关键句。');
-        ids=rows.map(r=>typeof r.id==='string'?r.id.trim():'');
+        if(rows.some(r=>r.id!=null&&(typeof r.id!=='string'||r.id.length>512)))throw new Error('原句编号应为不超过 512 字的文字。');
+        markEdited();ids=rows.map(r=>typeof r.id==='string'?r.id.trim():'');
         $('statements').value=raw;cancelBatch();resetRank();
         $('importStatus').textContent='已读取 '+rows.length+' 条陈述。配对时请用同一轮的复核文件。';
       }else{
         if(rows.some(t=>!t||typeof t.reason!=='string'||!t.reason.trim()||t.reason.length>4000))
           throw new Error('每条意见需要有效的 reason，长度不超过 4,000 字。');
-        reviews=rows.map(t=>({claim:typeof t.claim==='string'?t.claim.trim():'',reason:t.reason.trim()}));
-        cancelBatch();
-        $('batchReasons').value=reviews.map(t=>t.reason.replace(/[\r\n]+/g,' ')).join('\n');
-        $('batchReasons').readOnly=true;$('useManual').hidden=false;
-        $('batchSource').textContent='取自复核文件，保留编号';
-        $('reviews').replaceChildren(...reviews.map((t,i)=>new Option((i+1)+' · '+t.reason.slice(0,65),String(i))));
-        $('reviewSelect').hidden=false;selectReview();
+        if(rows.some(r=>r.claim!=null&&(typeof r.claim!=='string'||r.claim.length>512)))throw new Error('意见编号应为不超过 512 字的文字。');
+        if(rows.map(r=>r.reason.trim()).join('\n').length>64000)throw new Error('意见过长，请分轮处理。');
+        markEdited();reviews=rows.map(t=>({claim:typeof t.claim==='string'?t.claim.trim():'',reason:t.reason.trim()}));
+        cancelBatch();populateReviews();
         $('importStatus').textContent='已读取 '+rows.length+' 条意见。若编号唯一，则优先按编号定位。';
       }
     }catch(e){
@@ -353,37 +354,67 @@
     $('familyResult').hidden=true;$('familyError').textContent='';$('ring').replaceChildren();$('totals').open=false;
     setDistances(C.original);$('feedback').open=false;window.scrollTo(0,0);
   };
-  let generation=0;
+  let generation=0,currentMaterial=null,edited=false;
   const batch=globalThis.MathPathBatch({$,item,mark});
-  function cancelBatch(clearCheck=true) {
+  function chosenMode(){return $('assignmentMode').value;}
+  function countEntries(){
+    const n=lines().length,m=$('batchReasons').readOnly?reviews.length:
+      $('batchReasons').value.split(/\r?\n/).filter(t=>t.trim()).length;
+    $('entryCounts').textContent=n+' 句原文 · '+m+' 条意见';
+  }
+  function modeUI(){
+    const mode=chosenMode();
+    $('conditionLine').hidden=mode==='independent';
+    $('confirmLabel').textContent=mode==='partial'?'我确认每条意见对应一句，且没有两条意见指向同一句。':
+      '我确认这轮材料完整，每条论断恰有一条意见。';
+    $('assignmentHelp').textContent=mode==='independent'?'不同意见可以指向同一句。缺少共同线索时可以留空。':
+      mode==='partial'?'不同意见指向不同原句，允许部分原句没有意见。多条意见可能说同一句时，请选逐条查找。':
+      '原句和意见一样多，且一一对应。关系不确定时请选择逐条查找。';
+    $('assign').textContent=mode==='independent'?'逐条查找':mode==='partial'?'部分配对':'整轮配对';
+    countEntries();
+  }
+  function cancelBatch(clearCheck=true){
     generation++;$('assign').disabled=false;
     if(clearCheck)$('confirmBatch').checked=false;
-    batch.clear();$('batchStatus').textContent='';
+    batch.clear();modeUI();
   }
-  function manualBatch() {
-    cancelBatch();$('batchReasons').readOnly=false;$('batchReasons').value='';
+  function manualBatch(){
+    $('batchReasons').readOnly=false;$('batchReasons').value='';
     $('useManual').hidden=true;$('batchSource').textContent='每行一条，顺序不限';
+    cancelBatch();
   }
+  function markEdited(){
+    ticket++;edited=true;currentMaterial=null;
+  }
+  function changeMode(){
+    ticket++;cancelBatch();
+    if(currentMaterial?.kind==='subset')currentMaterial=null;
+  }
+  $('assignmentMode').onchange=changeMode;
   $('confirmBatch').onchange=()=>cancelBatch(false);
-  $('useManual').onclick=()=>{manualBatch();$('batchReasons').focus();};
-  $('batchReasons').oninput=()=>cancelBatch();
-  $('assign').onclick=async()=>{
+  $('useManual').onclick=()=>{markEdited();manualBatch();$('batchReasons').focus();};
+  $('batchReasons').oninput=()=>{markEdited();cancelBatch();};
+  const statusError=message=>{
+    $('batchStatus').className='issue';$('batchStatus').textContent=message;
+    $('resultBar').hidden=false;
+  };
+  async function assign(meta={}){
     cancelBatch(false);
-    const id=generation, status=$('batchStatus');
-    status.className='issue';
-    if(!$('confirmBatch').checked){
-      status.textContent='请先核实一一对应条件。不确定时，请在下方逐条查找。';
+    const id=generation,status=$('batchStatus'),mode=chosenMode();
+    if(mode!=='independent'&&!$('confirmBatch').checked){
+      statusError('请先核实每条意见指向不同原句。不确定时，请选择逐条查找。');
       $('confirmBatch').focus();return;
     }
-    const source=lines(), records=$('batchReasons').readOnly?reviews:
+    const source=lines(),records=$('batchReasons').readOnly?reviews:
       $('batchReasons').value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean).map(reason=>({reason}));
-    try {
+    try{
       $('assign').disabled=true;
-      const iterator=globalThis.MathPathAlign.prepare(source,records,ids,model);
+      const iterator=globalThis.MathPathAlign.prepare(source,records,ids,model,mode);
       let step=iterator.next(),start=performance.now();
       status.className='secondary';
       while(!step.done){
         if(performance.now()-start>30){
+          $('resultBar').hidden=false;
           status.textContent='正在本机计算第 '+step.value+' 条意见…';
           await new Promise(done=>setTimeout(done,0));
           if(id!==generation)return;
@@ -393,18 +424,54 @@
       }
       batch.render(step.value,source,records,i=>{
         if($('batchReasons').readOnly){$('reviews').value=String(i);selectReview();}
-        else {chosenReview=null;$('query').value=records[i].reason;resetRank();}
+        else{chosenReview=null;$('query').value=records[i].reason;resetRank();}
         locate();$('query').focus();
-      });
-    }catch(e){status.textContent=e.message;status.className='issue';}
+      },{...meta,ids:ids.slice()});
+    }catch(e){if(id===generation)statusError(e.message);}
     finally{if(id===generation)$('assign').disabled=false;}
+  }
+  $('assign').onclick=()=>assign({...currentMaterial,compact:false});
+  function populateReviews(){
+    $('batchReasons').value=reviews.map(t=>t.reason.replace(/[\r\n]+/g,' ')).join('\n');
+    $('batchReasons').readOnly=true;$('useManual').hidden=false;
+    $('batchSource').textContent=reviews.some(t=>t.claim)?'按原文件编号优先关联':'取自当前材料';
+    $('reviews').replaceChildren(...reviews.map((t,i)=>new Option((i+1)+' · '+t.reason.slice(0,65),String(i))));
+    $('reviewSelect').hidden=false;selectReview();countEntries();
+  }
+  function prepareImport(){
+    const current=++ticket;
+    return ()=>current===ticket&&custom;
+  }
+  function canReplace(){
+    if(edited||!$('releaseAll').hidden||(!currentMaterial&&(
+      $('statements').value.trim()||$('batchReasons').value.trim()||(custom&&$('query').value.trim())||manual.trim()))||
+      currentMaterial?.kind==='own'){
+      return window.confirm('换一组材料会清空当前输入和手动调整。继续吗？');
+    }
+    return true;
+  }
+  function load(statements,records,mode,meta){
+    chooseMode(true);
+    ids=meta.ids||[];reviews=records;edited=false;currentMaterial={...meta,savedPins:undefined};
+    $('assignmentMode').value=mode;$('statements').value=statements.join('\n');
+    $('confirmBatch').checked=mode!=='independent'&&(meta.kind==='subset'||meta.savedPins!==undefined);
+    $('batchPanel').open=true;
+    $('importStatus').textContent=meta.title+'。'+meta.description;
+    populateReviews();
+    reader.remember();
+    assign(meta);
+  }
+  const reader=globalThis.MathPathReader({$,load,prepareImport,canReplace,editing:()=>chooseMode(true),
+    error:text=>{$('importStatus').textContent=text;}});
+  $('resetDesk').onclick=()=>{
+    $('clear').click();$('statements').focus();window.scrollTo(0,0);
   };
   const lookup=text=>{
     chooseMode(false);$('query').value=demo=text;resetRank();locate();
     $('query').focus();$('lookup').scrollIntoView({block:'center'});
   };
   const own=()=>{
-    chooseMode(true);$('batchPanel').open=true;$('statements').focus();
+    chooseMode(true);if($('own').classList.contains('reading'))$('editSource').click();countEntries();$('batchPanel').open=true;$('statements').focus();
     $('own').scrollIntoView({block:'start'});
   };
   const roles=globalThis.MathPathRoles({$,item,C,lookup});
@@ -424,6 +491,7 @@
   else if(!trial && url.get('align')==='priority')chooseMode(false,'priority');
   else if(!trial && url.get('round')==='1')chooseMode(false,'round');
   else if(!trial && ['1','paper'].includes(url.get('align')))chooseMode(false,'pair',url.get('align')==='paper');
+  else if(!trial)reader.start(url);
   // Do not restore personal text into a new trial.
   $('response').reset();
 })();

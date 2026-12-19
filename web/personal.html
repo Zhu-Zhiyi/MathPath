@@ -1,0 +1,109 @@
+<section id="own" hidden aria-labelledby="ownTitle">
+  <div id="entryTitle">
+    <p class="overline">本地文本检索</p>
+    <h1 id="ownTitle">这条复核意见对应哪一句？</h1>
+    <p class="lead">粘贴推导和意见，或读取本机文件。输入的文字只在当前页面处理。</p>
+    <div class="entryBar">
+      <label class="primary" for="chooseRound">读取推演或进度文件</label>
+      <input id="chooseRound" type="file" accept=".json,application/json" class="file">
+      <button class="linkbutton" id="sampleRound">试用四岗原稿</button>
+      <button class="linkbutton" id="samplePartial">试用部分配对</button>
+    </div>
+  </div>
+  <div class="custom">
+    <div id="entryDocs">
+      <label for="statements">待查论断 <span class="caption">每行一条，2 至 60 条</span></label>
+      <textarea rows="4" id="statements" autocomplete="off" maxlength="64000" placeholder="把推导中的关键句分行粘贴到这里"></textarea>
+      <div class="actions">
+        <label for="choose" class="linkbutton">读取 record.json</label>
+        <input type="file" class="file" id="choose" accept="application/json,.json">
+        <label for="chooseReview" class="linkbutton">读取 assessment.json</label>
+        <input type="file" class="file" id="chooseReview" accept="application/json,.json">
+        <button id="clear" class="linkbutton">清空材料</button>
+      </div>
+      <div id="reviewSelect" hidden><label for="reviews">选择复核意见</label><select id="reviews"></select></div>
+    </div>
+    <p id="importStatus" role="status"></p>
+    <details id="batchPanel">
+      <summary>同时查找多条意见</summary>
+      <div id="batchSetup">
+        <label for="batchReasons">本轮意见 <span class="caption" id="batchSource">每行一条，顺序不限</span></label>
+        <textarea id="batchReasons" rows="4" autocomplete="off" maxlength="64000" placeholder="每条意见占一行，或在上方读取 assessment.json"></textarea>
+        <div class="modeControl">
+          <label for="assignmentMode">查找方式</label>
+          <select id="assignmentMode" aria-describedby="assignmentHelp">
+            <option value="independent">逐条查找 · 同句可重复</option>
+            <option value="partial">部分配对 · 允许空出原句</option>
+            <option value="complete" selected>整轮配对 · 每句一条</option>
+          </select>
+          <span id="entryCounts" class="caption"></span>
+        </div>
+        <p class="secondary" id="assignmentHelp">原句和意见一样多，且一一对应。关系不确定时请选择逐条查找。</p>
+        <label class="batchCondition" id="conditionLine"><input type="checkbox" id="confirmBatch"><span id="confirmLabel">我确认这轮材料完整，每条论断恰有一条意见。</span></label>
+        <div class="actions">
+          <button id="assign" class="primary">整轮配对</button>
+          <button type="button" id="useManual" class="linkbutton" hidden>改为手动输入意见</button>
+        </div>
+      </div>
+      <div id="deskHeader" hidden>
+        <div class="deskHero">
+          <div>
+            <p id="deskOrigin" class="overline"></p>
+            <h1 id="deskTitle" tabindex="-1">复核记录</h1>
+          </div>
+          <div class="entryBar">
+            <button id="editSource" class="linkbutton">返回材料</button>
+            <button id="roundPacket" class="linkbutton" hidden>下载原稿与意见</button>
+            <button id="resetDesk" class="linkbutton">清空</button>
+          </div>
+        </div>
+        <p id="deskIntro" class="secondary"></p>
+        <div id="subsetControls" hidden>
+          <label for="subsetTopic">主题</label><select id="subsetTopic"></select>
+          <label for="subsetCount">保留意见</label><select id="subsetCount"></select>
+          <button id="subsetTruth" class="linkbutton" aria-pressed="false">对照原关联</button>
+        </div>
+        <p id="subsetResult" role="status"></p>
+        <details id="coverageStudy" hidden>
+          <summary>比较 24 个主题的全部选法</summary>
+          <div class="coverageGrid">
+            <figure><svg id="coveragePlot" viewBox="0 0 420 182" role="img"></svg>
+              <figcaption>每轮保留的意见数　<span>实线为联合配对</span>，虚线为逐条查找</figcaption>
+            </figure>
+            <div>
+              <p id="coverMetrics"></p>
+              <p id="coverTopic"></p>
+              <p id="coverOther"></p>
+              <p class="secondary">调整上方保留条数查看相应结果。下方只展示一种取法。图表汇总已有的 24 份记录，反复选取同一批文字。<a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026/evals/partial" rel="noreferrer noopener" target="_blank">复算方法</a></p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div id="resultBar" hidden>
+        <p id="batchStatus" role="status"></p>
+        <div class="entryBar">
+          <button id="enterDesk" class="linkbutton">逐项阅读</button>
+          <button type="button" id="releaseAll" class="linkbutton" hidden>解除所有手动固定</button>
+          <button type="button" id="saveProgress" class="linkbutton" hidden>保存进度（含正文）</button>
+          <button type="button" id="saveMap" class="primary" hidden>下载配对表</button>
+        </div>
+      </div>
+      <p id="batchHint" class="secondary" hidden>导出的配对表只含行号、来源和核对标记，不含正文。</p>
+      <div id="batchFilters" role="group" aria-label="筛选待核对的意见" hidden></div>
+      <p id="batchSummary" class="secondary" role="status" hidden></p>
+      <div class="deskBody">
+        <div id="deskPicker" hidden>
+          <div class="pairNav"><span>选择意见</span><span>对应原句</span></div>
+          <div id="pairOutline" role="group" aria-label="选择一条意见"></div>
+          <select id="mobileOpinion" aria-label="选择一条意见"></select>
+        </div>
+        <ol id="batchList" aria-label="逐条配对结果"></ol>
+      </div>
+      <details id="unused" hidden>
+        <summary id="unusedCount"></summary>
+        <ol id="unusedRows"></ol>
+      </details>
+      <p id="deskFoot" class="secondary" hidden>配对表仅含行号、来源和核对标记。文字相近不能证明数学结论成立。</p>
+    </details>
+  </div>
+</section>

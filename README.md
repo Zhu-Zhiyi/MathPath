@@ -2,14 +2,21 @@
 
 数学学习者读到一段模型生成的证明时，需要知道复核者究竟检查了哪一步。MathPath 保存原题、推导、关键假设和复核意见，让读者定位原句、查看上下文，并在适用时用程序独立验算。
 
-**[四岗实测记录](https://zhu-zhiyi.github.io/MathPath/?round=1) · [意见与原句配对](https://zhu-zhiyi.github.io/MathPath/?align=1) · [复算论文](https://zhu-zhiyi.github.io/MathPath/?align=paper) · [一分钟试用](https://zhu-zhiyi.github.io/MathPath/?trial=1) · [完整功能](USER_GUIDE.md)**
+**[核对四岗原稿](https://zhu-zhiyi.github.io/MathPath/?align=round) · [试用部分配对](https://zhu-zhiyi.github.io/MathPath/?align=partial) · [使用自己的材料](https://zhu-zhiyi.github.io/MathPath/?align=own) · [复算论文](https://zhu-zhiyi.github.io/MathPath/?align=paper) · [完整功能](USER_GUIDE.md)**
 
-## 论文中的两项新实验
+## 一分钟读完一条复核记录
+
+打开[四岗原稿](https://zhu-zhiyi.github.io/MathPath/?align=round)看「核查过程 2」。第 4 句给出五个点，第 5 句说明为什么能直接取差。若关注圆周距离是否折返，点「固定第 5 句」，再查看前后文。确认后可下载配对表，或保存含原文的进度文件，之后在「自己的材料」读取。也可以回到[四岗协作](https://zhu-zhiyi.github.io/MathPath/?round=1)查看这次推演中的分工与取舍。
+
+所有定位操作均在浏览器完成。下载仓库后，双击 [docs/index.html](docs/index.html) 也可以离线使用。完整应用生成新推导需要本机的模型连接，见下方启动说明。
+
+## 论文实验与数据
 
 | 读者可以核对的问题 | 数据与结果 |
 |---|---|
 | [哪一步开始出错？](https://zhu-zhiyi.github.io/MathPath/?round=compare) | 同一模型经应用接口运行 48 轮。快速和四岗均命中 24/24 份，平均等待分别为 84.3 秒和 132.6 秒。[逐稿记录与复算](evals/paired/README.md) |
 | [两条意见为什么配错了？](https://zhu-zhiyi.github.io/MathPath/?align=priority&item=T19-8) | 在 24 个新主题上，逐条排序找回 211/288 个来源，整轮配对找回 249/288 个。旧提醒之外再看 6 条分歧，可多看到 1 处错配。[材料与等量对照](evals/triage/README.md) |
+| [只收到部分意见，怎样找原句？](https://zhu-zhiyi.github.io/MathPath/?align=partial) | 同一批记录保留所有原句，若每轮 12 条意见只留 6 条，在所有选法上逐条命中 73.3%，部分配对命中 77.3%。16 个主题提高，7 个下降，1 个持平。[方法、适用条件与复算](evals/partial/README.md) |
 
 打开随机游走例子，先比较到达概率与吸收时间两句原文。点「对照原关联」再改写分数，页面会重算整轮。也可看[陪集例子](https://zhu-zhiyi.github.io/MathPath/?align=priority&item=T14-4)理解为什么两种方法有分歧时，需要读者来判断。
 
@@ -22,6 +29,8 @@ node evals/triage/evaluate.cjs --check
 python evals/triage/verify.py
 python evals/triage/audit.py
 node evals/triage/diagnostics.cjs
+node evals/partial/evaluate.cjs --check
+python evals/partial/leave_one.py
 ```
 
 另有[构造题补充检验](https://zhu-zhiyi.github.io/MathPath/?round=compare&case=construction)，用同样四个请求比较一次四岗和两次快速。点击点集，逐边核对红蓝、旋转与镜像。
@@ -32,11 +41,21 @@ node evals/triage/diagnostics.cjs
 2. 选「整轮配对」。如果每条论断恰有一条意见，另外几条评语也能帮助定位原句。例子里前两条意见都首选 A，为什么把第一条配给 C 更合适？点击相应的一行，再切换到「四句都改写」看它何时会失败。
 3. 在「复算论文」切换打分方法。页面读取本仓库的匿名特征，重新计算 29 份记录的全部配对。点「找一条改错的」可检查整轮方法的失误。完整过程在浏览器里运行，无需登录。下载后双击 [docs/index.html](docs/index.html) 也可离线使用。
 
-**用自己的材料**　可在「自己的材料」逐条查找，或展开「把一整轮意见配回上面的论断」。先填论断，再填同一轮的复核意见，每行一条。若有文件，可导入同一轮的 `record.json` 与 `assessment.json`。编号优先。仅在确定每句恰有一条意见时勾选整轮配对。点「换一句」可以固定正确对应并重算剩余意见。下载的配对表只包含行号、来源和核对标记。编辑输入或清空材料会清除手动固定项。
+### 用自己的材料
 
-**先查哪些配对**　工作台同时用排序器和字符 TF-IDF 为未固定的原句做整轮分配。点击「两法分歧」可对照选出的两句原文。「新增提醒」只保留原先没有同分、文字线索不足或改配提示的分歧。两种方法都可能出错，选择其中一句或点「换一句」时才会固定。可单条撤销，也可解除全部固定。筛选只改变展示范围，下载仍包含整轮，分歧项另存备选行号和同分标记。
+在[自己的材料](https://zhu-zhiyi.github.io/MathPath/?align=own)中逐行粘贴推导和意见，或分别读取同一轮的 `record.json` 和 `assessment.json`。已知引用优先。展开「同时查找多条意见」，按实际情况选择。
 
-整轮查找需要额外的结构条件。材料不完整或多条意见都在说同一句时，请保留逐条检索。
+| 已知条件 | 选项 |
+|---|---|
+| 多条意见可能在说同一句，或不清楚对应关系 | 逐条查找，允许重复选择同一句 |
+| 意见各指向一句且互不重复，有些原句没有意见 | 部分配对，保留没有关联的原句 |
+| 已确认每句都有一条意见，且恰好一一对应 | 整轮配对 |
+
+点「换一句」固定所选原文，联合配对只重算其余行。逐条查找与部分配对可手动选择「暂不关联」。点「逐项阅读」看前后文。修改原文或切换查找方式会重置手动选择。
+
+**先查哪些配对**　工作台同时用排序器和字符 TF-IDF 为未固定的原句做联合分配。点击「两法分歧」可并排比较两句原文。「新增提醒」只列出此前没有同分、文字线索不足或改配提示的分歧。两种方法都可能出错，只有读者确认后才会固定。筛选只改变展示范围，配对表仍包含整轮记录。
+
+**保存与导入**　「下载配对表」只记录行号、来源与提示，不能据此恢复原文。「保存进度」保存正文、原始编号和手动选择。可在另一台机器打开同一页面，点「读取推演或进度文件」继续。请妥善保管含正文的文件。工作台不会自动上传材料。
 
 ## 复算系统论文中的检索实验
 
@@ -91,7 +110,7 @@ python -m venv .venv
 
 - [快速推演](research_lab.py) 是默认方式。先保存草稿和关键前提，再把原题和草稿交给单独的复核请求。中断后可从已保存的草稿继续。
 - [四岗协作](research_lab.py) 让主攻和探索并行生成，合稿给出取舍依据，复核只读原题和合稿。新任务共四次生成。可在研究页查看每路的输出或导出 Markdown。见 [真实调用与手算验证](evals/DEFENSE.md)。
-- [复核工具](static/review_tools.js) 标明有限检查的范围，按文字定位原句，重复引文支持逐处看原文。过去的记录仍可读。
+- [复核工具](static/review_tools.js) 标明有限检查的范围，按文字定位原句，重复引文支持逐处看原文。点「逐条复核本轮推导」在本机打开本轮材料。也可点「下载本轮复核材料」再通过网页导入。过去的记录仍可读。
 - [研究引擎](research_engines.py) 提供可选的本机工具。math-lab 需要 Codex CLI，do-math 还需要 Git 和 Lean。已安装与登录的工具由用户本机提供。两个外部引擎均无需参与浏览器演示。
 - 接入 do-math 后，智能体通过共享任务板和消息协调分工，并保留工作报告。内置四岗单独调度，主攻和探索彼此隔离。按岗选模型和申请续研属于独立研究环境的扩展，未打入课程分支的引擎存档。
 - 其他功能包括学习地图、课堂回放、笔记和文献工作区。详见 [预览版使用说明](USER_GUIDE.md)，其中历史发行包与本答辩分支的源码分开维护。
@@ -105,7 +124,7 @@ python evals/verify_defense.py
 python evals/check_circulant.py
 node evals/claim_ranking/evaluate.cjs
 node evals/review_checks.cjs
-node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs tests/triage.cjs tests/paired_witness.cjs
+node --test tests/review_offline.cjs tests/paper_coverage.cjs tests/alignment.cjs tests/triage.cjs tests/paired_witness.cjs tests/partial.cjs
 node web/build.cjs --check
 .\.venv\Scripts\python.exe -B tests/run_offline.py
 ```
@@ -122,10 +141,13 @@ node tests/frontend_review.cjs
 node tests/frontend_alignment.cjs
 node tests/frontend_triage.cjs
 node tests/frontend_experiments.cjs
+node tests/frontend_partial.cjs
 node tests/frontend_recent_lectures.cjs
 node tests/frontend_v03.cjs
 node tests/frontend_v04.cjs
 ```
+
+如需检验从本机应用打开复核页，请安装[回放依赖](evals/paired/requirements-trace.txt)并在同一虚拟环境运行 `python -B tests/round_bridge.py`。脚本将两份公开记录恢复到临时目录，核对请求摘要，再通过浏览器检查复核、手动修正和导出。详见[流程与命令](evals/partial/README.md)。
 
 ## 分工与来源
 

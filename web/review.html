@@ -30,42 +30,7 @@
     <p class="lead">把 43 个点均匀排成一圈，两两连线。每条边涂红或蓝。若五个点之间的边全红或全蓝，它们就组成了单色五点组。</p>
     <p class="caption">论断根据实际推演整理，复核意见可改写。排序和计数都在本机实时计算。</p>
   </section>
-  <section id="own" hidden>
-    <p class="overline">本地文本检索</p>
-    <h1>这条复核意见对应哪一句？</h1>
-    <p class="lead">粘贴几条论断和一条意见，或选择本地文件。正文不会上传，关闭页面即清除。</p>
-    <div class="custom">
-      <label for="statements">待查论断 <span class="caption">每行一条，2 至 60 条</span></label>
-      <textarea rows="4" id="statements" maxlength="64000" placeholder="把推导中的关键句分行粘贴到这里"></textarea>
-      <div class="actions">
-        <label for="choose" class="linkbutton">读取 record.json</label>
-        <input type="file" class="file" id="choose" accept="application/json,.json">
-        <label for="chooseReview" class="linkbutton">读取 assessment.json</label>
-        <input type="file" class="file" id="chooseReview" accept="application/json,.json">
-        <button id="clear" class="linkbutton">清空材料</button>
-      </div>
-      <div id="reviewSelect" hidden><label for="reviews">选择复核意见</label><select id="reviews"></select></div>
-      <p id="importStatus" role="status"></p>
-      <details id="batchPanel">
-        <summary>把一整轮意见配回上面的论断</summary>
-        <p class="secondary">适合每条论断恰有一条意见的完整记录。导入文件后优先按编号对应，其余意见再按文字配对。意见不全或有多条意见在说同一句，请在下方逐条定位。</p>
-        <label for="batchReasons">本轮意见 <span class="caption" id="batchSource">每行一条，顺序不限</span></label>
-        <textarea id="batchReasons" rows="4" autocomplete="off" maxlength="64000" placeholder="每条意见占一行，或在上方读取 assessment.json"></textarea>
-        <label class="batchCondition"><input type="checkbox" id="confirmBatch">我确认这轮材料完整，每条论断恰有一条意见。</label>
-        <div class="actions">
-          <button id="assign" class="primary">整轮配对</button>
-          <button type="button" id="useManual" class="linkbutton" hidden>改为手动输入意见</button>
-          <button type="button" id="releaseAll" class="linkbutton" hidden>解除所有手动固定</button>
-          <button type="button" id="saveMap" class="linkbutton" hidden>下载配对表</button>
-        </div>
-        <p id="batchStatus" role="status"></p>
-        <p id="batchHint" class="secondary" hidden>确认或更换一条意见的原句后，系统只重排未固定的部分。下载的 JSON 只含行号、配对来源和检查提示，不含原文。</p>
-        <div id="batchFilters" role="group" aria-label="筛选待核对的意见" hidden></div>
-        <p id="batchSummary" class="secondary" role="status" hidden></p>
-        <ol id="batchList" aria-label="逐条配对结果"></ol>
-      </details>
-    </div>
-  </section>
+  <!-- PERSONAL -->
   <section id="lookup" class="sheet" aria-label="文字定位">
     <div class="left">
       <h2 id="queryLabel">复核意见</h2>
@@ -153,7 +118,8 @@
     </div>
   </section>
   <details class="about" id="about"><summary>排序是怎么算的？</summary>
-    <p>当复核文件带有效编号时，直接找出对应的论断。没有编号时，比较字词片段、数字、变量和符号等 12 项特征，用历史记录训练的线性排序器给候选排次。意见不明确时，会提示同时检查多条。标记只提示共同文字，不是整句语义解释。</p>
+    <p>当复核文件带有效编号时，直接找出对应的论断。没有编号时，比较字词片段、数字、变量和符号等 12 项特征，用历史记录训练的线性排序器给候选排次。意见不明确时，会提示同时检查多条。高亮部分标出了共同文字。</p>
+    <p>意见可能批评同一步时，逐条查找允许重复引用。确认每条意见指向不同原句后，可用部分配对，空出没有意见的句子。若每句恰有一条意见，可用整轮配对。手动固定的行先保留，其余行重新计算。</p>
     <p>在比较概率研究的 442 条复核意见中，排序器把对应原句排在第一位的有 318 条（71.9%），比字符 TF-IDF 多 19 条。查看前两位可找到 368 条（83.3%）。这里按原模型复核记录里的关联评估文字定位，数学结论另行验算。</p>
     <p><a href="https://github.com/Zhu-Zhiyi/MathPath/tree/nlp-defense-2026/evals/claim_ranking" rel="noreferrer noopener" target="_blank">查看实验协议、代码与结果</a></p>
   </details>

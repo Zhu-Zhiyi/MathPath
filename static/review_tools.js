@@ -9,7 +9,58 @@
   function button(parent,text,fn){
     const b=el(parent,'button',text);b.type='button';b.className='quiet';b.onclick=fn;return b;
   }
+  function roundActions(box,round){
+    if(!round?.audit||!window.MathPathRoundReview)return;
+    const group=el(box,'div');group.className='review-transfer';
+    const note=el(group,'p');note.className='muted';note.setAttribute('role','status');
+    const excerpt=()=>{
+      try{return window.MathPathRoundReview.excerpt(round);}
+      catch(err){note.textContent=err.message;return null;}
+    };
+    const open=button(group,'逐条复核本轮推导',()=>{
+      const data=excerpt();if(!data)return;
+      try{window.MathPathRoundReview.unpack(data);}
+      catch(err){note.textContent=err.message;return;}
+      const dialog=el(document.body,'dialog');dialog.className='round-dialog';
+      dialog.setAttribute('aria-label','本轮意见与推导原句');
+      const bar=el(dialog,'div');
+      el(bar,'strong',data.mode==='team'?'四岗复核':'快速推演复核');
+      const close=button(bar,'返回研究记录',()=>dialog.close());
+      const status=el(bar,'span','正在打开本地复核页…');status.setAttribute('role','status');
+      const frame=el(dialog,'iframe');frame.title='本轮复核工作台';
+      const origin=window.location.origin;
+      const timer=setTimeout(()=>{
+        status.textContent='未收到复核页响应。可返回后下载材料，手动导入。';
+        window.removeEventListener('message',ready);
+      },15000);
+      function ready(event){
+        if(event.source!==frame.contentWindow||event.origin!==origin||
+            event.data?.type!=='mathpath.reader-ready'||!dialog.open)return;
+        clearTimeout(timer);window.removeEventListener('message',ready);
+        frame.contentWindow.postMessage({type:'mathpath.local-round',round:data},origin);
+        status.textContent='关闭前可保存进度，或下载不含正文的配对表。';
+      }
+      window.addEventListener('message',ready);
+      dialog.addEventListener('close',()=>{
+        clearTimeout(timer);window.removeEventListener('message',ready);
+        dialog.remove();if(open.isConnected)open.focus();
+      },{once:true});
+      dialog.showModal();close.focus();
+      frame.src='/static/review.html?align=receive';
+    });
+    open.classList.add('secondary-button');
+    button(group,'下载本轮复核材料',()=>{
+      const data=excerpt();if(!data)return;
+      const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download='MathPath-review-round.json';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      note.textContent='文件含推导和复核正文。到复核工作台选择“自己的材料”，再点“读取推演或进度文件”。';
+    });
+    const hint=el(group,'small','仅使用本轮推导、复核意见和核查过程，下载文件含正文。');
+    hint.className='muted';
+  }
   function addLocator(box,round){
+    roundActions(box,round);
     const src=[['路线',round.draft.route],['推导',round.draft.argument],['关键前提',round.draft.dependency]];
     const candidates=[];
     for(const [field,text] of src) {

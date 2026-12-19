@@ -64,3 +64,19 @@
 .review-locator li { overflow-wrap: anywhere; margin: .5rem 0; }
 #lab-evidence blockquote, .paper-reader blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
 #lab-evidence button.quiet,.paper-reader button.quiet { margin-inline-end: .5rem; }
+
+.review-transfer { display:flex; align-items:center; gap:.45rem 1rem; flex-wrap:wrap; margin:.7rem 0; }
+.review-transfer p:empty { display:none }
+.review-transfer p:not(:empty),.review-transfer small { flex-basis:100%; font-size: .86rem; }
+.round-dialog { width: min(96vw, 1320px); height: 94vh; height:94dvh; padding:0; max-width:98vw;
+  max-height:98dvh; border:1px solid #bbcce4; border-radius:14px; color:#18324f; background:#fff; }
+.round-dialog[open] { display:flex; flex-direction:column; overflow:hidden; }
+.round-dialog::backdrop { background:rgba(10,27,50,.56); }
+.round-dialog>div { display:flex; align-items:center; gap:.35rem 1rem; flex-wrap:wrap; padding:.55rem 1rem; }
+.round-dialog span { color:#46607d; font-size:14px; }
+.round-dialog button { order:3; margin-left:auto; }
+.round-dialog iframe { width:100%; border:0; flex:1; min-height:0; }
+@media(max-width:720px){
+  .round-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+  .round-dialog span{order:4;font-size:12px}
+}

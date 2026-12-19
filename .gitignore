@@ -32,5 +32,8 @@ mathpath-workspace.json
 MathPath-full-backup-*.json
 features.local.json
 MathPath-feedback-*.json
+MathPath-review-round*.json
+MathPath-review-progress*.json
+MathPath-alignment*.json
 feedback-private/
 node_modules/
